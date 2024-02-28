@@ -1,0 +1,320 @@
+//import liraries
+import React, {Component, useContext, useState} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ImageBackground,
+  TextInput,
+  Image,
+  TouchableOpacity,
+  ToastAndroid,
+} from 'react-native';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import LinearGradient from 'react-native-linear-gradient';
+
+import Feather from 'react-native-vector-icons/Feather';
+import {MessageProvider} from '..//provider/message_Provider/MessageProvider';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import {Divider} from 'react-native-paper';
+import SubmitButton from '../component/SubmitButton';
+import NormalButton from '../component/NormalButton';
+
+//images
+import BackgroundImage_1 from '../provider/local_Image_Provider/png/BackgroundImage_1.png';
+import ic_show from '../provider/local_Image_Provider/png/ic_show.png';
+import ic_hide from '../provider/local_Image_Provider/png/ic_hide.png';
+import {makeRequest} from '../api/ApiInfo';
+import {async_keys, storeData} from '../api/UserPreference';
+import {AuthContext} from '../provider/Context';
+import { isEmailAddress } from '../provider/validation_Provider/FormValidator';
+
+// create a component
+const SignInScreen = props => {
+  const {setMainRoute} = useContext(AuthContext);
+  const [error, setError] = useState({
+    email: false,
+    password: false,
+  });
+
+  const [inputs, setInputs] = useState({
+    email: '',
+    password: '',
+  });
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  const handleEmailChange = text => {
+    setError({...error, email: false});
+    setEmail(text);
+  };
+
+  const handleInputs = (key, val) => {
+    setError({...error, [key]: false});
+    setInputs({...inputs, [key]: val});
+  };
+
+  const handlePasswordChange = text => {
+    setError({...error, password: false});
+    setPassword(text);
+  };
+
+  const [hidePassword, setHidePassword] = useState(true);
+
+  const setPasswordVisibility = () => {
+    setHidePassword(!hidePassword);
+  };
+
+  const handleForget = () => {
+    props.navigation.navigate('ForgetPassword');
+  };
+
+  const handleHome = async () => {
+    // props.navigation.navigate('UserProfile');
+
+    const newErrors = {};
+    let foundError = false;
+
+    for (let key in inputs) {
+      if (!inputs[key]?.toString()?.trim()) {
+        newErrors[key] = true;
+        foundError = true;
+      } else if (key === 'email' && !isEmailAddress(inputs[key])) {
+        newErrors[key] = true;
+        foundError = true;
+      }
+    }
+
+    setError(newErrors);
+    if (foundError) return; // Prevent navigation if there are errors
+
+    try {
+      // preparing params
+      const params = {
+        email: inputs.email,
+        password: inputs.password,
+      };
+
+      // console.log('par', params);
+
+      // setLoader(true);
+      // calling api
+
+      const response = await makeRequest('login', params, true);
+
+      if (response) {
+        const {Status, message, Data} = response;
+
+        if (Status === true) {
+          await storeData(async_keys.auth_token, Data.token);
+          await storeData(async_keys.user_detail, Data);
+
+          ToastAndroid.showWithGravityAndOffset(
+            message,
+            ToastAndroid.LONG,
+            ToastAndroid.BOTTOM,
+            25,
+            50,
+          );
+
+          setMainRoute('LoginStack');
+        } else {
+          ToastAndroid.showWithGravity(
+            message,
+            ToastAndroid.LONG,
+            ToastAndroid.TOP,
+          );
+          // setPasswordError(true);
+        }
+      }
+      // setLoader(false);
+    } catch (error) {
+      // setLoader(false);
+      console.log(error.message);
+    }
+  };
+
+  return (
+    <ImageBackground
+      source={BackgroundImage_1}
+      resizeMode="cover"
+      style={styles.container}>
+      <View
+        style={{
+          backgroundColor: 'rgba(255, 255, 255, 0.95)',
+          flex: 1,
+        }}>
+        <KeyboardAwareScrollView
+          keyboardShouldPersistTaps="handled"
+          style={{flex: 1}}
+          contentContainerStyle={{flex: 1}}>
+          <View style={{flex: 1, justifyContent: 'center'}}>
+            <Text
+              style={{color: '#6C3082', textAlign: 'center', fontSize: wp(5)}}>
+              So glad you’re back, Habibti!
+            </Text>
+
+            <Text
+              style={{
+                fontSize: wp(3.5),
+                fontWeight: '400',
+                color: '#706F6F',
+                marginTop: hp(2),
+                alignSelf: 'center',
+                textAlign: 'center',
+                fontStyle: 'italic',
+              }}>
+              Enhance your search experience by remaining {'\n'} signed in to
+              your account
+            </Text>
+
+            <View style={{marginHorizontal: wp(8)}}>
+              <TextInput
+                placeholder="EMAIL"
+                placeholderTextColor="#706F6F"
+                textColor="#000"
+                value={email}
+                onChangeText={text => {
+                  handleInputs('email', text);
+                  handleEmailChange(text);
+                }}
+                style={styles.inputContainer}
+              />
+              {error.email && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.valid_email}
+                </Text>
+              )}
+
+              <View style={styles.inputContainer}>
+                <TextInput
+                  placeholder="PASSWORD"
+                  placeholderTextColor={'#706F6F'}
+                  textColor="#000"
+                  style={styles.formText}
+                  value={password}
+                  secureTextEntry={hidePassword}
+                  onChangeText={text => {
+                    handleInputs('password', text);
+                    handlePasswordChange(text);
+                  }}
+                />
+
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={styles.touchAbleButton}
+                  onPress={setPasswordVisibility}>
+                  <Image
+                    source={hidePassword ? ic_hide : ic_show}
+                    style={[styles.buttonImage, {tintColor: '#ABB3BB'}]}
+                  />
+                </TouchableOpacity>
+              </View>
+              {error.password && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.password}
+                </Text>
+              )}
+
+              <TouchableOpacity onPress={handleForget}>
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(4),
+                    fontWeight: '500',
+                    alignSelf: 'flex-end',
+                    marginTop: hp(2),
+                  }}>
+                  Forget Password?
+                </Text>
+              </TouchableOpacity>
+            </View>
+
+            <SubmitButton
+              title="SIGN IN"
+              style={{marginTop: hp(4)}}
+              onPress={handleHome}
+            />
+
+            <View
+              style={{
+                flexDirection: 'row',
+                alignSelf: 'center',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                marginHorizontal: wp(8),
+                marginVertical: hp(2),
+                marginTop: hp(4),
+              }}>
+              <View style={styles.verticalLine} />
+              <Text style={{color: '#ABB3BB'}}>Or</Text>
+              <View style={styles.verticalLine} />
+            </View>
+
+            <NormalButton title="CONTINUE WITH GOOGLE" />
+
+            <NormalButton title="CONTINUE WITH APPLE" />
+          </View>
+        </KeyboardAwareScrollView>
+      </View>
+    </ImageBackground>
+  );
+};
+
+// define your styles
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    height: '100%',
+  },
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderColor: '#D0D0D0',
+    borderWidth: 1,
+    borderRadius: wp(100),
+    marginTop: hp(2),
+    paddingHorizontal: wp(5),
+    fontSize: wp(3.5),
+    color: '#000',
+  },
+  formText: {
+    paddingVertical: hp(2),
+    fontSize: wp(3.5),
+    flex: 1,
+    color: '#000',
+  },
+  buttonImage: {
+    resizeMode: 'contain',
+    height: hp(3.5),
+    aspectRatio: 1 / 1,
+  },
+  verticalLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: '#E1E1E1',
+    marginHorizontal: wp(2),
+  },
+});
+
+//make this component available to the app
+export default SignInScreen;

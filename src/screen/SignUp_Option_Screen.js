@@ -1,0 +1,136 @@
+//import liraries
+import React, {Component} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ImageBackground,
+  Image,
+  TouchableOpacity,
+} from 'react-native';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import LinearGradient from 'react-native-linear-gradient';
+
+//images
+import SignUp_Image from '../provider/local_Image_Provider/png/SignUp_Image.png';
+import Design from '../provider/local_Image_Provider/png/Design.png';
+
+import SubmitButton from '../component/SubmitButton';
+import NormalButton from '../component/NormalButton';
+
+// create a component
+const SignUpScreen = props => {
+  const handledUser = () => {
+    props.navigation.navigate('UserRegistration')
+  };
+
+  const handleSignIn = () => {
+    props.navigation.navigate('SignIn');
+  };
+
+  return (
+    <ImageBackground
+      source={SignUp_Image}
+      resizeMode="cover"
+      style={styles.container}>
+      <LinearGradient
+        colors={[
+          'rgba(255, 255, 255, 0)',
+          'rgba(255, 255, 255, 0)',
+          'rgba(255, 255, 255, 0)',
+          'rgba(255, 255, 255, 0.5)',
+          'rgba(255, 255, 255, 1)',
+          'rgba(255, 255, 255, 1)',
+          'rgba(255, 255, 255, 1)',
+          'rgba(255, 255, 255, 1)',
+        ]}
+        style={{
+          height: '90%',
+          justifyContent: 'flex-end',
+        }}>
+        <View
+          style={{
+            // alignItems: 'center',
+            // justifyContent: 'center',
+            marginTop: hp(25),
+            // flexDirection: 'column',
+          }}>
+          <Text
+            style={{
+              fontSize: wp(5),
+              color: '#6C3082',
+              fontWeight: '700',
+              //   marginVertical: hp(2),
+              alignSelf: 'center',
+            }}>
+            WHAT TYPE OF USER ARE YOU?
+          </Text>
+
+          <Image
+            source={Design}
+            resizeMode="center"
+            style={{
+              width: wp(50),
+              alignSelf: 'center',
+            }}
+          />
+
+          <Text
+            style={{
+              fontSize: wp(3.8),
+              fontWeight: '400',
+              color: '#706F6F',
+              //   marginVertical: hp(1),
+              alignSelf: 'center',
+              textAlign: 'center',
+              fontStyle: 'italic',
+            }}>
+            If you own a business, kindly sign in {'\n'} as the business owner.
+          </Text>
+
+          <NormalButton
+            title="REGULAR USER"
+            titleStyle={{color: '#6C3082'}}
+              onPress={handledUser}
+            style={{
+              marginTop: hp(3),
+            }}
+          />
+          
+          <NormalButton
+            title="BUSINESS"
+            titleStyle={{color: '#D60B52'}}
+            //   onPress={}
+          />
+
+          <View
+            style={{
+              alignSelf: 'center',
+              flexDirection: 'row',
+              marginVertical: hp(4),
+            }}>
+            <Text style={{fontSize: wp(3), color: '#706F6F'}}>Already have an account?</Text>
+            <TouchableOpacity style={{marginLeft: wp(1)}} onPress={handleSignIn}>
+              <Text style={{color: '#D60B52', fontSize: wp(3)}}>SIGN IN</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </LinearGradient>
+    </ImageBackground>
+  );
+};
+
+// define your styles
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    height: '100%',
+    flexDirection: 'column-reverse',
+  },
+});
+
+//make this component available to the app
+export default SignUpScreen;

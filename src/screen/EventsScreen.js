@@ -1,0 +1,733 @@
+//import liraries
+import React, {useEffect, useState} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  TouchableOpacity,
+  FlatList,
+  ScrollView,
+  TextInput,
+} from 'react-native';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import LinearGradient from 'react-native-linear-gradient';
+
+//images
+import backgroundDesign_2 from '../provider/local_Image_Provider/png/backgroundDesign_2.png';
+import PostImage from '../provider/local_Image_Provider/png/Image.png';
+import Design from '../provider/local_Image_Provider/png/Design.png';
+import Design_3 from '../provider/local_Image_Provider/png/Design_3.png';
+import homePostCard from '../provider/local_Image_Provider/png/homePostCard.png';
+import globe from '../provider/local_Image_Provider/png/globe.png';
+import profilePhoto from '../provider/local_Image_Provider/png/profilePhoto.png';
+import popularDirectory from '../provider/local_Image_Provider/png/popularDirectory.png';
+import Search from '../provider/local_Image_Provider/png/search.png';
+
+import FooterComponent from '../component/FooterComponent';
+import {SafeAreaView} from 'react-native-safe-area-context';
+
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
+import { BASE_URL, makeRequest } from '../api/ApiInfo';
+
+// import {TextInput} from 'react-native-paper';
+
+// create a component
+const Events = props => {
+  const [search, setSearch] = useState('');
+  const [selectedTab, setSelectedTab] = useState(1);
+
+  const [popularEvents, setPopularEvents] = useState([
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+  ]);
+  const [currentEvents, setCurrentEvents] = useState([
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+  ]);
+  const [pastEvents, setPastEvents] = useState([
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+  ]);
+
+  //   Tab Functionality
+  const handleChangeTab = () => {
+    setSelectedTab(1);
+  };
+
+  const handleChangeTab2 = () => {
+    setSelectedTab(2);
+  };
+
+  useEffect(() => {
+    getEvent();
+  }, []);
+
+  const getEvent = async () => {
+    try {
+      const response = await makeRequest(BASE_URL + 'event_listing');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setPopularEvents(Data);
+        }
+      }
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
+
+  const popularItem = ({item}) => {
+    return (
+      <TouchableOpacity onPress={handleDetails} activeOpacity={0.5} style={{marginHorizontal: hp(2), marginBottom: hp(9)}}>
+        <Image
+          source={homePostCard}
+          style={{
+            height: hp(25),
+            aspectRatio: 1 / 1,
+            marginVertical: hp(1),
+            borderRadius: wp(4),
+          }}
+        />
+        <View
+          style={{
+            position: 'absolute',
+            marginTop: hp(3),
+            marginHorizontal: wp(3),
+          }}>
+          <Image
+            source={PostImage}
+            style={{
+              height: hp(25),
+              aspectRatio: 1 / 1,
+              borderRadius: wp(3),
+            }}
+          />
+
+          <View style={{position: 'absolute', alignSelf: 'flex-end'}}>
+            <View
+              style={{
+                backgroundColor: '#fff',
+                paddingVertical: hp(2),
+                paddingHorizontal: wp(2),
+                alignItems: 'center',
+                borderRadius: wp(100),
+                marginHorizontal: wp(2),
+                marginTop: hp(1),
+              }}>
+              <Text
+                style={{
+                  textAlign: 'center',
+                  color: '#6C3082',
+                  textTransform: 'uppercase',
+                }}>
+                {item.date.length > 6 ? item.date.slice(3, 7) : item.date}{' '}
+                {'\n'}
+                <Text>
+                  {item.date.length > 6 ? item.date.slice(0, 3) : item.date}
+                </Text>
+              </Text>
+            </View>
+          </View>
+
+          <View
+            style={{
+              backgroundColor: '#fff',
+              paddingHorizontal: wp(3),
+              paddingVertical: hp(1),
+              marginTop: hp(-3),
+              marginHorizontal: wp(5),
+              alignItems: 'center',
+              borderRadius: wp(3),
+              elevation: 5,
+            }}>
+            <Text
+              style={{
+                color: '#D60B52',
+                marginBottom: hp(1),
+                textTransform: 'uppercase',
+                fontSize: wp(3.5),
+              }}>
+              {item.name}
+            </Text>
+            <Text
+              style={{
+                color: '#8F959D',
+                fontSize: wp(3.5),
+                fontStyle: 'italic',
+              }}>
+              {item.location}
+            </Text>
+          </View>
+        </View>
+      </TouchableOpacity>
+    );
+  };
+
+  const postItem = ({item}) => {
+    return (
+      <View style={{marginHorizontal: hp(2)}}>
+        <TouchableOpacity
+        onPress={handleDetails}
+          style={{
+            paddingVertical: hp(2.5),
+            paddingHorizontal: wp(4),
+            flexDirection: 'row',
+            borderRadius: wp(6),
+            marginVertical: hp(1),
+            borderWidth: 1,
+            borderColor: '#DEDEDE',
+            flex: 1,
+          }}>
+          <Image
+            source={popularDirectory}
+            resizeMode="cover"
+            style={{
+              width: wp(20),
+              aspectRatio: 1 / 1,
+              borderRadius: wp(3),
+              alignSelf: 'center',
+            }}
+          />
+
+          <View
+            style={{
+              width: wp(0.5),
+              backgroundColor: '#000',
+              marginHorizontal: wp(2),
+            }}></View>
+
+          <View style={{flex: 1}}>
+            <View
+              style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+              <View style={{alignSelf: 'center'}}>
+                <Text
+                  style={{
+                    color: '#D60B52',
+                    fontSize: wp(4.5),
+                    textTransform: 'uppercase',
+                  }}>
+                  {item.name}
+                </Text>
+                <Text
+                  style={{
+                    color: '#8F959D',
+                    fontSize: wp(4),
+                    marginTop: hp(0.5),
+                    fontStyle: 'italic',
+                  }}>
+                  {item.location}
+                </Text>
+              </View>
+              <View
+                style={{
+                  backgroundColor: '#6C3082',
+                  paddingVertical: hp(2),
+                  paddingHorizontal: wp(2),
+                  alignItems: 'center',
+                  borderRadius: wp(100),
+                }}>
+                <Text
+                  style={{
+                    textAlign: 'center',
+                    color: '#fff',
+                    textTransform: 'uppercase',
+                  }}>
+                  {/* 12{'\n'} */}
+                  {item.date.length > 6
+                    ? item.date.slice(3, 7)
+                    : item.date}{' '}
+                  {'\n'}
+                  <Text>
+                    {item.date.length > 6 ? item.date.slice(0, 3) : item.date}
+                  </Text>
+                </Text>
+              </View>
+            </View>
+
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                marginTop: hp(1),
+              }}>
+              <TouchableOpacity>
+                <Text
+                  style={{
+                    color: '#6C3082',
+                    fontSize: wp(4),
+                    //   fontStyle: 'italic',
+                    marginTop: hp(1),
+                    textTransform: 'uppercase',
+                  }}>
+                  Read More
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity>
+                <Text
+                  style={{
+                    color: '#6C3082',
+                    fontSize: wp(4),
+                    //   fontStyle: 'italic',
+                    marginTop: hp(1),
+                    textTransform: 'uppercase',
+                  }}>
+                  Add to Calender
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </TouchableOpacity>
+      </View>
+    );
+  };
+
+  const handleDetails = () => {
+    props.navigation.navigate('EventsDetails')
+  };
+
+  const handleUpcoming = () => {
+    props.navigation.navigate('Upcoming')
+  };
+
+  const handlePopular = () => {
+    props.navigation.navigate('Popular')
+  };
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <Image
+        source={backgroundDesign_2}
+        style={{
+          height: hp(30),
+          aspectRatio: 1 / 1,
+          alignSelf: 'flex-end',
+          resizeMode: 'contain',
+          marginRight: wp(-3),
+        }}
+      />
+
+      {/* Header... */}
+      <View
+        style={{
+          position: 'absolute',
+          flex: 1,
+          width: '100%',
+          paddingVertical: hp(2),
+        }}>
+        <View
+          style={{
+            // borderWidth: 1,
+            // marginHorizontal: wp(2),
+            paddingHorizontal: hp(3),
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}>
+          <Text
+            style={{
+              color: '#D60B52',
+              fontSize: wp(4.5),
+              fontWeight: '500',
+              fontStyle: 'italic',
+            }}>
+            Hey Eliana, what are you {'\n'}exploring today, Lovely?
+          </Text>
+
+          <View style={{flexDirection: 'row'}}>
+            <Image
+              source={profilePhoto}
+              style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+            />
+
+            <Image
+              source={globe}
+              style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
+            />
+          </View>
+        </View>
+
+        <Image
+          source={Design_3}
+          resizeMode="center"
+          style={{width: '30%', alignSelf: 'center', marginTop: hp(-1)}}
+        />
+
+        <View style={styles.SearchContainer}>
+          <TouchableOpacity>
+            <Image source={Search} style={styles.headerImage} />
+          </TouchableOpacity>
+          <TextInput
+            placeholder="SEARCH DIRECTORY..."
+            placeholderTextColor={'rgba(177, 177, 177, 1)'}
+            style={styles.searchText}
+          />
+        </View>
+      </View>
+
+      <ScrollView style={{marginTop: hp(-8), flex: 1}}>
+        {/* Popular... */}
+        <View
+          style={{
+            // marginTop: hp(-8),
+            marginHorizontal: wp(6),
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}>
+          <View>
+            <Text
+              style={{
+                textTransform: 'uppercase',
+                color: '#6C3082',
+                fontSize: wp(4.5),
+                letterSpacing: wp(0.5),
+              }}>
+              Popular Events
+            </Text>
+            <Image
+              source={Design}
+              resizeMode="center"
+              style={{
+                //   marginTop: hp(1),
+                height: hp(3),
+                aspectRatio: 4 / 1,
+                //   alignSelf: 'center',
+              }}
+            />
+          </View>
+          <TouchableOpacity onPress={handlePopular}>
+            <Text
+              style={{color: '#8F959D', fontSize: wp(4), fontWeight: '500'}}>
+              View All
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        <FlatList
+          data={popularEvents}
+          renderItem={popularItem}
+          horizontal={true}
+          keyExtractor={item => item.key}
+          style={{marginBottom: hp(2)}}
+        />
+
+        {/* Upcoming... */}
+        <View
+          style={{
+            marginHorizontal: wp(6),
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}>
+          <View>
+            <Text
+              style={{
+                textTransform: 'uppercase',
+                color: '#6C3082',
+                fontSize: wp(4.5),
+                letterSpacing: wp(0.5),
+              }}>
+              Upcoming Events
+            </Text>
+            <Image
+              source={Design}
+              resizeMode="center"
+              style={{
+                //   marginTop: hp(1),
+                height: hp(3),
+                aspectRatio: 4 / 1,
+                //   alignSelf: 'center',
+              }}
+            />
+          </View>
+          <TouchableOpacity onPress={handleUpcoming}>
+            <Text
+              style={{color: '#8F959D', fontSize: wp(4), fontWeight: '500'}}>
+              View All
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.tabSection}>
+          <TouchableOpacity
+            style={{
+              backgroundColor: selectedTab === 1 ? '#F1E8ED' : '#fff',
+              flex: 1,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: wp(100),
+            }}
+            onPress={handleChangeTab}>
+            <Text
+              style={[
+                styles.tabText,
+                {
+                  textAlign: 'justify',
+                  fontWeight: selectedTab === 1 ? '900' : '400',
+                  color: selectedTab === 1 ? '#6C3082' : '#D90E55',
+                },
+                // selectedTab === 1 && {fontWeight: '900'},
+              ]}>
+              Current Events
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={{
+              backgroundColor: selectedTab === 2 ? '#F1E8ED' : '#fff',
+              flex: 1,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: wp(100),
+            }}
+            onPress={handleChangeTab2}>
+            <Text
+              style={[
+                styles.tabText,
+                {
+                  textAlign: 'justify',
+                  fontWeight: selectedTab === 2 ? '900' : '400',
+                  color: selectedTab === 2 ? '#6C3082' : '#D90E55',
+                },
+                // selectedTab === 2 && {fontWeight: '900'},
+              ]}>
+              Past Events
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* <FlatList
+          data={popularEvents}
+          renderItem={postItem}
+          keyExtractor={item => item.key}
+          style={{marginBottom: hp(2)}}
+        /> */}
+
+        {selectedTab === 1 ? (
+          <FlatList
+            data={popularEvents}
+            renderItem={postItem}
+            keyExtractor={item => item.key}
+            style={{marginBottom: hp(2)}}
+          />
+        ) : selectedTab === 2 ? (
+          <FlatList
+            data={popularEvents}
+            renderItem={postItem}
+            keyExtractor={item => item.key}
+            style={{marginBottom: hp(2)}}
+          />
+        ) : null}
+      </ScrollView>
+
+      <FooterComponent title="Events" />
+    </SafeAreaView>
+  );
+};
+
+// define your styles
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#FAFAFA',
+  },
+  searchText: {
+    flex: 1,
+    height: hp(6),
+    // fontWeight: 'bold',
+    fontFamily: 'Roboto-Bold',
+    fontSize: 16,
+    color: '#B1B1B1',
+  },
+  headerImage: {
+    height: hp(3.6),
+    aspectRatio: 1 / 1,
+    // width: wp(6.5),
+  },
+  SearchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginVertical: hp(1),
+    backgroundColor: '#fff',
+    marginHorizontal: wp(5),
+    paddingHorizontal: hp(2),
+    borderRadius: hp(3),
+    elevation: 4,
+    shadowRadius: 100,
+    shadowColor: '#7F7F7F',
+  },
+  tabSection: {
+    flex: 1,
+    height: hp(7),
+    elevation: 5,
+    // width: '80%',
+    // borderWidth: 1,
+    marginVertical: hp(1),
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    // alignItems: 'center',
+    // alignSelf: 'center',
+    borderRadius: wp(100),
+    borderColor: '#000',
+    backgroundColor: '#fff',
+    marginHorizontal: wp(6),
+  },
+  tabText: {
+    fontSize: wp(4),
+    fontFamily: 'Roboto-Bold',
+    textTransform: 'uppercase',
+    // fontWeight: '500',
+  },
+});
+
+//make this component available to the app
+export default Events;

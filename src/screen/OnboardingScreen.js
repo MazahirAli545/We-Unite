@@ -1,0 +1,129 @@
+//import liraries
+import React, {Component} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ImageBackground,
+  Image,
+  TouchableOpacity,
+} from 'react-native';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import LinearGradient from 'react-native-linear-gradient';
+
+//images
+import OnBoarding_Image from '../provider/local_Image_Provider/png/OnBoarding_Image.png';
+import logo from '../provider/local_Image_Provider/png/logo.png';
+
+import SubmitButton from '../component/SubmitButton';
+
+// create a component
+const Onboarding = props => {
+  const handleStarted = () => {
+    props.navigation.navigate('SignUP');
+  };
+
+  const handleSignIn = () => {
+    props.navigation.navigate('SignIn');
+  }
+
+  return (
+    <ImageBackground
+      source={OnBoarding_Image}
+      resizeMode="cover"
+      style={styles.container}>
+      <LinearGradient
+        colors={[
+          'rgba(255, 255, 255, 0)',
+          'rgba(255, 255, 255, 0)',
+          'rgba(255, 255, 255, 0.5)',
+          'rgba(255, 255, 255, 1)',
+          'rgba(255, 255, 255, 1)',
+          'rgba(255, 255, 255, 1)',
+          'rgba(255, 255, 255, 1)',
+          'rgba(255, 255, 255, 1)',
+        ]}
+        style={{
+          height: '90%',
+          justifyContent: 'flex-end',
+        }}>
+        <View
+          style={{
+            // alignItems: 'center',
+            // justifyContent: 'center',
+            marginTop: hp(25),
+            // flexDirection: 'column',
+          }}>
+          <Image
+            source={logo}
+            resizeMode="center"
+            style={{
+              height: hp(20),
+              aspectRatio: 1.3 / 1,
+              //   marginVertical: hp(1),
+              alignSelf: 'center',
+            }}
+          />
+          <Text
+            style={{
+              fontSize: wp(6),
+              letterSpacing: wp(3),
+              color: '#6C3082',
+              fontWeight: '700',
+              marginVertical: hp(2),
+              alignSelf: 'center',
+            }}>
+            WELCOME
+          </Text>
+          <Text
+            style={{
+              fontSize: wp(3.8),
+              fontWeight: '400',
+              color: '#706F6F',
+              marginVertical: hp(1),
+              alignSelf: 'center',
+              fontStyle: 'italic',
+            }}>
+            Where networking starts for women.
+          </Text>
+
+          <SubmitButton
+            title="GET STARTED"
+              onPress={handleStarted
+          }
+            style={{
+              marginTop: hp(3),
+            }}
+          />
+
+          <View
+            style={{
+              alignSelf: 'center',
+              flexDirection: 'row',
+              marginVertical: hp(4),
+            }}>
+            <Text style={{fontSize: wp(3), color: '#706F6F'}}>Already have an account?</Text>
+            <TouchableOpacity style={{marginLeft: wp(1)}} onPress={handleSignIn}>
+              <Text style={{color: '#D60B52', fontSize: wp(3)}}>SIGN IN</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </LinearGradient>
+    </ImageBackground>
+  );
+};
+
+// define your styles
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    height: '100%',
+    flexDirection: 'column-reverse'
+  },
+});
+
+//make this component available to the app
+export default Onboarding;

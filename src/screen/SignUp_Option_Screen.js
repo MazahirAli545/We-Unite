@@ -27,6 +27,10 @@ const SignUpScreen = props => {
     props.navigation.navigate('UserRegistration')
   };
 
+  const handledBusiness = () => {
+    props.navigation.navigate('BusinessRegistration')
+  };
+
   const handleSignIn = () => {
     props.navigation.navigate('SignIn');
   };
@@ -103,7 +107,7 @@ const SignUpScreen = props => {
           <NormalButton
             title="BUSINESS"
             titleStyle={{color: '#D60B52'}}
-            //   onPress={}
+              onPress={handledBusiness}
           />
 
           <View

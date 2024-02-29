@@ -1,0 +1,150 @@
+//import liraries
+import React, {Component, useState} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Image,
+  FlatList,
+} from 'react-native';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+
+import AuthHeader from '../component/AuthHeader';
+
+import PostImage from '../provider/local_Image_Provider/png/Image.png';
+import homePostCard from '../provider/local_Image_Provider/png/homePostCard.png';
+import Design from '../provider/local_Image_Provider/png/Design.png';
+
+// create a component
+const DirectoryDetails = ({length}) => {
+  const [category, setCategory] = useState([
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+    {
+      id: 1,
+      name: 'Festival Chinatown',
+      date: '12 june',
+      location: 'Pontianak, Indonesia',
+      country: 'UAE',
+      image: 'image_url',
+    },
+  ]);
+
+  return (
+    <View style={styles.container}>
+      <AuthHeader title="Event Details" />
+
+      <FlatList
+        showsHorizontalScrollIndicator={false}
+        data={popular}
+        renderItem={popularItem}
+        horizontal={true}
+        keyExtractor={item => item.key}
+        style={{marginBottom: hp(1), marginLeft: wp(4)}}
+      />
+
+      <View style={{marginHorizontal: wp(6)}}>
+        <Text
+          style={{
+            color: '#6C3082',
+            textTransform: 'uppercase',
+            fontSize: wp(5),
+            letterSpacing: 1,
+          }}>
+          Timings: 19:00 HRS
+        </Text>
+
+        <View style={{marginVertical: hp(1.5)}}>
+          <Text
+            style={{
+              color: '#D90E55',
+              fontSize: wp(4.5),
+              marginTop: wp(2),
+              fontWeight: '500',
+            }}>
+            Festival Chinatown
+          </Text>
+          <Text style={{color: '#8F959D', fontStyle: 'italic'}}>Indonesia</Text>
+          <Image
+            source={Design}
+            resizeMode="center"
+            style={{
+              //   marginTop: hp(1),
+              height: hp(4),
+              aspectRatio: 4 / 1,
+              //   alignSelf: 'center',
+            }}
+          />
+        </View>
+
+        <Text
+          style={{
+            color: '#706F6F',
+            textTransform: 'uppercase',
+            fontSize: wp(4),
+          }}>
+          Description
+        </Text>
+        <Text style={{color: '#706F6F', marginTop: hp(1), fontSize: wp(4)}}>
+          sdfgbmcbnfgcbnfdsfbg sv sbjfszbsmvbszkdujcv wsfc sfebskzfweasifewsfbv
+          uskfsfkbwesifbcvdfbc usifkcssfvsk ukfvskvc
+        </Text>
+      </View>
+    </View>
+  );
+};
+
+// define your styles
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    // justifyContent: 'center',
+    // alignItems: 'center',
+    backgroundColor: '#FAFAFA',
+  },
+});
+
+//make this component available to the app
+export default DirectoryDetails;

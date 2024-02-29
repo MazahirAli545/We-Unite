@@ -40,6 +40,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {isEmailAddress} from '../provider/validation_Provider/FormValidator';
 import {makeRequest} from '../api/ApiInfo';
 import {async_keys, storeData} from '../api/UserPreference';
+import AppLoader from "../component/AppLoader";
 
 // create a component
 const UserRegistration = props => {
@@ -57,6 +58,7 @@ const UserRegistration = props => {
     password: '',
   });
 
+  const [loader, setLoader] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [number, setNumber] = useState('');
@@ -197,20 +199,17 @@ const UserRegistration = props => {
       profile: 'data:image/jpeg;base64,' + profilePicture,
     };
 
-    // setLoader(true);
+    setLoader(true);
     makeRequest('user_register', params, true)
       .then(async result => {
         // await storeData(async_keys.user_detail);
-        // setLoader(false);
+        setLoader(false);
         props.navigation.navigate('OtpScreen', {eMail: email});
       })
       .catch(e => {
-        // setLoader(false);
+        setLoader(false);
         console.log('error', e);
       });
-
-    // Continue with navigation or API call
-    // navigation.navigate('CreatePassword', { params });
   };
 
   // const handleSubmit = () => {
@@ -227,13 +226,14 @@ const UserRegistration = props => {
           backgroundColor: 'rgba(255, 255, 255, 0.95)',
           flex: 1,
         }}>
+          <AppLoader loading={loader} />
         <AuthHeader title="USER REGISTRATION" />
         {/* <KeyboardAwareScrollView
           keyboardShouldPersistTaps="handled"
           style={{flex: 1}}
           contentContainerStyle={{flex: 1}}> */}
         <ScrollView>
-          <View style={{flex: 1, justifyContent: 'center'}}>
+          <View style={{flex: 1, justifyContent: 'center', marginTop: hp(6)}}>
             <TextInput
               placeholder="NAME"
               placeholderTextColor="#706F6F"

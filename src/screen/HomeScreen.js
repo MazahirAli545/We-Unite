@@ -1,5 +1,5 @@
 //import liraries
-import React, {Component, useState} from 'react';
+import React, {Component, useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -15,12 +15,13 @@ import {
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
 import LinearGradient from 'react-native-linear-gradient';
-import AuthHeader from '../component/AuthHeader';
+import MainHeader from '../component/MainHeader';
 
 //images
 import backgroundDesign_1 from '../provider/local_Image_Provider/png/backgroundDesign_1.png';
 import {HomeDesignSVG} from '../provider/local_Image_Provider/svg/HomeDesignSVG';
 import PostImage from '../provider/local_Image_Provider/png/Image.png';
+import businessProfile from '../provider/local_Image_Provider/png/businessProfile.png';
 import Design_2 from '../provider/local_Image_Provider/png/Design_2.png';
 import Design_3 from '../provider/local_Image_Provider/png/Design_3.png';
 import homePostCard from '../provider/local_Image_Provider/png/homePostCard.png';
@@ -29,6 +30,7 @@ import profilePhoto from '../provider/local_Image_Provider/png/profilePhoto.png'
 
 import FooterComponent from '../component/FooterComponent';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import { makeRequest } from '../api/ApiInfo';
 
 // create a component
 const HomeScreen = () => {
@@ -59,6 +61,48 @@ const HomeScreen = () => {
     },
   ]);
 
+  const [profile, setProfile] = useState([]);
+
+  useEffect(() => {
+    getDetail();
+    getBusinessCategory();
+  }, []);
+
+  const getDetail = async () => {
+    try {
+      const response = await makeRequest('get_profile');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setProfile(Data);
+        }
+      }
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
+
+    const getBusinessCategory = async () => {
+      try {
+        //   setLoader(true);
+        const response = await makeRequest('category');
+
+        if (response) {
+          const {Status, Data} = response;
+
+          if (Status === true) {
+            setCategory(Data);
+          }
+        }
+        //   setLoader(false);
+      } catch (error) {
+        //   setLoader(false);
+        console.log(error.message);
+      }
+    };
+
   const categoryItem = ({item}) => {
     return (
       <View style={{marginHorizontal: wp(2)}}>
@@ -80,8 +124,13 @@ const HomeScreen = () => {
                 height: hp(4),
                 aspectRatio: 1 / 1,
                 borderWidth: 1,
-              }}></View>
-            <Text style={{color: '#706F6F'}}>{item.title}</Text>
+              }}>
+                <Image
+              source={businessProfile}
+              style={{height: hp(4), width: hp(4),alignSelf: 'center'}}
+            />
+              </View>
+            <Text style={{color: '#706F6F'}}>{item.name}</Text>
           </TouchableOpacity>
         </LinearGradient>
       </View>
@@ -137,8 +186,11 @@ const HomeScreen = () => {
     );
   };
 
+
+
   return (
     <SafeAreaView style={styles.container}>
+      {/* <MainHeader /> */}
       <Image
         source={backgroundDesign_1}
         style={{height: hp(25), aspectRatio: 1 / 1, alignSelf: 'flex-end'}}
@@ -153,24 +205,28 @@ const HomeScreen = () => {
         }}>
         <View
           style={{
-            // borderWidth: 1,
-            // marginHorizontal: wp(2),
             paddingHorizontal: hp(3),
             flexDirection: 'row',
             justifyContent: 'space-between',
             alignItems: 'center',
           }}>
-          {/* <AuthHeader title="Home" /> */}
           <Text
             style={{color: '#D60B52', fontSize: wp(4.5), fontWeight: '500', fontStyle: 'italic'}}>
-            Hey Eliana, how are you?
+            Hey {profile.first_name}, how are you?
           </Text>
 
           <View style={{flexDirection: 'row'}}>
-            <Image
-              source={profilePhoto}
-              style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
-            />
+            {profile.image === null ? (
+              <Image
+                source={businessProfile}
+                style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+              />
+            ) : (
+              <Image
+                source={{uri: profile.image}}
+                style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+              />
+            )}
 
             <Image
               source={globe}
@@ -218,7 +274,7 @@ const HomeScreen = () => {
             style={{width: '60%', marginVertical: hp(2), alignSelf: 'center'}}
           />
 
-           {/* category */}
+          {/* category */}
           <FlatList
             data={category}
             renderItem={categoryItem}
@@ -227,7 +283,7 @@ const HomeScreen = () => {
             style={{marginBottom: hp(2)}}
           />
 
-           {/* post */}
+          {/* post */}
           <FlatList
             data={category}
             renderItem={postItem}

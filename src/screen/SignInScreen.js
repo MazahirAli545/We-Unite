@@ -99,18 +99,16 @@ const SignInScreen = props => {
         password: inputs.password,
       };
 
-      // console.log('par', params);
-
       // setLoader(true);
       // calling api
 
       const response = await makeRequest('login', params, true);
 
       if (response) {
-        const {Status, message, Data} = response;
+        const {Status, message, Token, Data} = response;
 
         if (Status === true) {
-          await storeData(async_keys.auth_token, Data.token);
+          await storeData(async_keys.auth_token, Token);
           await storeData(async_keys.user_detail, Data);
 
           ToastAndroid.showWithGravityAndOffset(
@@ -129,6 +127,7 @@ const SignInScreen = props => {
             ToastAndroid.TOP,
           );
           // setPasswordError(true);
+          alert(message);
         }
       }
       // setLoader(false);

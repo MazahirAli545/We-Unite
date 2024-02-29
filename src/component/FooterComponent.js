@@ -115,7 +115,7 @@ const TabView = props => {
 
       <TouchableOpacity
         style={{alignItems: 'center'}}
-        // onPress={() => navigation.navigate('Profile')}
+        onPress={() => navigation.navigate('Setting')}
         >
         <Image
           source={Profile}

@@ -1,5 +1,5 @@
 //import liraries
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -30,10 +30,11 @@ import Search from '../provider/local_Image_Provider/png/search.png';
 
 import FooterComponent from '../component/FooterComponent';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import { makeRequest } from '../api/ApiInfo';
 // import {TextInput} from 'react-native-paper';
 
 // create a component
-const Directory = () => {
+const Directory = props => {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState([
     {
@@ -61,6 +62,79 @@ const Directory = () => {
       title: 'food',
     },
   ]);
+  const [popular, setPopular] = useState([
+    {
+      key: 1,
+      title: 'food',
+    },
+    {
+      key: 2,
+      title: 'About',
+    },
+    {
+      key: 3,
+      title: 'Night',
+    },
+    {
+      key: 4,
+      title: 'Cloths',
+    },
+    {
+      key: 5,
+      title: 'food',
+    },
+    {
+      key: 6,
+      title: 'food',
+    },
+  ]);
+  const [directory, setDirectory] = useState([
+    {
+      key: 1,
+      title: 'food',
+    },
+    {
+      key: 2,
+      title: 'About',
+    },
+    {
+      key: 3,
+      title: 'Night',
+    },
+    {
+      key: 4,
+      title: 'Cloths',
+    },
+    {
+      key: 5,
+      title: 'food',
+    },
+    {
+      key: 6,
+      title: 'food',
+    },
+  ]);
+
+  useEffect(() => {
+    getDirectory();
+  }, []);
+
+  const getDirectory = async () => {
+    try {
+      const response = await makeRequest('directory');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setPopular(Data.filter(item => item.Is_featured === 'on'));
+          setDirectory(Data.filter(item => item.Is_featured === 'off'));
+        }
+      }
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
 
   const updateSearch = search => {
     setSearch(search);
@@ -97,10 +171,10 @@ const Directory = () => {
 
   const popularItem = ({item}) => {
     return (
-      <TouchableOpacity
-        style={{marginHorizontal: wp(2), marginVertical: hp(2)}}>
+      <TouchableOpacity onPress={handleDetails}
+        style={{marginHorizontal: wp(2), marginVertical: hp(2), borderWidth: 1}}>
         <Image
-          source={popularDirectory}
+          source={{uri: item.banner_url}}
           resizeMode="cover"
           style={{height: hp(20), aspectRatio: 1 / 0.6, borderRadius: wp(3)}}
         />
@@ -123,7 +197,7 @@ const Directory = () => {
               flexDirection: 'row',
             }}>
             <Image
-              source={popularDirectory}
+              source={{uri: item.banner_url}}
               resizeMode="cover"
               style={{width: wp(25), aspectRatio: 12 / 10}}
             />
@@ -137,7 +211,7 @@ const Directory = () => {
                   fontSize: wp(4.5),
                   fontStyle: 'italic',
                 }}>
-                name
+                {item.posted_by}
               </Text>
             </View>
           </TouchableOpacity>
@@ -145,6 +219,10 @@ const Directory = () => {
       </View>
     );
   };
+
+  const handleDetails = () => {
+    props.navigation.navigate('DirectoryDetails')
+  }
 
   return (
     <SafeAreaView style={styles.container}>
@@ -234,14 +312,15 @@ const Directory = () => {
 
           <FlatList
             showsHorizontalScrollIndicator={false}
-            data={category}
+            data={popular}
             renderItem={popularItem}
             horizontal={true}
             keyExtractor={item => item.key}
             style={{marginBottom: hp(1), marginLeft: wp(4)}}
           />
+
           <FlatList
-            data={category}
+            data={directory}
             renderItem={postItem}
             keyExtractor={item => item.key}
             style={{marginBottom: hp(2)}}

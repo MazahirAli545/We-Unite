@@ -20,28 +20,29 @@ import logo from '../provider/local_Image_Provider/png/logo.png';
 
 import SubmitButton from '../component/SubmitButton';
 import { AuthContext } from '../provider/Context';
+import { async_keys, getData } from '../api/UserPreference';
 
 // create a component
 const SplashScreen = () => {
   const {setMainRoute} = useContext(AuthContext);
 
   useEffect(() => {
-    const timeOutID = setTimeout(async () => authCheck(), 2000);
+    const timeOutID = setTimeout(async () => authCheck(), 1000);
     
     return () => clearTimeout(timeOutID);
   }, []);
 
-  setMainRoute('LogoutStack');
+  // setMainRoute('LogoutStack');
 
-  // const authCheck = async () => {
-  //   const auth_token = await getData(async_keys.auth_token);
+  const authCheck = async () => {
+    const auth_token = await getData(async_keys.auth_token);
 
-  //   if (auth_token) {
-  //     setMainRoute('LoginStack');
-  //   } else {
-  //     setMainRoute('LogoutStack');
-  //   }
-  // };
+    if (auth_token) {
+      setMainRoute('LoginStack');
+    } else {
+      setMainRoute('LogoutStack');
+    }
+  };
 
   return (
     <ImageBackground
@@ -53,8 +54,8 @@ const SplashScreen = () => {
           'rgba(255, 255, 255, 0.5)',
           'rgba(255, 255, 255, 0.5)',
           'rgba(255, 255, 255, 0.5)',
-          'rgba(255, 255, 255, 1)',
-          'rgba(255, 255, 255, 1)',
+          'rgba(255, 255, 255, 0.6)',
+          'rgba(255, 255, 255, 0.6)',
           'rgba(255, 255, 255, 0.5)',
           'rgba(255, 255, 255, 0.5)',
           'rgba(255, 255, 255, 0.5)',

@@ -32,6 +32,7 @@ const AuthHeader = ({title, backDisable}) => {
           onPress={() => {
             navigation.goBack();
           }}>
+
           <Image
             source={back_button}
             style={[styles.backIconContainer, {height: hp(2), aspectRatio: 1 / 1}]}
@@ -60,6 +61,7 @@ const AuthHeader = ({title, backDisable}) => {
           height: hp(3),
           aspectRatio: 7.5 / 1,
           alignSelf: 'center',
+          tintColor: title === 'Profile' ? '#fff' : null
         }}
       />
     </View>

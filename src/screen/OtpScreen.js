@@ -1,26 +1,35 @@
 //import liraries
 import React, {Component, useContext, useEffect, useState} from 'react';
-import {View, Text, StyleSheet, ImageBackground} from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ImageBackground,
+  ToastAndroid,
+} from 'react-native';
 import SubmitButton from '../component/SubmitButton';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
 import AuthHeader from '../component/AuthHeader';
+import AppLoader from '../component/AppLoader';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import OTPInput from '../component/OTPInput';
 
 //images
 import BackgroundImage_1 from '../provider/local_Image_Provider/png/BackgroundImage_1.png';
-import { AuthContext } from '../provider/Context';
+import {AuthContext} from '../provider/Context';
+import {makeRequest} from '../api/ApiInfo';
 
 // create a component
 const OTP = ({route}) => {
   const {setMainRoute} = useContext(AuthContext);
-  const [email, setEmail] =useState(route?.params?.eMail)
+  const email = route?.params?.eMail;
   const [otp, setOtp] = useState('');
   const [otpError, setOtpError] = useState(false);
   const [countdown, setCountdown] = useState(120);
+  const [loader, setLoader] = useState(false);
 
   useEffect(() => {
     let interval;
@@ -41,116 +50,34 @@ const OTP = ({route}) => {
       .padStart(2, '0')}`;
   };
 
-  const handlePassword = () => {
-    setMainRoute('LoginStack');
-    // props.navigation.navigate('LoginNavigator');
+  const submit = ({navigation}) => {
+    if (otp.length < 4) {
+      setOtpError(true);
+      return false;
+    }
+
+    setLoader(true);
+    makeRequest('verify_otp', {email, otp}, true)
+      .then(result => {
+        const {Status, message} = result;
+        if (Status === true) {
+          // setMainRoute('LoginStack');
+          navigation.navigate('SignIn');
+        }
+        setLoader(false);
+        ToastAndroid.showWithGravity(
+          message,
+          ToastAndroid.LONG,
+          ToastAndroid.BOTTOM,
+        );
+      })
+      .catch(e => {
+        setLoader(false);
+        console.log('match-otp', e);
+      });
   };
 
   return (
-    // <View style={styles.container}>
-    //   <AuthHeader title="Enter Digit Verification" />
-
-    //   <KeyboardAwareScrollView
-    //     style={{flex: 1}}
-    //     keyboardShouldPersistTaps="handled">
-    //     {/* <View style={{alignItems: 'center'}}>
-    //       <OtpScreenImage />
-    //     </View> */}
-
-    //     <Text
-    //       style={{
-    //         fontWeight: '500',
-    //         fontSize: wp(6),
-    //         alignSelf: 'center',
-    //         letterSpacing: wp(1),
-    //         color: '#6C3082',
-    //         marginHorizontal: wp(5),
-    //         marginTop: hp(6),
-    //         marginBottom: hp(4),
-    //         textAlign: 'center',
-    //         textTransform: 'uppercase',
-    //         lineHeight: hp(6)
-    //       }}>
-    //       Enter 4-digit {'\n'}
-    //       <Text>Verification code</Text>
-    //     </Text>
-
-    //     <Text
-    //       style={{
-    //         marginHorizontal: wp(8),
-    //         color: '#828282',
-    //         alignSelf: 'center',
-    //         textAlign: 'center',
-    //         lineHeight: hp(4),
-    //       }}>
-    //       Code send to your email. This code will expired in{' '}
-    //       {formatTime(countdown)}
-    //     </Text>
-
-    //     <View style={styles.otpContainer}>
-    //       <OTPInput
-    //         code={otp}
-    //         setCode={setOtp}
-    //         maximumLength={4}
-    //         setOtpError={setOtpError}
-    //       />
-    //     </View>
-
-    //     <Text
-    //       style={{
-    //         color: '#D70000',
-    //         fontSize: wp(3),
-    //         fontWeight: '500',
-    //         marginHorizontal: wp(5),
-    //       }}>
-    //       {otpError ? `The code that you've entered is incorrect please try again.` : ''}
-    //     </Text>
-
-    //     {/* <SubmitButton
-    //       onPress={submit}
-    //       title="Verify"
-    //       style={{
-    //         marginTop: hp(5),
-    //         marginBottom: hp(3),
-    //         marginHorizontal: wp(5),
-    //       }}
-    //     /> */}
-
-    //     {/* {countdown > 0 ? (
-    //       <Text
-    //         style={{
-    //           alignSelf: 'center',
-    //           marginHorizontal: wp(5),
-    //           color: 'red',
-    //           fontWeight: '600',
-    //           fontSize: wp(4),
-    //         }}>
-    //         {formatTime(countdown)}
-    //       </Text>
-    //     ) : null} */}
-
-    //     {/* {countdown === 0 && (
-    //       <TouchableOpacity onPress={handleResend}>
-    //         <Text
-    //           style={{
-    //             alignSelf: 'center',
-    //             color: '#000',
-    //             fontWeight: '600',
-    //             fontSize: wp(4),
-    //           }}>
-    //           Resend OTP
-    //         </Text>
-    //       </TouchableOpacity>
-    //     )} */}
-
-    //     <SubmitButton
-    //       title="Submit"
-    //       style={{marginTop: hp(10)}}
-    //       onPress={handlePassword}
-    //     />
-    //   </KeyboardAwareScrollView>
-    // </View>
-
     <ImageBackground
       source={BackgroundImage_1}
       resizeMode="cover"
@@ -160,13 +87,11 @@ const OTP = ({route}) => {
           backgroundColor: 'rgba(255, 255, 255, 0.95)',
           flex: 1,
         }}>
+        <AppLoader loading={loader} />
         <AuthHeader title="Enter Digit Verification" />
         <KeyboardAwareScrollView
           style={{flex: 1}}
           keyboardShouldPersistTaps="handled">
-          {/* <View style={{alignItems: 'center'}}>
-          <OtpScreenImage />
-        </View> */}
 
           <Text
             style={{
@@ -222,7 +147,7 @@ const OTP = ({route}) => {
           <SubmitButton
             title="Submit"
             style={{marginTop: hp(10)}}
-            onPress={handlePassword}
+            onPress={submit}
           />
         </KeyboardAwareScrollView>
       </View>

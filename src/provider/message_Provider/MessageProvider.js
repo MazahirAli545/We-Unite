@@ -9,6 +9,7 @@ class Message {
   number = 'Please enter your number';
   password = 'Please enter password (Max. 6)';
   upload_image = 'please upload profile image';
+  empty_businessName = 'Please enter your Business name';
 }
 
 export const MessageProvider = new Message();

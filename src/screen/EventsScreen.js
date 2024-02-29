@@ -94,7 +94,7 @@ const Events = props => {
       image: 'image_url',
     },
   ]);
-  const [currentEvents, setCurrentEvents] = useState([
+  const [upcomingEvents, setUpcomingEvents] = useState([
     {
       id: 1,
       name: 'Festival Chinatown',
@@ -210,13 +210,15 @@ const Events = props => {
 
   const getEvent = async () => {
     try {
-      const response = await makeRequest(BASE_URL + 'event_listing');
+      const response = await makeRequest('event_listing');
 
       if (response) {
         const {Status, Data} = response;
 
         if (Status === true) {
-          setPopularEvents(Data);
+          setPopularEvents(Data.popular_events);
+          setUpcomingEvents(Data.upcoming_events);
+          setPastEvents(Data.past_event)
         }
       }
     } catch (error) {
@@ -243,7 +245,7 @@ const Events = props => {
             marginHorizontal: wp(3),
           }}>
           <Image
-            source={PostImage}
+            source={{uri: item.image}}
             style={{
               height: hp(25),
               aspectRatio: 1 / 1,
@@ -327,7 +329,7 @@ const Events = props => {
             flex: 1,
           }}>
           <Image
-            source={popularDirectory}
+            source={{uri: item.image}}
             resizeMode="cover"
             style={{
               width: wp(20),
@@ -616,7 +618,7 @@ const Events = props => {
                 },
                 // selectedTab === 1 && {fontWeight: '900'},
               ]}>
-              Current Events
+              Upcoming Events
             </Text>
           </TouchableOpacity>
 
@@ -653,14 +655,14 @@ const Events = props => {
 
         {selectedTab === 1 ? (
           <FlatList
-            data={popularEvents}
+            data={upcomingEvents}
             renderItem={postItem}
             keyExtractor={item => item.key}
             style={{marginBottom: hp(2)}}
           />
         ) : selectedTab === 2 ? (
           <FlatList
-            data={popularEvents}
+            data={pastEvents}
             renderItem={postItem}
             keyExtractor={item => item.key}
             style={{marginBottom: hp(2)}}

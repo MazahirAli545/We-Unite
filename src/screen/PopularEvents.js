@@ -1,5 +1,5 @@
 //import liraries
-import React, {Component, useState} from 'react';
+import React, {Component, useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -19,6 +19,7 @@ import PostImage from '../provider/local_Image_Provider/png/Image.png';
 import homePostCard from '../provider/local_Image_Provider/png/homePostCard.png';
 import Design from '../provider/local_Image_Provider/png/Design.png';
 import popularDirectory from '../provider/local_Image_Provider/png/popularDirectory.png';
+import { makeRequest } from '../api/ApiInfo';
 
 // create a component
 const PopularEvents = () => {
@@ -73,6 +74,26 @@ const PopularEvents = () => {
     },
   ]);
 
+  useEffect(() => {
+    getEvent();
+  }, []);
+
+  const getEvent = async () => {
+    try {
+      const response = await makeRequest('all_popular_event');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setCategory(Data);
+        }
+      }
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
+
   const postItem = ({item}) => {
     return (
       <View style={{}}>
@@ -91,7 +112,7 @@ const PopularEvents = () => {
             flex: 1,
           }}>
           <Image
-            source={popularDirectory}
+            source={{uri: item.image}}
             resizeMode="cover"
             style={{
               width: wp(20),

@@ -46,6 +46,7 @@ import AppLoader from "../component/AppLoader";
 const UserRegistration = props => {
   const [error, setError] = useState({
     name: false,
+    lastName: false,
     email: false,
     number: false,
     password: false,
@@ -53,6 +54,7 @@ const UserRegistration = props => {
 
   const [inputs, setInputs] = useState({
     name: '',
+    lastName: '',
     email: '',
     number: '',
     password: '',
@@ -60,6 +62,7 @@ const UserRegistration = props => {
 
   const [loader, setLoader] = useState(false);
   const [name, setName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [number, setNumber] = useState('');
   const [password, setPassword] = useState('');
@@ -73,6 +76,13 @@ const UserRegistration = props => {
     const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
     setError({...error, name: false});
     setName(sanitizedText);
+  };
+
+  const handleLastChange = text => {
+    //  Remove non-alphabetic characters using a regular expression
+    const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
+    setError({...error, name: false});
+    setLastName(sanitizedText);
   };
 
   const handleEmailChange = text => {
@@ -192,7 +202,8 @@ const UserRegistration = props => {
 
     // preparing params
     const params = {
-      name: inputs.name,
+      first_name: inputs.name,
+      last_name: inputs.lastName,
       email: inputs.email,
       mobile: inputs.number,
       password: inputs.password,
@@ -235,7 +246,7 @@ const UserRegistration = props => {
         <ScrollView>
           <View style={{flex: 1, justifyContent: 'center', marginTop: hp(6)}}>
             <TextInput
-              placeholder="NAME"
+              placeholder="FIRST NAME"
               placeholderTextColor="#706F6F"
               textColor="#000"
               value={name}
@@ -257,6 +268,30 @@ const UserRegistration = props => {
                 {MessageProvider.empty_name}
               </Text>
             )}
+            <TextInput
+              placeholder="LAST NAME"
+              placeholderTextColor="#706F6F"
+              textColor="#000"
+              value={lastName}
+              onChangeText={text => {
+                handleInputs('lastName', text);
+                handleLastChange(text);
+              }}
+              style={styles.inputContainer}
+            />
+            {error.lastName && (
+              <Text
+                style={{
+                  color: '#D70000',
+                  fontSize: wp(3),
+                  fontWeight: '500',
+                  top: 5,
+                  marginHorizontal: wp(8),
+                }}>
+                {MessageProvider.empty_name}
+              </Text>
+            )}
+            
             <TextInput
               placeholder="EMAIL"
               placeholderTextColor="#706F6F"
@@ -280,6 +315,7 @@ const UserRegistration = props => {
                 {MessageProvider.valid_email}
               </Text>
             )}
+
             <TextInput
               placeholder="MOBILE NUMBER"
               placeholderTextColor="#706F6F"

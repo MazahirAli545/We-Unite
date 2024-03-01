@@ -8,6 +8,7 @@ import {
   TextInput,
   Image,
   TouchableOpacity,
+  ToastAndroid,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -26,9 +27,12 @@ import AuthHeader from '../component/AuthHeader';
 import BackgroundImage_1 from '../provider/local_Image_Provider/png/BackgroundImage_1.png';
 import ic_show from '../provider/local_Image_Provider/png/ic_show.png';
 import ic_hide from '../provider/local_Image_Provider/png/ic_hide.png';
+import AppLoader from '../component/AppLoader';
+import { makeRequest } from '../api/ApiInfo';
 
 // create a component
-const SignInScreen = props => {
+const SignInScreen = ({navigation}) => {
+  const [loader, setLoader] = useState(false);
   const [error, setError] = useState({
     email: false,
   });
@@ -49,9 +53,32 @@ const SignInScreen = props => {
     setInputs({...inputs, [key]: val});
   };
 
-  const handleSent = () => {
-    props.navigation.navigate('OtpScreen')
-  }
+  // const handleSent = () => {
+  //   props.navigation.navigate('OtpScreen')
+  // }
+
+  const handleSent = async () => {
+    try {
+      setLoader(true);
+      makeRequest('forget_password', {email: email}, true)
+        .then(result => {
+          const {Status, message} = result;
+          if (Status === true) {
+            navigation.navigate('ForgetOTP', {email});
+          }
+          setLoader(false);
+          ToastAndroid.showWithGravity(
+            message,
+            ToastAndroid.LONG,
+            ToastAndroid.BOTTOM,
+          );
+        })
+        .catch(e => setLoader(false));
+    } catch (error) {
+      setLoader(false);
+      console.log('verify-number', error);
+    }
+  };
 
   return (
     <ImageBackground
@@ -63,6 +90,7 @@ const SignInScreen = props => {
           backgroundColor: 'rgba(255, 255, 255, 0.95 )',
           flex: 1,
         }}>
+            <AppLoader loading={loader} />
         <AuthHeader title="FORGET YOUR PASSWORD" />
         <KeyboardAwareScrollView
           keyboardShouldPersistTaps="handled"
@@ -141,6 +169,7 @@ const styles = StyleSheet.create({
     marginVertical: hp(5),
     paddingHorizontal: wp(5),
     fontSize: wp(3.5),
+    color: '#000'
   },
 });
 

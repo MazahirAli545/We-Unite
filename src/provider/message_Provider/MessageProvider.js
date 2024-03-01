@@ -1,15 +1,13 @@
 class Message {
-  empty_name = 'Please enter your full name';
-  valid_email = 'Please enter valid emaill';
-  gender = 'Please select your gender';
-  dob = 'Please select your date of birth';
-  state = 'Please select your state';
-  city = 'Please select your city';
-  bloodGroup = 'Please select your blood group';
-  number = 'Please enter your number';
-  password = 'Please enter password (Max. 6)';
+  empty_name = 'Please enter your first name';
+  empty_last = 'Please enter your last name';
+  valid_email = 'PLEASE ENTER YOUR VALID EMAIL';
+  number = 'Please enter your Mobile Number';
+  password = 'Please enter password (Min. 6)';
   upload_image = 'please upload profile image';
   empty_businessName = 'Please enter your Business name';
+  empty_businessImage = 'Please enter your Business Image';
+  empty_profile = 'Please enter your Profile Image';
 }
 
 export const MessageProvider = new Message();

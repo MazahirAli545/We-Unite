@@ -8,6 +8,7 @@ import {
   TextInput,
   Image,
   TouchableOpacity,
+  ToastAndroid,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -27,29 +28,26 @@ import BackgroundImage_1 from '../provider/local_Image_Provider/png/BackgroundIm
 import ic_show from '../provider/local_Image_Provider/png/ic_show.png';
 import ic_hide from '../provider/local_Image_Provider/png/ic_hide.png';
 import AuthHeader from '../component/AuthHeader';
+import {makeRequest} from '../api/ApiInfo';
+import AppLoader from '../component/AppLoader';
 
 // create a component
-const CreatePassword = props => {
+const CreatePassword = ({route, navigation}) => {
+  const [loader, setLoader] = useState(false);
   const [error, setError] = useState({
-    email: false,
-    password: false,
+    password: true,
+    confirmPassword: true,
   });
 
   const [inputs, setInputs] = useState({
-    email: '',
     password: '',
+    confirmPassword: '',
   });
 
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-
-  const handleEmailChange = text => {
-    setError({...error, email: false});
-    setEmail(text);
-  };
+  const email = route?.params?.eMail;
 
   const handleInputs = (key, val) => {
-    setError({...error, [key]: false});
+    setError(false);
     setInputs({...inputs, [key]: val});
   };
 
@@ -59,8 +57,43 @@ const CreatePassword = props => {
     setHidePassword(!hidePassword);
   };
 
+  // const handlePassword = () => {
+  //   props.navigation.navigate('PasswordSet');
+  // };
+
   const handlePassword = () => {
-    props.navigation.navigate('PasswordSet');
+    const {password, confirmPassword} = inputs;
+    if (password.trim() === '') {
+      setError(true);
+      return false;
+    }
+    if (password !== confirmPassword) {
+      alert('Pasword does not match!');
+      return false;
+    }
+    const params = {email: email, password: password};
+    // let params = route?.params;
+    // params.password = password;
+
+    setLoader(true);
+    makeRequest('change_password', params, true)
+      .then(result => {
+        const {Status, message} = result || {};
+        if (Status === true) {
+          navigation.navigate('PasswordSet');
+        }
+
+        setLoader(false);
+        ToastAndroid.showWithGravity(
+          message,
+          ToastAndroid.LONG,
+          ToastAndroid.BOTTOM,
+        );
+      })
+      .catch(e => {
+        setLoader(false);
+        console.log('error', e);
+      });
   };
 
   return (
@@ -73,15 +106,14 @@ const CreatePassword = props => {
           backgroundColor: 'rgba(255, 255, 255, 0.95)',
           flex: 1,
         }}>
-            <AuthHeader title="SET PASSWORD" />
+        <AppLoader loading={loader} />
+        <AuthHeader title="SET PASSWORD" />
         <KeyboardAwareScrollView
           keyboardShouldPersistTaps="handled"
           style={{flex: 1}}
           contentContainerStyle={{flex: 1}}>
           <View style={{flex: 1, justifyContent: 'center'}}>
-
-            <View style={{marginHorizontal: wp(8),}}>
-              
+            <View style={{marginHorizontal: wp(8)}}>
               <View style={styles.inputContainer}>
                 <TextInput
                   placeholder="CREATE NEW PASSWORD"
@@ -90,8 +122,7 @@ const CreatePassword = props => {
                   style={styles.formText}
                   // value={pin}
                   secureTextEntry={hidePassword}
-                  // maxLength={4}
-                  // onChangeText={handlePinChange}
+                  onChangeText={text => handleInputs('password', text)}
                 />
 
                 <TouchableOpacity
@@ -113,8 +144,7 @@ const CreatePassword = props => {
                   style={styles.formText}
                   // value={pin}
                   secureTextEntry={hidePassword}
-                  // maxLength={4}
-                  // onChangeText={handlePinChange}
+                  onChangeText={text => handleInputs('confirmPassword', text)}
                 />
 
                 <TouchableOpacity
@@ -129,8 +159,11 @@ const CreatePassword = props => {
               </View>
             </View>
 
-            <SubmitButton title="SET PASSWORD" style={{marginTop: hp(25)}} onPress={handlePassword} />
-
+            <SubmitButton
+              title="SET PASSWORD"
+              style={{marginTop: hp(25)}}
+              onPress={handlePassword}
+            />
           </View>
         </KeyboardAwareScrollView>
       </View>
@@ -159,6 +192,7 @@ const styles = StyleSheet.create({
     paddingVertical: hp(2),
     fontSize: wp(3.5),
     flex: 1,
+    color: '#000',
   },
   buttonImage: {
     resizeMode: 'contain',

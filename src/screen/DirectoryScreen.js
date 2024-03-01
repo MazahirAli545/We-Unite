@@ -16,6 +16,7 @@ import {
 } from 'react-native-responsive-screen';
 import LinearGradient from 'react-native-linear-gradient';
 import {SearchBar} from '@rneui/themed';
+import ShimmerPlaceHolder from 'react-native-shimmer-placeholder';
 
 //images
 import backgroundDesign_2 from '../provider/local_Image_Provider/png/backgroundDesign_2.png';
@@ -25,17 +26,20 @@ import Design_3 from '../provider/local_Image_Provider/png/Design_3.png';
 import homePostCard from '../provider/local_Image_Provider/png/homePostCard.png';
 import globe from '../provider/local_Image_Provider/png/globe.png';
 import profilePhoto from '../provider/local_Image_Provider/png/profilePhoto.png';
-import popularDirectory from '../provider/local_Image_Provider/png/popularDirectory.png';
+import businessProfile from '../provider/local_Image_Provider/png/businessProfile.png';
 import Search from '../provider/local_Image_Provider/png/search.png';
 
 import FooterComponent from '../component/FooterComponent';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import { makeRequest } from '../api/ApiInfo';
+import {makeRequest} from '../api/ApiInfo';
 // import {TextInput} from 'react-native-paper';
 
 // create a component
 const Directory = props => {
   const [search, setSearch] = useState('');
+  const [profile, setProfile] = useState([]);
+  const [loading, setLoading] = useState(true); // State to manage loading
+
   const [category, setCategory] = useState([
     {
       key: 1,
@@ -117,10 +121,13 @@ const Directory = props => {
 
   useEffect(() => {
     getDirectory();
+    getDetail();
+    getBusinessCategory();
   }, []);
 
   const getDirectory = async () => {
     try {
+      setLoading(true);
       const response = await makeRequest('directory');
 
       if (response) {
@@ -131,7 +138,48 @@ const Directory = props => {
           setDirectory(Data.filter(item => item.Is_featured === 'off'));
         }
       }
+
+      setLoading(false);
     } catch (error) {
+      setLoading(false);
+      console.log(error.message);
+    }
+  };
+
+  const getDetail = async () => {
+    try {
+      setLoading(true);
+      const response = await makeRequest('get_profile');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setProfile(Data);
+        }
+      }
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      console.log(error.message);
+    }
+  };
+
+  const getBusinessCategory = async () => {
+    try {
+      setLoading(true);
+      const response = await makeRequest('category');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setCategory(Data);
+        }
+      }
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
       console.log(error.message);
     }
   };
@@ -160,9 +208,14 @@ const Directory = props => {
               style={{
                 height: hp(4),
                 aspectRatio: 1 / 1,
-                borderWidth: 1,
-              }}></View>
-            <Text style={{color: '#706F6F'}}>{item.title}</Text>
+                // borderWidth: 1,
+              }}>
+              <Image
+                source={businessProfile}
+                style={{height: hp(4), width: hp(4), alignSelf: 'center'}}
+              />
+            </View>
+            <Text style={{color: '#706F6F'}}>{item.name}</Text>
           </TouchableOpacity>
         </LinearGradient>
       </View>
@@ -171,8 +224,13 @@ const Directory = props => {
 
   const popularItem = ({item}) => {
     return (
-      <TouchableOpacity onPress={handleDetails}
-        style={{marginHorizontal: wp(2), marginVertical: hp(2), borderWidth: 1}}>
+      <TouchableOpacity
+        // onPress={handleDetails}
+        style={{
+          marginHorizontal: wp(2),
+          marginVertical: hp(2),
+          borderWidth: 1,
+        }}>
         <Image
           source={{uri: item.banner_url}}
           resizeMode="cover"
@@ -220,11 +278,96 @@ const Directory = props => {
     );
   };
 
-  const handleDetails = () => {
-    props.navigation.navigate('DirectoryDetails')
-  }
+  // const handleDetails = () => {
+  //   props.navigation.navigate('DirectoryDetails') 
+  // }
 
-  return (
+  // const handleDetails = () => {
+  //   props.navigation.navigate('Roughf');
+  // };
+
+  return loading ? (
+    <View style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>
+      {/* Shimmer effect for WE ARE WeUNITE */}
+      <ShimmerPlaceHolder
+        LinearGradient={LinearGradient}
+        style={{width: '100%', height: hp(5), marginVertical: hp(2)}}
+        autoRun={true}
+        visible={false}
+      />
+      {/* Shimmer effect for other text */}
+      <ShimmerPlaceHolder
+        LinearGradient={LinearGradient}
+        style={{width: '80%', height: hp(8), marginVertical: hp(2)}}
+        autoRun={true}
+        visible={false}
+      />
+      {/* Shimmer effect for category */}
+      <FlatList
+        data={[1, 2, 3, 4, 5]} // Placeholder data
+        renderItem={() => (
+          <ShimmerPlaceHolder
+            LinearGradient={LinearGradient}
+            style={{
+              height: hp(10),
+              width: hp(10),
+              marginBottom: hp(2),
+              marginHorizontal: wp(2),
+              marginVertical: wp(2),
+            }}
+            autoRun={true}
+            visible={false}
+          />
+        )}
+        keyExtractor={(_, index) => index.toString()}
+        horizontal={true}
+        showsHorizontalScrollIndicator={false}
+      />
+      {/* Shimmer effect for popular */}
+      <FlatList
+        showsHorizontalScrollIndicator={false}
+        data={[1, 2, 3]} // Placeholder data
+        horizontal={true}
+        renderItem={() => (
+          <View style={{marginVertical: hp(2)}}>
+            <ShimmerPlaceHolder
+              LinearGradient={LinearGradient}
+              style={{
+                height: hp(20),
+                aspectRatio: 1 / 0.6,
+                marginVertical: hp(2),
+                marginHorizontal: wp(2),
+                borderRadius: wp(4),
+              }}
+              autoRun={true}
+              visible={false}
+            />
+          </View>
+        )}
+        keyExtractor={(_, index) => index.toString()}
+      />
+      {/* Shimmer effect for popular */}
+      <FlatList
+        data={[1, 2, 3]} // Placeholder data
+        renderItem={() => (
+          <View style={{marginVertical: hp(2)}}>
+            <ShimmerPlaceHolder
+              LinearGradient={LinearGradient}
+              style={{
+                height: hp(15),
+                width: '90%',
+                // marginBottom: hp(2),
+                borderRadius: wp(4),
+              }}
+              autoRun={true}
+              visible={false}
+            />
+          </View>
+        )}
+        keyExtractor={(_, index) => index.toString()}
+      />
+    </View>
+  ) : (
     <SafeAreaView style={styles.container}>
       <Image
         source={backgroundDesign_2}
@@ -261,14 +404,22 @@ const Directory = props => {
               fontWeight: '500',
               fontStyle: 'italic',
             }}>
-            Hey Eliana, what are you {'\n'}exploring today, Lovely?
+            Hey {profile.first_name}, what are you {'\n'}exploring today,
+            Lovely?
           </Text>
 
           <View style={{flexDirection: 'row'}}>
-            <Image
-              source={profilePhoto}
-              style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
-            />
+            {profile.profile === null ? (
+              <Image
+                source={businessProfile}
+                style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+              />
+            ) : (
+              <Image
+                source={{uri: profile.profile}}
+                style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+              />
+            )}
 
             <Image
               source={globe}
@@ -299,10 +450,11 @@ const Directory = props => {
         <View
           style={
             {
-                // marginTop: hp(-8)
+              // marginTop: hp(-8)
             }
           }>
           <FlatList
+            showsHorizontalScrollIndicator={false}
             data={category}
             renderItem={categoryItem}
             horizontal={true}
@@ -320,6 +472,7 @@ const Directory = props => {
           />
 
           <FlatList
+            showsVerticalScrollIndicator={false}
             data={directory}
             renderItem={postItem}
             keyExtractor={item => item.key}

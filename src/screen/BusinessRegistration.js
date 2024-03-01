@@ -21,13 +21,8 @@ import {useCamera} from 'react-native-camera-hooks';
 import ImageResizer from 'react-native-image-resizer';
 import Modal from 'react-native-modal';
 
-import Feather from 'react-native-vector-icons/Feather';
 import {MessageProvider} from '..//provider/message_Provider/MessageProvider';
-import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
-import {Divider} from 'react-native-paper';
 import SubmitButton from '../component/SubmitButton';
-import NormalButton from '../component/NormalButton';
-import Entypo from 'react-native-vector-icons/Entypo';
 import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
 
 //images
@@ -47,6 +42,7 @@ const BusinessRegistration = props => {
   const [error, setError] = useState({
     businessName: false,
     ownerName: false,
+    lastName: false,
     email: false,
     number: false,
     selectedCategory: false,
@@ -65,6 +61,7 @@ const BusinessRegistration = props => {
   const [inputs, setInputs] = useState({
     businessName: '',
     ownerName: '',
+    lastName: '',
     email: '',
     number: '',
     selectedCategory: '',
@@ -82,29 +79,19 @@ const BusinessRegistration = props => {
 
   const [businessName, setBusinessName] = useState('');
   const [ownerName, setOwnerName] = useState('');
+  const [lastName, setlastName] = useState('');
   const [email, setEmail] = useState('');
   const [number, setNumber] = useState('');
   const [category, setCategory] = useState([
-    {
-      name: 'qwe',
-    },
-    {
-      name: 'qe',
-    },
-    {
-      name: 'qw',
-    },
+    
   ]);
   const [selectedCategory, setSelectedCategory] = useState('');
   const [country, setCountry] = useState([
     {
-      name: 'qwe',
+      name: 'UNITED ARAB EMIRATES',
     },
     {
-      name: 'qe',
-    },
-    {
-      name: 'qw',
+      name: 'KINGDOM OF SAUDI ARABIA',
     },
   ]);
   const [selectedCountry, setSelectedCountry] = useState('');
@@ -118,12 +105,14 @@ const BusinessRegistration = props => {
   const [linkedin, setLinkedin] = useState('');
   const [website, setWebsite] = useState('');
   const [profilePicture, setProfilePicture] = useState(null);
-  const [businessImage, setbusinessImage] = useState(null);
+  const [businessImage, setbusinessImage] = useState([]);
   const [modalVisible, setModalVisible] = useState(false);
   const [modalVisible1, setModalVisible1] = useState(false);
   const [showCamera, setShowCamera] = useState(false);
   const [showCamera1, setShowCamera1] = useState(false);
   const [{cameraRef}, {takePicture}] = useCamera(null);
+
+  const [showButton, setshowButton] = useState(true);
 
   const handleBusinessNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
@@ -131,11 +120,19 @@ const BusinessRegistration = props => {
     setError({...error, businessName: false});
     setBusinessName(sanitizedText);
   };
+
   const handleOwnerNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
     const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
     setError({...error, ownerName: false});
     setOwnerName(sanitizedText);
+  };
+
+  const handleLastNameChange = text => {
+    //  Remove non-alphabetic characters using a regular expression
+    const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
+    setError({...error, lastName: false});
+    setlastName(sanitizedText);
   };
 
   const handleEmailChange = text => {
@@ -266,7 +263,7 @@ const BusinessRegistration = props => {
     });
   };
 
-  const handleAadharCameraUpload = async () => {
+  const handleProfileCameraUpload = async () => {
     try {
       // const {uri} = await takePicture(options);
       const options = {quality: 0.5, base64: true};
@@ -297,35 +294,50 @@ const BusinessRegistration = props => {
     }
   };
 
-  const handlePanFileUpload = () => {
+  const handleBusinessFileUpload = async () => {
     const newWidth = 500;
     const newHeight = 500;
 
-    launchImageLibrary({mediaType: 'photo'}, async response => {
-      if (!response.didCancel && !response.error) {
-        const resizedImageURI = await ImageResizer.createResizedImage(
-          response.assets[0].uri,
-          newWidth,
-          newHeight,
-          'JPEG',
-          100,
-        );
-        const imagePath = resizedImageURI.path;
+    // Limiting the selection to only 5 images
+    if (businessImage.length >= 5) {
+      alert('You can only select up to 5 images.');
+      return;
+    }
 
-        // Use rn-fetch-blob to read the image file
-        const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
-        setbusinessImage(imageBase64);
+    try {
+      const response = await launchImageLibrary({
+        mediaType: 'photo',
+        multiple: true,
+      });
+
+      if (!response.didCancel && !response.error) {
+        const resizedImages = await Promise.all(
+          response.assets.map(async asset => {
+            const resizedImage = await ImageResizer.createResizedImage(
+              asset.uri,
+              newWidth,
+              newHeight,
+              'JPEG',
+              100,
+            );
+            return {uri: resizedImage.uri};
+          }),
+        );
+
+        // Combining new images with existing ones but limiting to 5
+        setbusinessImage([
+          ...resizedImages.slice(0, 5 - businessImage.length),
+          ...businessImage,
+        ]);
         setShowCamera1(false);
         setModalVisible1(false);
       }
-    });
+    } catch (error) {
+      console.log('Error selecting image:', error);
+    }
   };
 
-  const handlePanCameraUpload = async () => {
-    // if (retake === false) {
-    //   console.log(picture);
-    //   setRetake(true);
-    // } else {
+  const handleBusinessCameraUpload = async () => {
     try {
       // const {uri} = await takePicture(options);
       const options = {quality: 0.5, base64: true};
@@ -356,28 +368,28 @@ const BusinessRegistration = props => {
     }
   };
 
-    useEffect(() => {
-      getBusinessCategory();
-    }, []);
+  useEffect(() => {
+    getBusinessCategory();
+  }, []);
 
-    const getBusinessCategory = async () => {
-      try {
-        //   setLoader(true);
-        const response = await makeRequest('category');
+  const getBusinessCategory = async () => {
+    try {
+      //   setLoader(true);
+      const response = await makeRequest('category');
 
-        if (response) {
-          const {Status, Data} = response;
+      if (response) {
+        const {Status, Data} = response;
 
-          if (Status === true) {
-            setCategory(Data);
-          }
+        if (Status === true) {
+          setCategory(Data);
         }
-        //   setLoader(false);
-      } catch (error) {
-        //   setLoader(false);
-        console.log(error.message);
       }
-    };
+      //   setLoader(false);
+    } catch (error) {
+      //   setLoader(false);
+      console.log(error.message);
+    }
+  };
 
   const handleSignIn = () => {
     props.navigation.navigate('SignIn');
@@ -403,7 +415,8 @@ const BusinessRegistration = props => {
     // preparing params
     const params = {
       business_name: inputs.businessName,
-      owner_name: inputs.ownerName,
+      first_name: inputs.ownerName,
+      last_name: inputs.lastName,
       mobile: inputs.number,
       business_category: inputs.selectedCategory,
       country: inputs.selectedCountry,
@@ -418,7 +431,7 @@ const BusinessRegistration = props => {
       tiktok: inputs.tiktok,
       linkedIn: inputs.linkedin,
       website: inputs.website,
-      business_image: 'data:image/jpeg;base64,' + businessImage,
+      'business_image[]' : businessImage,
     };
 
     // setLoader(true);
@@ -498,13 +511,6 @@ const BusinessRegistration = props => {
               </TouchableOpacity>
             )}
 
-            {/* <Entypo
-              name="camera"
-              size={24}
-              color={'#fff'}
-              style={{position: 'absolute', top: hp(23), left: wp(56)}}
-            /> */}
-
             <Modal
               style={{margin: 0}}
               animationType="slide"
@@ -574,122 +580,61 @@ const BusinessRegistration = props => {
               </View>
             </Modal>
 
-            {/* <TouchableOpacity
-              onPress={handleCombinedUpload1}
+            <ScrollView horizontal style={{marginHorizontal: wp(2)}}>
+              {businessImage.map((image, index) => (
+                <Image
+                  key={index}
+                  source={image}
+                  resizeMode="cover"
+                  style={{
+                    height: hp(15),
+                    aspectRatio: 2 / 1,
+                    borderRadius: wp(3),
+                    borderWidth: 1,
+                    alignSelf: 'center',
+                    marginVertical: hp(2),
+                    marginRight: wp(2),
+                  }}
+                />
+              ))}
+            </ScrollView>
+
+            <TouchableOpacity
+              disabled={businessImage.length >= 5}
+              onPress={handleBusinessFileUpload}
               activeOpacity={0.8}
               style={[
                 styles.inputContainer,
                 {
                   paddingVertical: hp(2),
                   justifyContent: 'center',
-                  borderColor: businessImage === null ? '#D0D0D0' : '#D60B52',
+                  borderColor: '#D0D0D0',
                 },
               ]}>
-              {businessImage === null ? (
-                <View style={{flexDirection: 'row'}}>
-                  <Text
-                    style={{
-                      color: '#706F6F',
-                      textTransform: 'uppercase',
-                      alignSelf: 'center',
-                    }}>
-                    Upload Business Gallery
-                  </Text>
-                </View>
-              ) : (
-                // <View
-                //   style={{
-                //     flexDirection: 'row',
-                //     justifyContent: 'space-around',
-                //   }}>
-                <Image
-                  source={{uri: 'data:image/jpeg;base64,' + businessImage}}
-                  resizeMode="cover"
+              <View style={{flexDirection: 'row'}}>
+                <Text
                   style={{
-                    height: hp(3),
-                    aspectRatio: 1 / 1,
-                    borderRadius: wp(100),
-                    borderWidth: 1,
-                    borderColor: '#D60B52',
-                  }}
-                />
-                //   <Text
-                //     style={{
-                //       color: '#D60B52',
-                //       textTransform: 'uppercase',
-                //       alignSelf: 'center',
-                //       marginLeft: wp(2),
-                //     }}>
-                //     Profile Uploaded
-                //   </Text>
-                // </View>
-              )}
+                    color: '#706F6F',
+                    textTransform: 'uppercase',
+                    alignSelf: 'center',
+                  }}>
+                  {businessImage.length <= 0
+                    ? 'Upload Business Gallery'
+                    : businessImage.length <= 1
+                    ? 'Add More (1/5)'
+                    : businessImage.length <= 2
+                    ? 'Add More (2/5)'
+                    : businessImage.length <= 3
+                    ? 'Add More (3/5)'
+                    : businessImage.length <= 4
+                    ? 'Add More (4/5)'
+                    : 'Done (5/5)'}
+                </Text>
+              </View>
             </TouchableOpacity>
-            {error.businessImage && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.upload_image}
-              </Text>
-            )} */}
+            {/* )} */}
 
-            {businessImage === null ? (
-              <TouchableOpacity
-                onPress={handleCombinedUpload1}
-                activeOpacity={0.8}
-                style={[
-                  styles.inputContainer,
-                  {
-                    paddingVertical: hp(2),
-                    justifyContent: 'center',
-                    borderColor: businessImage === null ? '#D0D0D0' : '#D60B52',
-                  },
-                ]}>
-                <View style={{flexDirection: 'row'}}>
-                  <Text
-                    style={{
-                      color: '#706F6F',
-                      textTransform: 'uppercase',
-                      alignSelf: 'center',
-                    }}>
-                    Upload Business Gallery
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            ) : (
-              <Image
-                source={{uri: 'data:image/jpeg;base64,' + businessImage}}
-                resizeMode="cover"
-                style={{
-                  height: hp(15),
-                  aspectRatio: 2 / 1,
-                  borderRadius: wp(3),
-                  borderWidth: 1,
-                  alignSelf: 'center',
-                  marginVertical: hp(2),
-                  // borderColor: '#D60B52',
-                }}
-              />
-            )}
-            {/* {error.businessImage && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.upload_image}
-              </Text>
-            )} */}
-
-            <Modal
+            {/* <Modal
               style={{margin: 0}}
               animationType="slide"
               transparent={true}
@@ -729,7 +674,7 @@ const BusinessRegistration = props => {
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={styles.option}
-                      onPress={handlePanFileUpload}>
+                      onPress={handleBusinessFileUpload}>
                       <Text
                         style={{
                           fontSize: wp(3.9),
@@ -756,7 +701,7 @@ const BusinessRegistration = props => {
                   </LinearGradient>
                 </View>
               </View>
-            </Modal>
+            </Modal> */}
 
             <TextInput
               placeholder="BUSINESS NAME"
@@ -783,13 +728,37 @@ const BusinessRegistration = props => {
             )}
 
             <TextInput
-              placeholder="OWNER NAME"
+              placeholder="FIRST NAME"
               placeholderTextColor="#706F6F"
               textColor="#000"
               value={ownerName}
               onChangeText={text => {
                 handleInputs('ownerName', text);
                 handleOwnerNameChange(text);
+              }}
+              style={styles.inputContainer}
+            />
+            {error.ownerName && (
+              <Text
+                style={{
+                  color: '#D70000',
+                  fontSize: wp(3),
+                  fontWeight: '500',
+                  top: 5,
+                  marginHorizontal: wp(8),
+                }}>
+                {MessageProvider.empty_name}
+              </Text>
+            )}
+
+            <TextInput
+              placeholder="LAST NAME"
+              placeholderTextColor="#706F6F"
+              textColor="#000"
+              value={lastName}
+              onChangeText={text => {
+                handleInputs('lastName', text);
+                handleLastNameChange(text);
               }}
               style={styles.inputContainer}
             />
@@ -1077,18 +1046,6 @@ const BusinessRegistration = props => {
               }}
               style={styles.inputContainer}
             />
-            {error.facebook && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.empty_businessName}
-              </Text>
-            )}
 
             <TextInput
               placeholder="INSTAGRAMS"
@@ -1101,18 +1058,6 @@ const BusinessRegistration = props => {
               }}
               style={styles.inputContainer}
             />
-            {error.instagram && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.empty_businessName}
-              </Text>
-            )}
 
             <TextInput
               placeholder="TIKTOK"
@@ -1125,18 +1070,6 @@ const BusinessRegistration = props => {
               }}
               style={styles.inputContainer}
             />
-            {error.tiktok && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.empty_businessName}
-              </Text>
-            )}
 
             <TextInput
               placeholder="LINKEDIN"
@@ -1149,18 +1082,6 @@ const BusinessRegistration = props => {
               }}
               style={styles.inputContainer}
             />
-            {error.linkedin && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.empty_businessName}
-              </Text>
-            )}
 
             <TextInput
               placeholder="WEBSITE URL"
@@ -1173,18 +1094,6 @@ const BusinessRegistration = props => {
               }}
               style={styles.inputContainer}
             />
-            {error.website && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.empty_businessName}
-              </Text>
-            )}
 
             <SubmitButton
               title="Get Verified"
@@ -1320,18 +1229,18 @@ const BusinessRegistration = props => {
               <View style={modal.captureButton}>
                 <TouchableOpacity
                   style={modal.insideCaptureButton}
-                  onPress={() => handleAadharCameraUpload()}
+                  onPress={() => handleProfileCameraUpload()}
                 />
               </View>
             </View>
 
-            <MaterialIcons
+            {/* <MaterialIcons
               name="cancel"
               size={24}
               color={'#fff'}
               style={modal.cancelContainer}
               onPress={() => setShowCamera(false)}
-            />
+            /> */}
           </Modal>
 
           <Modal
@@ -1444,18 +1353,10 @@ const BusinessRegistration = props => {
               <View style={modal.captureButton}>
                 <TouchableOpacity
                   style={modal.insideCaptureButton}
-                  onPress={() => handlePanCameraUpload()}
+                  onPress={() => handleBusinessCameraUpload()}
                 />
               </View>
             </View>
-
-            <MaterialIcons
-              name="cancel"
-              size={24}
-              color={'#fff'}
-              style={modal.cancelContainer}
-              onPress={() => setShowCamera1(false)}
-            />
           </Modal>
         </ScrollView>
         {/* </KeyboardAwareScrollView> */}

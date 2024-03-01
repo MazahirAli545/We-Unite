@@ -7,6 +7,7 @@ import SignUPScreen from '../screen/SignUp_Option_Screen';
 import UserRegistration from '../screen/UserRegistration';
 import ForgetPassword from '../screen/ForgetPassword';
 import OtpScreen from '../screen/OtpScreen';
+import ForgetOTP from "../screen/ForgetOTP";
 import CreatePassword from '../screen/CreatePassword';
 import PasswordSet from '../screen/PasswordSet';
 import HomeScreen from '../screen/HomeScreen';
@@ -14,12 +15,13 @@ import DirectoryScreen from '../screen/DirectoryScreen';
 import EventsScreen from '../screen/EventsScreen';
 import EventsDetails from '../screen/EventsDetails';
 import ProfileScreen from '../screen/ProfileScreen';
-import EditUserProfile from "../screen/EditUserProfile";
+import EditUserProfile from '../screen/EditUserProfile';
 import PopularEvents from '../screen/PopularEvents';
 import UpcomingEvents from '../screen/UpcomingEvents';
 import BusinessRegistration from '../screen/BusinessRegistration';
 import SettingScreen from '../screen/SettingScreen';
-import DirectoryDetails from "../screen/DirectoryDetails";
+import DirectoryDetails from '../screen/DirectoryDetails';
+import Roughf from '../screen/Roughf';
 
 const LogoutNavigator = () => {
   const Stack = createNativeStackNavigator();
@@ -38,6 +40,7 @@ const LogoutNavigator = () => {
       />
       <Stack.Screen name="ForgetPassword" component={ForgetPassword} />
       <Stack.Screen name="OtpScreen" component={OtpScreen} />
+      <Stack.Screen name="ForgetOTP" component={ForgetOTP} />
       <Stack.Screen name="CreatePassword" component={CreatePassword} />
       <Stack.Screen name="PasswordSet" component={PasswordSet} />
     </Stack.Navigator>
@@ -60,6 +63,7 @@ const LoginNavigator = () => {
       <Stack.Screen name="Profile" component={ProfileScreen} />
       <Stack.Screen name="EditUserProfile" component={EditUserProfile} />
       <Stack.Screen name="DirectoryDetails" component={DirectoryDetails} />
+      <Stack.Screen name="Roughf" component={Roughf} />
     </Stack.Navigator>
   );
 };

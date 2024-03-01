@@ -4,7 +4,6 @@ import {
   View,
   Text,
   StyleSheet,
-  ImageBackground,
   Image,
   TouchableOpacity,
   FlatList,
@@ -15,57 +14,45 @@ import {
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
 import LinearGradient from 'react-native-linear-gradient';
-import MainHeader from '../component/MainHeader';
+import FooterComponent from '../component/FooterComponent';
+import {SafeAreaView} from 'react-native-safe-area-context';
+import ShimmerPlaceHolder from 'react-native-shimmer-placeholder';
 
 //images
 import backgroundDesign_1 from '../provider/local_Image_Provider/png/backgroundDesign_1.png';
-import {HomeDesignSVG} from '../provider/local_Image_Provider/svg/HomeDesignSVG';
 import PostImage from '../provider/local_Image_Provider/png/Image.png';
 import businessProfile from '../provider/local_Image_Provider/png/businessProfile.png';
 import Design_2 from '../provider/local_Image_Provider/png/Design_2.png';
 import Design_3 from '../provider/local_Image_Provider/png/Design_3.png';
 import homePostCard from '../provider/local_Image_Provider/png/homePostCard.png';
 import globe from '../provider/local_Image_Provider/png/globe.png';
-import profilePhoto from '../provider/local_Image_Provider/png/profilePhoto.png';
 
-import FooterComponent from '../component/FooterComponent';
-import {SafeAreaView} from 'react-native-safe-area-context';
-import { makeRequest } from '../api/ApiInfo';
+import {makeRequest} from '../api/ApiInfo';
+import {Dropdown} from 'react-native-element-dropdown';
 
 // create a component
-const HomeScreen = () => {
-  const [category, setCategory] = useState([
+const HomeScreen = props => {
+  const [category, setCategory] = useState([]);
+  const [post, setpost] = useState([]);
+  const [profile, setProfile] = useState([]);
+  const [globeDrop, setglobeDrop] = useState([
     {
-      key: 1,
-      title: 'food',
+      name: 'qwe',
     },
     {
-      key: 2,
-      title: 'About',
+      name: 'qe',
     },
     {
-      key: 3,
-      title: 'Night',
-    },
-    {
-      key: 4,
-      title: 'Cloths',
-    },
-    {
-      key: 5,
-      title: 'food',
-    },
-    {
-      key: 6,
-      title: 'food',
+      name: 'qw',
     },
   ]);
-
-  const [profile, setProfile] = useState([]);
+  const [selectedglobeDrop, setSelectedglobeDrop] = useState('');
+  const [loading, setLoading] = useState(true); // State to manage loading
 
   useEffect(() => {
     getDetail();
     getBusinessCategory();
+    getHome();
   }, []);
 
   const getDetail = async () => {
@@ -84,24 +71,43 @@ const HomeScreen = () => {
     }
   };
 
-    const getBusinessCategory = async () => {
-      try {
-        //   setLoader(true);
-        const response = await makeRequest('category');
+  const getBusinessCategory = async () => {
+    try {
+      setLoading(true);
+      const response = await makeRequest('category');
 
-        if (response) {
-          const {Status, Data} = response;
+      if (response) {
+        const {Status, Data} = response;
 
-          if (Status === true) {
-            setCategory(Data);
-          }
+        if (Status === true) {
+          setCategory(Data);
         }
-        //   setLoader(false);
-      } catch (error) {
-        //   setLoader(false);
-        console.log(error.message);
       }
-    };
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      console.log(error.message);
+    }
+  };
+
+  const getHome = async () => {
+    try {
+      setLoading(true);
+      const response = await makeRequest('home');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setpost(Data);
+        }
+      }
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      console.log(error.message);
+    }
+  };
 
   const categoryItem = ({item}) => {
     return (
@@ -123,13 +129,13 @@ const HomeScreen = () => {
               style={{
                 height: hp(4),
                 aspectRatio: 1 / 1,
-                borderWidth: 1,
+                // borderWidth: 1,
               }}>
-                <Image
-              source={businessProfile}
-              style={{height: hp(4), width: hp(4),alignSelf: 'center'}}
-            />
-              </View>
+              <Image
+                source={businessProfile}
+                style={{height: hp(4), width: hp(4), alignSelf: 'center'}}
+              />
+            </View>
             <Text style={{color: '#706F6F'}}>{item.name}</Text>
           </TouchableOpacity>
         </LinearGradient>
@@ -159,10 +165,10 @@ const HomeScreen = () => {
             alignSelf: 'center',
           }}>
           <Text style={{color: '#fff', fontSize: wp(4.5), fontWeight: '500'}}>
-            12 June 2011
+            {item.date}
           </Text>
           <Image
-            source={PostImage}
+            source={{uri: item.images}}
             style={{
               height: hp(38),
               aspectRatio: 1 / 1,
@@ -177,24 +183,133 @@ const HomeScreen = () => {
               alignSelf: 'center',
               textAlign: 'center',
             }}>
-            WeUnite is devoted to creating a welcoming space, uniting women
-            across diverse backgrounds and industries to uplift and empower each
-            other...
+            {item.title}
           </Text>
         </View>
       </View>
     );
   };
 
+  const dropdown = () => {
+    <View>
+      <Dropdown
+        // mode="auto"
+        style={[
+          styles.dropdown,
+          {
+            marginHorizontal: wp(5),
+            borderWidth: 1,
+            borderColor: '#D0D0D0',
+            borderRadius: wp(100),
+            marginHorizontal: wp(8),
+            marginTop: hp(2),
+            paddingHorizontal: wp(5),
+            paddingVertical: hp(1),
+            color: '#000',
+          },
+          // isFocus && {borderColor: 'blue'},
+        ]}
+        itemTextStyle={{color: '#000'}}
+        placeholderStyle={styles.placeholderStyle}
+        selectedTextStyle={styles.selectedTextStyle}
+        inputSearchStyle={styles.inputSearchStyle}
+        iconStyle={styles.iconStyle}
+        data={globeDrop}
+        maxHeight={300}
+        labelField="name"
+        valueField="name"
+        placeholder="BUSINESS CATEGORY"
+        value={selectedglobeDrop}
+      />
+    </View>;
+  };
 
-
-  return (
+  return loading ? (
+    <View style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>
+      <ShimmerPlaceHolder
+        LinearGradient={LinearGradient}
+        style={{
+          width: '100%',
+          height: hp(5),
+          marginVertical: hp(5),
+          alignSelf: 'center',
+        }}
+        autoRun={true}
+        visible={false}
+      />
+      {/* Shimmer effect for WE ARE WeUNITE */}
+      <ShimmerPlaceHolder
+        LinearGradient={LinearGradient}
+        style={{
+          width: '40%',
+          height: hp(5),
+          marginBottom: hp(2),
+          alignSelf: 'center',
+        }}
+        autoRun={true}
+        visible={false}
+      />
+      {/* Shimmer effect for other text */}
+      <ShimmerPlaceHolder
+        LinearGradient={LinearGradient}
+        style={{
+          width: '90%',
+          height: hp(10),
+          marginBottom: hp(2),
+          alignSelf: 'center',
+        }}
+        autoRun={true}
+        visible={false}
+      />
+      {/* Shimmer effect for category */}
+      <FlatList
+        data={[1, 2, 3, 4]} // Placeholder data
+        renderItem={() => (
+          <ShimmerPlaceHolder
+            LinearGradient={LinearGradient}
+            style={{
+              height: hp(10),
+              width: hp(10),
+              marginBottom: hp(2),
+              marginHorizontal: wp(2),
+            }}
+            autoRun={true}
+            visible={false}
+          />
+        )}
+        keyExtractor={(_, index) => index.toString()}
+        horizontal={true}
+        showsHorizontalScrollIndicator={false}
+      />
+      {/* Shimmer effect for post */}
+      <FlatList
+        data={[1, 2, 3]} // Placeholder data
+        showsVerticalScrollIndicator={false}
+        renderItem={() => (
+          <View style={{marginVertical: hp(2)}}>
+            <ShimmerPlaceHolder
+              LinearGradient={LinearGradient}
+              style={{
+                height: hp(60),
+                width: wp(90),
+                marginBottom: hp(2),
+                borderRadius: wp(4),
+              }}
+              autoRun={true}
+              visible={false}
+            />
+          </View>
+        )}
+        keyExtractor={(_, index) => index.toString()}
+      />
+    </View>
+  ) : (
     <SafeAreaView style={styles.container}>
-      {/* <MainHeader /> */}
       <Image
         source={backgroundDesign_1}
         style={{height: hp(25), aspectRatio: 1 / 1, alignSelf: 'flex-end'}}
       />
+
       {/* Header.... */}
       <View
         style={{
@@ -211,27 +326,34 @@ const HomeScreen = () => {
             alignItems: 'center',
           }}>
           <Text
-            style={{color: '#D60B52', fontSize: wp(4.5), fontWeight: '500', fontStyle: 'italic'}}>
+            style={{
+              color: '#D60B52',
+              fontSize: wp(4.5),
+              fontWeight: '500',
+              fontStyle: 'italic',
+            }}>
             Hey {profile.first_name}, how are you?
           </Text>
 
           <View style={{flexDirection: 'row'}}>
-            {profile.image === null ? (
+            {profile.profile === null ? (
               <Image
                 source={businessProfile}
                 style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
               />
             ) : (
               <Image
-                source={{uri: profile.image}}
+                source={{uri: profile.profile}}
                 style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
               />
             )}
 
-            <Image
-              source={globe}
-              style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
-            />
+            <TouchableOpacity onPress={dropdown} >
+              <Image
+                source={globe}
+                style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
+              />
+            </TouchableOpacity >
           </View>
         </View>
 
@@ -276,6 +398,7 @@ const HomeScreen = () => {
 
           {/* category */}
           <FlatList
+            showsHorizontalScrollIndicator={false}
             data={category}
             renderItem={categoryItem}
             horizontal={true}
@@ -285,117 +408,15 @@ const HomeScreen = () => {
 
           {/* post */}
           <FlatList
-            data={category}
+            data={post}
             renderItem={postItem}
-            // horizontal={true}
             keyExtractor={item => item.key}
             style={{marginVertical: hp(2)}}
           />
-
-          {/* <View style={{alignSelf: 'center', marginHorizontal: hp(2)}}>
-          
-          <Image
-            source={homePostCard}
-            style={{
-              height: hp(60),
-              width: wp(90),
-              // aspectRatio: 1 / 1,
-              marginVertical: hp(1),
-              borderRadius: wp(4),
-            }}
-          />
-          <View
-            style={{
-              position: 'absolute',
-              marginTop: hp(2),
-              marginHorizontal: wp(3),
-              borderWidth: 1,
-            }}>
-            <Text style={{color: '#fff', fontSize: wp(4.5), fontWeight: '500'}}>
-              12 June 2011
-            </Text>
-            <Image
-              source={PostImage}
-              style={{
-                height: hp(30),
-                aspectRatio: 1 / 1,
-                alignSelf: 'center',
-                marginVertical: hp(2),
-                borderRadius: wp(3),
-              }}
-            />
-            <Text
-              style={{
-                color: '#fff',
-                alignSelf: 'center',
-                textAlign: 'center',
-              }}>
-              WeUnite is devoted to creating a welcoming space, uniting women
-              across diverse backgrounds and industries to uplift and empower
-              each other...
-            </Text>
-          </View>
-        </View> */}
         </View>
       </ScrollView>
       <FooterComponent title="Home" />
     </SafeAreaView>
-
-    // <ImageBackground
-    //   source={BackgroundImage_2}
-    //   resizeMode="cover"
-    //   style={styles.container}>
-    //   <AuthHeader title="Home" />
-    //   <View style={{marginHorizontal: wp(4), alignItems: 'center'}}>
-    //     <Text
-    //       style={{
-    //         color: 'rgba(214, 11, 82, 1)',
-    //         fontSize: wp(5),
-    //         letterSpacing: 2,
-    //       }}>
-    //       WE ARE WeUNITE
-    //     </Text>
-    //     <Text
-    //       style={{
-    //         marginTop: hp(2),
-    //         color: 'rgba(130, 130, 130, 1)',
-    //         textAlign: 'center',
-    //         fontStyle: 'italic',
-    //       }}>
-    //       WeUnite is devoted to creating a welcoming space, uniting women across
-    //       diverse backgrounds and industries to uplift and empower each other...
-    //     </Text>
-    //     <Image
-    //       source={Design_2}
-    //       resizeMode="center"
-    //       style={{width: '60%', marginVertical: hp(2)}}
-    //     />
-
-    //     <FlatList
-    //       data={category}
-    //       renderItem={categoryItem}
-    //       horizontal={true}
-    //       keyExtractor={item => item.key}
-    //       style={{marginBottom: hp(2)}}
-    //     />
-
-    //     <View style={{alignSelf: 'center', marginHorizontal: hp(4)}}>
-    //       {/* <ImageBackground
-    //         source={homePostCard}
-    //         // resizeMode="contain"
-    //         style={{width: wp(80), height: hp(40), }}></ImageBackground> */}
-    //       <Image
-    //         source={homePostCard}
-    //         resizeMode="contain"
-    //         style={{height: hp(50), aspectRatio: 1 / 1, marginVertical: hp(1)}}
-    //       />
-    //       <View style={{position: 'absolute'}}>
-    //         <Text style={{color: '#000'}}>12 June</Text>
-    //       </View>
-    //     </View>
-    //   </View>
-    //   <FooterComponent title="Home" />
-    // </ImageBackground>
   );
 };
 

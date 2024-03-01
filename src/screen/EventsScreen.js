@@ -23,7 +23,7 @@ import Design from '../provider/local_Image_Provider/png/Design.png';
 import Design_3 from '../provider/local_Image_Provider/png/Design_3.png';
 import homePostCard from '../provider/local_Image_Provider/png/homePostCard.png';
 import globe from '../provider/local_Image_Provider/png/globe.png';
-import profilePhoto from '../provider/local_Image_Provider/png/profilePhoto.png';
+import businessProfile from '../provider/local_Image_Provider/png/businessProfile.png';
 import popularDirectory from '../provider/local_Image_Provider/png/popularDirectory.png';
 import Search from '../provider/local_Image_Provider/png/search.png';
 
@@ -35,7 +35,7 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import { BASE_URL, makeRequest } from '../api/ApiInfo';
+import {BASE_URL, makeRequest} from '../api/ApiInfo';
 
 // import {TextInput} from 'react-native-paper';
 
@@ -43,6 +43,7 @@ import { BASE_URL, makeRequest } from '../api/ApiInfo';
 const Events = props => {
   const [search, setSearch] = useState('');
   const [selectedTab, setSelectedTab] = useState(1);
+  const [profile, setProfile] = useState([]);
 
   const [popularEvents, setPopularEvents] = useState([
     {
@@ -206,6 +207,7 @@ const Events = props => {
 
   useEffect(() => {
     getEvent();
+    getDetail();
   }, []);
 
   const getEvent = async () => {
@@ -216,9 +218,26 @@ const Events = props => {
         const {Status, Data} = response;
 
         if (Status === true) {
-          setPopularEvents(Data.popular_events);
-          setUpcomingEvents(Data.upcoming_events);
-          setPastEvents(Data.past_event)
+          setPopularEvents(Data.filter(item => item.status === 'on'));
+          // setPopularEvents(Data.filter(item => item.status === 'on' && item.event_status !== 'Past' ));
+          setUpcomingEvents(Data.filter(item => item.event_status === 'Upcoming'));
+          setPastEvents(Data.filter(item => item.event_status === 'Past'));
+        }
+      }
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
+
+  const getDetail = async () => {
+    try {
+      const response = await makeRequest('get_profile');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setProfile(Data);
         }
       }
     } catch (error) {
@@ -228,7 +247,10 @@ const Events = props => {
 
   const popularItem = ({item}) => {
     return (
-      <TouchableOpacity onPress={handleDetails} activeOpacity={0.5} style={{marginHorizontal: hp(2), marginBottom: hp(9)}}>
+      <TouchableOpacity
+        onPress={handleDetails}
+        activeOpacity={0.5}
+        style={{marginHorizontal: hp(2), marginBottom: hp(9)}}>
         <Image
           source={homePostCard}
           style={{
@@ -317,7 +339,7 @@ const Events = props => {
     return (
       <View style={{marginHorizontal: hp(2)}}>
         <TouchableOpacity
-        onPress={handleDetails}
+          onPress={handleDetails}
           style={{
             paddingVertical: hp(2.5),
             paddingHorizontal: wp(4),
@@ -431,16 +453,16 @@ const Events = props => {
     );
   };
 
-  const handleDetails = () => {
-    props.navigation.navigate('EventsDetails')
+  const handleDetails = ({item}) => {
+    props.navigation.navigate('EventsDetails', (item));
   };
 
   const handleUpcoming = () => {
-    props.navigation.navigate('Upcoming')
+    props.navigation.navigate('Upcoming');
   };
 
   const handlePopular = () => {
-    props.navigation.navigate('Popular')
+    props.navigation.navigate('Popular');
   };
 
   return (
@@ -466,8 +488,6 @@ const Events = props => {
         }}>
         <View
           style={{
-            // borderWidth: 1,
-            // marginHorizontal: wp(2),
             paddingHorizontal: hp(3),
             flexDirection: 'row',
             justifyContent: 'space-between',
@@ -480,15 +500,22 @@ const Events = props => {
               fontWeight: '500',
               fontStyle: 'italic',
             }}>
-            Hey Eliana, what are you {'\n'}exploring today, Lovely?
+            Hey {profile.first_name}, what are you {'\n'}exploring today,
+            Lovely?
           </Text>
 
           <View style={{flexDirection: 'row'}}>
-            <Image
-              source={profilePhoto}
-              style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
-            />
-
+          {profile.profile === null ? (
+              <Image
+                source={businessProfile}
+                style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+              />
+            ) : (
+              <Image
+                source={{uri: profile.profile}}
+                style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+              />
+            )}
             <Image
               source={globe}
               style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
@@ -514,7 +541,9 @@ const Events = props => {
         </View>
       </View>
 
-      <ScrollView style={{marginTop: hp(-8), flex: 1}}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={{marginTop: hp(-8), flex: 1}}>
         {/* Popular... */}
         <View
           style={{
@@ -555,6 +584,7 @@ const Events = props => {
 
         <FlatList
           data={popularEvents}
+          showsHorizontalScrollIndicator={false}
           renderItem={popularItem}
           horizontal={true}
           keyExtractor={item => item.key}
@@ -646,16 +676,10 @@ const Events = props => {
           </TouchableOpacity>
         </View>
 
-        {/* <FlatList
-          data={popularEvents}
-          renderItem={postItem}
-          keyExtractor={item => item.key}
-          style={{marginBottom: hp(2)}}
-        /> */}
-
         {selectedTab === 1 ? (
           <FlatList
             data={upcomingEvents}
+            showsVerticalScrollIndicator={false}
             renderItem={postItem}
             keyExtractor={item => item.key}
             style={{marginBottom: hp(2)}}
@@ -663,6 +687,7 @@ const Events = props => {
         ) : selectedTab === 2 ? (
           <FlatList
             data={pastEvents}
+            showsVerticalScrollIndicator={false}
             renderItem={postItem}
             keyExtractor={item => item.key}
             style={{marginBottom: hp(2)}}

@@ -1,6 +1,13 @@
 //import liraries
-import React, {Component, useContext} from 'react';
-import {View, Text, StyleSheet, TouchableOpacity, Image, Alert} from 'react-native';
+import React, {Component, useContext, useEffect, useState} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Image,
+  Alert,
+} from 'react-native';
 import AuthHeader from '../component/AuthHeader';
 import FooterComponent from '../component/FooterComponent';
 import {
@@ -11,38 +18,60 @@ import {
 import businessProfile from '../provider/local_Image_Provider/png/businessProfile.png';
 import arrowIcon from '../provider/local_Image_Provider/png/arrowIcon.png';
 import SubmitButton from '../component/SubmitButton';
-import { AuthContext } from '../provider/Context';
-import { clearData } from '../api/UserPreference';
+import {AuthContext} from '../provider/Context';
+import {clearData} from '../api/UserPreference';
+import { makeRequest } from '../api/ApiInfo';
 
 // create a component
 const Setting = props => {
-    const {setMainRoute} = useContext(AuthContext);
+  const {setMainRoute} = useContext(AuthContext);
+  const [profile, setProfile] = useState([]);
 
-    const onLogout = async () => {
-        try {
-          Alert.alert(
-            'Logout',
-            'Are you sure, you want to logout?',
-            [
-              {text: 'NO', style: 'cancel'},
-              {
-                text: 'YES',
-                onPress: async () => {
-                //   setLoader(true);
-                  await clearData();
-                //   setLoader(false);
-                  setMainRoute('LogoutStack');
-                },
-              },
-            ],
-            {
-              cancelable: false,
-            },
-          );
-        } catch (error) {
-          console.log(error.message);
+  useEffect(() => {
+    getDetail();
+  }, []);
+
+  const getDetail = async () => {
+    try {
+      const response = await makeRequest('get_profile');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setProfile(Data);
         }
-      };
+      }
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
+
+  const onLogout = async () => {
+    try {
+      Alert.alert(
+        'Logout',
+        'Are you sure, you want to logout?',
+        [
+          {text: 'NO', style: 'cancel'},
+          {
+            text: 'YES',
+            onPress: async () => {
+              //   setLoader(true);
+              await clearData();
+              //   setLoader(false);
+              setMainRoute('LogoutStack');
+            },
+          },
+        ],
+        {
+          cancelable: false,
+        },
+      );
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
 
   const handleProfile = () => {
     props.navigation.navigate('Profile');
@@ -62,7 +91,7 @@ const Setting = props => {
           }}>
           <View style={{marginBottom: hp(2)}}>
             <Image
-              source={businessProfile}
+              source={{uri: profile.profile}}
               resizeMode="cover"
               style={{
                 height: hp(12),
@@ -78,8 +107,7 @@ const Setting = props => {
                 fontSize: wp(4.5),
                 textTransform: 'uppercase',
               }}>
-              {/* {item.name} */}
-              arbaz
+              {profile.first_name}
             </Text>
             <Text
               style={{
@@ -88,8 +116,7 @@ const Setting = props => {
                 marginTop: hp(0.5),
                 fontStyle: 'italic',
               }}>
-              {/* {item.location} */}
-              kkk
+              {profile?.address}
             </Text>
           </View>
         </View>
@@ -273,12 +300,19 @@ const Setting = props => {
             </View>
           </View>
 
-          <SubmitButton title='Logout' onPress={onLogout} />
+          <SubmitButton title="Logout" onPress={onLogout} />
         </View>
       </View>
 
-      <View style={{marginTop: hp(1), paddingTop: hp(2), elevation:3, borderTopWidth: 0.5, borderColor: '#fff'}}>
-        <FooterComponent title="Profile"  />
+      <View
+        style={{
+          marginTop: hp(1),
+          paddingTop: hp(2),
+          elevation: 3,
+          borderTopWidth: 0.5,
+          borderColor: '#fff',
+        }}>
+        <FooterComponent title="Profile" />
       </View>
     </View>
   );

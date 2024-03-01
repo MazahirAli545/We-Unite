@@ -1,7 +1,7 @@
 import {async_keys, getData} from '../api/UserPreference';
 
 // Base URL
-// export const BASE_URL = 'https://mosambiindia.com/api/';
+// export const BASE_URL = 'https://selgatek.com/weunite/weunite/api/';
 export const BASE_URL = 'https://staging.premad.in/weunite/api/';
 
 // Methods

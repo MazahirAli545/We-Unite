@@ -1,5 +1,5 @@
 //import liraries
-import React, {Component, useState} from 'react';
+import React, {Component, useEffect, useState} from 'react';
 import {View, Text, StyleSheet, TouchableOpacity, Image} from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -11,9 +11,12 @@ import AuthHeader from '../component/AuthHeader';
 import PostImage from '../provider/local_Image_Provider/png/Image.png';
 import homePostCard from '../provider/local_Image_Provider/png/homePostCard.png';
 import Design from '../provider/local_Image_Provider/png/Design.png';
+import { makeRequest } from '../api/ApiInfo';
 
 // create a component
-const EventsDetails = ({length}) => {
+const EventsDetails = props => {
+  // const eId = props.navigation.state.item.id;
+
   const [category, setCategory] = useState([
     {
       id: 1,
@@ -64,6 +67,26 @@ const EventsDetails = ({length}) => {
       image: 'image_url',
     },
   ]);
+
+  useEffect(() => {
+    getEvent();
+  }, []);
+
+  const getEvent = async () => {
+    try {
+      const response = await makeRequest('event_listing');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setCategory(Data);
+        }
+      }
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
 
   return (
     <View style={styles.container}>

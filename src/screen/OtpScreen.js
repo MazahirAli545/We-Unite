@@ -21,9 +21,10 @@ import OTPInput from '../component/OTPInput';
 import BackgroundImage_1 from '../provider/local_Image_Provider/png/BackgroundImage_1.png';
 import {AuthContext} from '../provider/Context';
 import {makeRequest} from '../api/ApiInfo';
+import { NavigationContainer } from '@react-navigation/native';
 
 // create a component
-const OTP = ({route}) => {
+const OTP = ({route, navigation}) => {
   const {setMainRoute} = useContext(AuthContext);
   const email = route?.params?.eMail;
   const [otp, setOtp] = useState('');
@@ -50,7 +51,7 @@ const OTP = ({route}) => {
       .padStart(2, '0')}`;
   };
 
-  const submit = ({navigation}) => {
+  const submit = ({}) => {
     if (otp.length < 4) {
       setOtpError(true);
       return false;
@@ -61,7 +62,6 @@ const OTP = ({route}) => {
       .then(result => {
         const {Status, message} = result;
         if (Status === true) {
-          // setMainRoute('LoginStack');
           navigation.navigate('SignIn');
         }
         setLoader(false);

@@ -47,9 +47,9 @@ const Onboarding = props => {
     }
   };
 
-  const handleEdit = () => {
-    props.navigation.navigate('EditUserProfile');
-  };
+  // const handleEdit = () => {
+  //   props.navigation.navigate('EditUserProfile');
+  // };
 
   return (
     <ImageBackground
@@ -69,7 +69,7 @@ const Onboarding = props => {
         Profile
       </Text>
       <View>
-        {profile.image === null ? (
+        {profile.profile === null ? (
           <Image
             source={businessProfile}
             resizeMode="cover"
@@ -84,7 +84,7 @@ const Onboarding = props => {
           />
         ) : (
           <Image
-            source={{uri: profile.image}}
+            source={{uri: profile.profile}}
             resizeMode="cover"
             style={{
               height: hp(20),
@@ -155,7 +155,7 @@ const Onboarding = props => {
           )}
         </View>
         <View style={{marginTop: hp(2)}}>
-          <SubmitButton title="Edit Profile" onPress={handleEdit} />
+          <SubmitButton title="Edit Profile" />
         </View>
       </View>
     </ImageBackground>

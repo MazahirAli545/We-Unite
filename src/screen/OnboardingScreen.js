@@ -87,7 +87,7 @@ const Onboarding = props => {
               alignSelf: 'center',
               fontStyle: 'italic',
             }}>
-            Where networking starts for women.
+            Where Networking Starts For Women.
           </Text>
 
           <SubmitButton

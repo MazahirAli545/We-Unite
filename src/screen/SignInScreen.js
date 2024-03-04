@@ -9,12 +9,14 @@ import {
   Image,
   TouchableOpacity,
   ToastAndroid,
+  FlatList,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
 import LinearGradient from 'react-native-linear-gradient';
+import ShimmerPlaceHolder from 'react-native-shimmer-placeholder';
 
 import Feather from 'react-native-vector-icons/Feather';
 import {MessageProvider} from '..//provider/message_Provider/MessageProvider';
@@ -30,7 +32,9 @@ import ic_hide from '../provider/local_Image_Provider/png/ic_hide.png';
 import {makeRequest} from '../api/ApiInfo';
 import {async_keys, storeData} from '../api/UserPreference';
 import {AuthContext} from '../provider/Context';
-import { isEmailAddress } from '../provider/validation_Provider/FormValidator';
+import {isEmailAddress} from '../provider/validation_Provider/FormValidator';
+import ShimmerPlaceholder from 'react-native-shimmer-placeholder';
+import google from '../provider/local_Image_Provider/png/google.png';
 
 // create a component
 const SignInScreen = props => {
@@ -47,6 +51,7 @@ const SignInScreen = props => {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false); // State to manage loading
 
   const handleEmailChange = text => {
     setError({...error, email: false});
@@ -83,10 +88,11 @@ const SignInScreen = props => {
       if (!inputs[key]?.toString()?.trim()) {
         newErrors[key] = true;
         foundError = true;
-      } else if (key === 'email' && !isEmailAddress(inputs[key])) {
-        newErrors[key] = true;
-        foundError = true;
       }
+      // else if (key === 'email' && !isEmailAddress(inputs[key])) {
+      //   newErrors[key] = true;
+      //   foundError = true;
+      // }
     }
 
     setError(newErrors);
@@ -99,7 +105,7 @@ const SignInScreen = props => {
         password: inputs.password,
       };
 
-      // setLoader(true);
+      setLoading(true);
       // calling api
 
       const response = await makeRequest('login', params, true);
@@ -130,14 +136,57 @@ const SignInScreen = props => {
           alert(message);
         }
       }
-      // setLoader(false);
+      setLoading(false);
     } catch (error) {
-      // setLoader(false);
+      setLoading(false);
       console.log(error.message);
     }
   };
 
-  return (
+  return loading ? (
+    <View
+      style={{
+        marginHorizontal: wp(4),
+        marginVertical: hp(2),
+        justifyContent: 'center',
+        alignSelf: 'center',
+      }}>
+      <FlatList
+        data={[1, 2, 3, 4]} // Placeholder data
+        showsVerticalScrollIndicator={false}
+        style={{marginVertical: hp(8)}}
+        renderItem={() => (
+          <View style={{marginVertical: hp(2)}}>
+            <ShimmerPlaceHolder
+              LinearGradient={LinearGradient}
+              style={{
+                height: hp(7),
+                width: wp(90),
+                marginBottom: hp(1),
+                borderRadius: wp(4),
+              }}
+              autoRun={true}
+              visible={false}
+            />
+          </View>
+        )}
+        keyExtractor={(_, index) => index.toString()}
+      />
+
+      <ShimmerPlaceHolder
+        LinearGradient={LinearGradient}
+        style={{
+          width: '50%',
+          height: hp(10),
+          marginVertical: hp(3),
+          alignSelf: 'center',
+          borderRadius: wp(100),
+        }}
+        autoRun={true}
+        visible={false}
+      />
+    </View>
+  ) : (
     <ImageBackground
       source={BackgroundImage_1}
       resizeMode="cover"
@@ -153,7 +202,12 @@ const SignInScreen = props => {
           contentContainerStyle={{flex: 1}}>
           <View style={{flex: 1, justifyContent: 'center'}}>
             <Text
-              style={{color: '#6C3082', textAlign: 'center', fontSize: wp(5)}}>
+              style={{
+                color: '#6C3082',
+                textAlign: 'center',
+                fontSize: wp(6),
+                fontFamily: 'Lobster-Regular',
+              }}>
               So glad you’re back, Habibti!
             </Text>
 
@@ -268,9 +322,36 @@ const SignInScreen = props => {
               <View style={styles.verticalLine} />
             </View>
 
-            <NormalButton title="CONTINUE WITH GOOGLE" />
+            {/* <NormalButton title="CONTINUE WITH GOOGLE" /> */}
 
-            <NormalButton title="CONTINUE WITH APPLE" />
+            <TouchableOpacity
+              // onPress={onPress}
+              style={[
+                {
+                  paddingVertical: hp(2.5),
+                  borderColor: '#D0D0D0',
+                  borderWidth: 1,
+                  borderRadius: wp(100),
+                  marginHorizontal: hp(5),
+                  marginTop: hp(2),
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexDirection: 'row',
+                },
+              ]}>
+              <Image source={google} style={{height: hp(2), width: wp(3)}} />
+              <Text
+                style={[
+                  {
+                    alignSelf: 'center',
+                    justifyContent: 'center',
+                    color: '#000',
+                    textTransform: 'uppercase',
+                  },
+                ]}>
+                CONTINUE WITH GOOGLE
+              </Text>
+            </TouchableOpacity>
           </View>
         </KeyboardAwareScrollView>
       </View>

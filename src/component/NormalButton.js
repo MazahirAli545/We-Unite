@@ -19,6 +19,7 @@ const SubmitButton = ({title, onPress, style, titleStyle}) => {
               alignSelf: 'center',
               justifyContent: 'center',
               color: '#000',
+              textTransform: 'uppercase'
             },
             titleStyle,
           ]}>

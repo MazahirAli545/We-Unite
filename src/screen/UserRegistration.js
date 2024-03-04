@@ -1,5 +1,5 @@
 //import liraries
-import React, {Component, useState} from 'react';
+import React, {Component, useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -40,13 +40,15 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {isEmailAddress} from '../provider/validation_Provider/FormValidator';
 import {makeRequest} from '../api/ApiInfo';
 import {async_keys, storeData} from '../api/UserPreference';
-import AppLoader from "../component/AppLoader";
+import AppLoader from '../component/AppLoader';
+import {FlatList} from 'react-native';
+import ShimmerPlaceHolder from 'react-native-shimmer-placeholder';
+import ShimmerPlaceholder from 'react-native-shimmer-placeholder';
 
 // create a component
 const UserRegistration = props => {
   const [error, setError] = useState({
     name: false,
-    lastName: false,
     email: false,
     number: false,
     password: false,
@@ -54,15 +56,15 @@ const UserRegistration = props => {
 
   const [inputs, setInputs] = useState({
     name: '',
-    lastName: '',
     email: '',
     number: '',
     password: '',
   });
 
-  const [loader, setLoader] = useState(false);
+  const [loading, setLoading] = useState(true); // State to manage loading
+
   const [name, setName] = useState('');
-  const [lastName, setLastName] = useState('');
+  // const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [number, setNumber] = useState('');
   const [password, setPassword] = useState('');
@@ -78,12 +80,12 @@ const UserRegistration = props => {
     setName(sanitizedText);
   };
 
-  const handleLastChange = text => {
-    //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
-    setError({...error, name: false});
-    setLastName(sanitizedText);
-  };
+  // const handleLastChange = text => {
+  //   //  Remove non-alphabetic characters using a regular expression
+  //   const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
+  //   setError({...error, name: false});
+  //   setLastName(sanitizedText);
+  // };
 
   const handleEmailChange = text => {
     setError({...error, email: false});
@@ -123,6 +125,27 @@ const UserRegistration = props => {
   };
 
   const handleProfilePicFileUpload = async () => {
+    const options = {
+      mediaType: 'photo',
+      // Specify acceptable file formats here
+      // For example, allow only JPEG and PNG formats
+      allowsEditing: true,
+      quality: 1,
+      maxWidth: 500,
+      maxHeight: 500,
+      storageOptions: {
+        skipBackup: true,
+        path: 'images',
+      },
+      // Specify allowed file types
+      // For example, restrict to JPEG and PNG files
+      // Change this according to your requirements
+      // Make sure to test thoroughly
+      // Refer to the documentation for more options
+      // https://github.com/react-native-image-picker/react-native-image-picker#options
+      mimeTypes: ['image/jpeg', 'image/png'],
+    };
+
     launchImageLibrary({mediaType: 'photo'}, async response => {
       if (!response.didCancel && !response.error) {
         const newWidth = 500;
@@ -151,7 +174,7 @@ const UserRegistration = props => {
   const handleAadharCameraUpload = async () => {
     try {
       // const {uri} = await takePicture(options);
-      const options = {quality: 0.5, base64: true};
+      const options = {quality: 0.5, base64: false};
 
       const data = await takePicture(options);
 
@@ -169,15 +192,21 @@ const UserRegistration = props => {
       const imagePath = resizedImageURI.path;
 
       // Use rn-fetch-blob to read the image file
-      const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
+      // const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
 
       setShowCamera(false);
       setModalVisible(false);
-      setProfilePicture(imageBase64);
+      setProfilePicture(imagePath);
     } catch (error) {
       console.log(error);
     }
   };
+
+  useEffect(() => {
+    setTimeout(() => {
+      setLoading(false);
+    }, 2000); // Change the delay time according to your needs
+  }, []);
 
   const handleSignIn = () => {
     props.navigation.navigate('SignIn');
@@ -202,23 +231,22 @@ const UserRegistration = props => {
 
     // preparing params
     const params = {
-      first_name: inputs.name,
-      last_name: inputs.lastName,
+      name: inputs.name,
       email: inputs.email,
       mobile: inputs.number,
       password: inputs.password,
-      profile: 'data:image/jpeg;base64,' + profilePicture,
+      profile: profilePicture,
     };
 
-    setLoader(true);
+    setLoading(true);
     makeRequest('user_register', params, true)
       .then(async result => {
         // await storeData(async_keys.user_detail);
-        setLoader(false);
+        setLoading(false);
         props.navigation.navigate('OtpScreen', {eMail: email});
       })
       .catch(e => {
-        setLoader(false);
+        setLoading(false);
         console.log('error', e);
       });
   };
@@ -227,7 +255,81 @@ const UserRegistration = props => {
   //   props.navigation.navigate('OtpScreen');
   // };
 
-  return (
+  return loading ? (
+    <View style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>
+      <ShimmerPlaceholder
+        LinearGradient={LinearGradient}
+        style={{
+          width: '100%',
+          height: hp(5),
+          marginBottom: hp(5),
+          alignSelf: 'center',
+        }}
+        autoRun={true}
+        visible={false}
+      />
+      {/* Shimmer effect for WE ARE WeUNITE */}
+      {/* <ShimmerPlaceholder
+        LinearGradient={LinearGradient}
+        style={{
+          aspectRatio: 1 / 1,
+          height: hp(20),
+          borderRadius: wp(100),
+          marginBottom: hp(2),
+          alignSelf: 'center',
+        }}
+        autoRun={true}
+        visible={false}
+      /> */}
+      {/* Shimmer effect for post */}
+      <FlatList
+        data={[1, 2, 3, 4]} // Placeholder data
+        showsVerticalScrollIndicator={false}
+        renderItem={() => (
+          <View style={{marginVertical: hp(2)}}>
+            <ShimmerPlaceHolder
+              LinearGradient={LinearGradient}
+              style={{
+                height: hp(7),
+                width: wp(90),
+                marginBottom: hp(1),
+                borderRadius: wp(4),
+              }}
+              autoRun={true}
+              visible={false}
+            />
+          </View>
+        )}
+        keyExtractor={(_, index) => index.toString()}
+      />
+
+      <ShimmerPlaceHolder
+        LinearGradient={LinearGradient}
+        style={{
+          width: '50%',
+          height: hp(8),
+          marginVertical: hp(4),
+          alignSelf: 'center',
+          // borderRadius: wp(100),
+        }}
+        autoRun={true}
+        visible={false}
+      />
+
+      <ShimmerPlaceHolder
+        LinearGradient={LinearGradient}
+        style={{
+          width: '50%',
+          height: hp(10),
+          marginVertical: hp(3),
+          alignSelf: 'center',
+          borderRadius: wp(100),
+        }}
+        autoRun={true}
+        visible={false}
+      />
+    </View>
+  ) : (
     <ImageBackground
       source={BackgroundImage_1}
       resizeMode="cover"
@@ -237,7 +339,7 @@ const UserRegistration = props => {
           backgroundColor: 'rgba(255, 255, 255, 0.95)',
           flex: 1,
         }}>
-          <AppLoader loading={loader} />
+        {/* <AppLoader loading={loader} /> */}
         <AuthHeader title="USER REGISTRATION" />
         {/* <KeyboardAwareScrollView
           keyboardShouldPersistTaps="handled"
@@ -268,7 +370,7 @@ const UserRegistration = props => {
                 {MessageProvider.empty_name}
               </Text>
             )}
-            <TextInput
+            {/* <TextInput
               placeholder="LAST NAME"
               placeholderTextColor="#706F6F"
               textColor="#000"
@@ -291,7 +393,7 @@ const UserRegistration = props => {
                 {MessageProvider.empty_name}
               </Text>
             )}
-            
+             */}
             <TextInput
               placeholder="EMAIL"
               placeholderTextColor="#706F6F"
@@ -401,7 +503,11 @@ const UserRegistration = props => {
                   </Text>
                 </View>
               ) : (
-                <View style={{flexDirection: 'row', justifyContent: 'space-around'}}>
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    justifyContent: 'space-around',
+                  }}>
                   <Image
                     source={{uri: 'data:image/jpeg;base64,' + profilePicture}}
                     resizeMode="cover"
@@ -409,8 +515,8 @@ const UserRegistration = props => {
                       height: hp(3),
                       aspectRatio: 1 / 1,
                       borderRadius: wp(100),
-                      borderWidth:1,
-                      borderColor: '#D60B52'
+                      borderWidth: 1,
+                      borderColor: '#D60B52',
                     }}
                   />
                   <Text

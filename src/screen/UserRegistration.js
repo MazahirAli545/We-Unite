@@ -43,12 +43,13 @@ import {async_keys, storeData} from '../api/UserPreference';
 import AppLoader from '../component/AppLoader';
 import {FlatList} from 'react-native';
 import ShimmerPlaceHolder from 'react-native-shimmer-placeholder';
-import ShimmerPlaceholder from 'react-native-shimmer-placeholder';
+import uploadIcon from '../provider/local_Image_Provider/png/uploadIcon.png';
 
 // create a component
 const UserRegistration = props => {
   const [error, setError] = useState({
     name: false,
+    lastName: false,
     email: false,
     number: false,
     password: false,
@@ -56,6 +57,7 @@ const UserRegistration = props => {
 
   const [inputs, setInputs] = useState({
     name: '',
+    lastName: '',
     email: '',
     number: '',
     password: '',
@@ -64,7 +66,7 @@ const UserRegistration = props => {
   const [loading, setLoading] = useState(true); // State to manage loading
 
   const [name, setName] = useState('');
-  // const [lastName, setLastName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [number, setNumber] = useState('');
   const [password, setPassword] = useState('');
@@ -80,12 +82,12 @@ const UserRegistration = props => {
     setName(sanitizedText);
   };
 
-  // const handleLastChange = text => {
-  //   //  Remove non-alphabetic characters using a regular expression
-  //   const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
-  //   setError({...error, name: false});
-  //   setLastName(sanitizedText);
-  // };
+  const handleLastChange = text => {
+    //  Remove non-alphabetic characters using a regular expression
+    const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
+    setError({...error, name: false});
+    setLastName(sanitizedText);
+  };
 
   const handleEmailChange = text => {
     setError({...error, email: false});
@@ -257,7 +259,7 @@ const UserRegistration = props => {
 
   return loading ? (
     <View style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>
-      <ShimmerPlaceholder
+      <ShimmerPlaceHolder
         LinearGradient={LinearGradient}
         style={{
           width: '100%',
@@ -346,7 +348,7 @@ const UserRegistration = props => {
           style={{flex: 1}}
           contentContainerStyle={{flex: 1}}> */}
         <ScrollView>
-          <View style={{flex: 1, justifyContent: 'center', marginTop: hp(6)}}>
+          <View style={{flex: 1, justifyContent: 'center', marginTop: hp(3)}}>
             <TextInput
               placeholder="FIRST NAME"
               placeholderTextColor="#706F6F"
@@ -370,7 +372,7 @@ const UserRegistration = props => {
                 {MessageProvider.empty_name}
               </Text>
             )}
-            {/* <TextInput
+            <TextInput
               placeholder="LAST NAME"
               placeholderTextColor="#706F6F"
               textColor="#000"
@@ -393,7 +395,7 @@ const UserRegistration = props => {
                 {MessageProvider.empty_name}
               </Text>
             )}
-             */}
+
             <TextInput
               placeholder="EMAIL"
               placeholderTextColor="#706F6F"
@@ -493,31 +495,28 @@ const UserRegistration = props => {
               ]}>
               {profilePicture === null ? (
                 <View style={{flexDirection: 'row'}}>
+                  <Image
+                    source={uploadIcon}
+                    style={{height: hp(3.5), width: hp(3.5), marginRight: wp(4)}}
+                  />
                   <Text
                     style={{
-                      color: '#706F6F',
-                      textTransform: 'uppercase',
+                      color: '#000',
+                      fontWeight: '500',
+                      // textTransform: 'uppercase',
                       alignSelf: 'center',
                     }}>
-                    Upload image
+                    Upload Profile Image
                   </Text>
                 </View>
               ) : (
                 <View
                   style={{
                     flexDirection: 'row',
-                    justifyContent: 'space-around',
                   }}>
                   <Image
-                    source={{uri: 'data:image/jpeg;base64,' + profilePicture}}
-                    resizeMode="cover"
-                    style={{
-                      height: hp(3),
-                      aspectRatio: 1 / 1,
-                      borderRadius: wp(100),
-                      borderWidth: 1,
-                      borderColor: '#D60B52',
-                    }}
+                    source={uploadIcon}
+                    style={{height: hp(3), width: hp(3), marginRight: wp(4)}}
                   />
                   <Text
                     style={{
@@ -544,12 +543,12 @@ const UserRegistration = props => {
               </Text>
             )}
 
-            <Entypo
+            {/* <Entypo
               name="camera"
               size={24}
               color={'#fff'}
               style={{position: 'absolute', top: hp(23), left: wp(56)}}
-            />
+            /> */}
 
             <Modal
               style={{margin: 0}}
@@ -644,7 +643,7 @@ const UserRegistration = props => {
               style={{
                 alignSelf: 'center',
                 flexDirection: 'row',
-                marginVertical: hp(6),
+                marginVertical: hp(3),
               }}>
               <Text style={{fontSize: wp(3), color: '#706F6F'}}>
                 Already have an account?

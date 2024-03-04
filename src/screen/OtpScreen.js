@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   otpContainer: {
-    height: hp(16),
+    height: hp(13),
     width: '72%',
     marginVertical: hp(2),
     marginHorizontal: wp(5),

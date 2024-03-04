@@ -6,6 +6,7 @@ import {
   StyleSheet,
   ImageBackground,
   ToastAndroid,
+  Alert,
 } from 'react-native';
 import SubmitButton from '../component/SubmitButton';
 import {
@@ -52,9 +53,14 @@ const ForgetOTP = ({route, navigation}) => {
   };
 
   const submit = ({}) => {
-    if (otp.length < 4) {
-      setOtpError(true);
-      return false;
+    // if (otp.length < 4) {
+    //   setOtpError(true);
+    //   return false;
+    // }
+
+    if (otp === '') {
+      Alert.alert('Please Enter 4 Digit Code Before Proceed');
+      return;
     }
 
     setLoader(true);
@@ -88,7 +94,7 @@ const ForgetOTP = ({route, navigation}) => {
           flex: 1,
         }}>
         <AppLoader loading={loader} />
-        <AuthHeader title="Enter Digit Verification" />
+        <AuthHeader title="EMAIL VERFICATION" />
         <KeyboardAwareScrollView
           style={{flex: 1}}
           keyboardShouldPersistTaps="handled">
@@ -139,9 +145,9 @@ const ForgetOTP = ({route, navigation}) => {
               fontWeight: '500',
               marginHorizontal: wp(5),
             }}>
-            {otpError
+            {/* {otpError
               ? `The code that you've entered is incorrect please try again.`
-              : ''}
+              : ''} */}
           </Text>
 
           <SubmitButton
@@ -162,7 +168,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   otpContainer: {
-    height: hp(16),
+    height: hp(13),
     width: '72%',
     marginVertical: hp(2),
     marginHorizontal: wp(5),

@@ -9,6 +9,7 @@ import {
   Image,
   TouchableOpacity,
   ToastAndroid,
+  Alert,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -58,6 +59,10 @@ const SignInScreen = ({navigation}) => {
   // }
 
   const handleSent = async () => {
+    if (email === '') {
+      Alert.alert('Please Enter Email');
+      return;
+    }
     try {
       setLoader(true);
       makeRequest('forget_password', {email: email}, true)
@@ -101,11 +106,12 @@ const SignInScreen = ({navigation}) => {
               style={{
                 fontSize: wp(6),
                 color: '#6C3082',
-                fontWeight: '700',
+                fontWeight: '600',
                 marginVertical: hp(2),
                 alignSelf: 'center',
                 textAlign: 'center',
-                letterSpacing: 1,
+                letterSpacing: 2,
+                fontFamily: 'Poppins-Regular',
               }}>
               ENTER YOUR EMAIL
             </Text>

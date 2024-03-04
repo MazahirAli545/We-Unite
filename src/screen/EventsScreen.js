@@ -219,8 +219,9 @@ const Events = props => {
 
         if (Status === true) {
           setPopularEvents(Data.filter(item => item.status === 'on'));
-          // setPopularEvents(Data.filter(item => item.status === 'on' && item.event_status !== 'Past' ));
-          setUpcomingEvents(Data.filter(item => item.event_status === 'Upcoming'));
+          setUpcomingEvents(
+            Data.filter(item => item.event_status === 'Upcoming'),
+          );
           setPastEvents(Data.filter(item => item.event_status === 'Past'));
         }
       }
@@ -454,7 +455,7 @@ const Events = props => {
   };
 
   const handleDetails = ({item}) => {
-    props.navigation.navigate('EventsDetails', (item));
+    props.navigation.navigate('EventsDetails', item);
   };
 
   const handleUpcoming = () => {
@@ -498,14 +499,14 @@ const Events = props => {
               color: '#D60B52',
               fontSize: wp(4.5),
               fontWeight: '500',
-              fontStyle: 'italic',
+              fontFamily: 'Lobster-Regular',
             }}>
             Hey {profile.first_name}, what are you {'\n'}exploring today,
             Lovely?
           </Text>
 
           <View style={{flexDirection: 'row'}}>
-          {profile.profile === null ? (
+            {profile.profile === null ? (
               <Image
                 source={businessProfile}
                 style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
@@ -592,7 +593,7 @@ const Events = props => {
         />
 
         {/* Upcoming... */}
-        <View
+        {/* <View
           style={{
             marginHorizontal: wp(6),
             flexDirection: 'row',
@@ -626,7 +627,7 @@ const Events = props => {
               View All
             </Text>
           </TouchableOpacity>
-        </View>
+        </View> */}
 
         <View style={styles.tabSection}>
           <TouchableOpacity
@@ -648,7 +649,7 @@ const Events = props => {
                 },
                 // selectedTab === 1 && {fontWeight: '900'},
               ]}>
-              Upcoming Events
+              Current Events
             </Text>
           </TouchableOpacity>
 
@@ -677,13 +678,54 @@ const Events = props => {
         </View>
 
         {selectedTab === 1 ? (
-          <FlatList
-            data={upcomingEvents}
-            showsVerticalScrollIndicator={false}
-            renderItem={postItem}
-            keyExtractor={item => item.key}
-            style={{marginBottom: hp(2)}}
-          />
+          <View style={{marginTop: hp(2)}}>
+            <View
+              style={{
+                marginHorizontal: wp(6),
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}>
+              <View>
+                <Text
+                  style={{
+                    textTransform: 'uppercase',
+                    color: '#6C3082',
+                    fontSize: wp(4.5),
+                    letterSpacing: wp(0.5),
+                  }}>
+                  Upcoming Events
+                </Text>
+                <Image
+                  source={Design}
+                  resizeMode="center"
+                  style={{
+                    //   marginTop: hp(1),
+                    height: hp(3),
+                    aspectRatio: 4 / 1,
+                    //   alignSelf: 'center',
+                  }}
+                />
+              </View>
+              <TouchableOpacity onPress={handleUpcoming}>
+                <Text
+                  style={{
+                    color: '#8F959D',
+                    fontSize: wp(4),
+                    fontWeight: '500',
+                  }}>
+                  View All
+                </Text>
+              </TouchableOpacity>
+            </View>
+            <FlatList
+              data={upcomingEvents}
+              showsVerticalScrollIndicator={false}
+              renderItem={postItem}
+              keyExtractor={item => item.key}
+              style={{marginBottom: hp(2)}}
+            />
+          </View>
         ) : selectedTab === 2 ? (
           <FlatList
             data={pastEvents}

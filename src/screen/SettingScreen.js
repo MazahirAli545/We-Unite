@@ -20,7 +20,12 @@ import arrowIcon from '../provider/local_Image_Provider/png/arrowIcon.png';
 import SubmitButton from '../component/SubmitButton';
 import {AuthContext} from '../provider/Context';
 import {clearData} from '../api/UserPreference';
-import { makeRequest } from '../api/ApiInfo';
+import {makeRequest} from '../api/ApiInfo';
+
+import question from '../provider/local_Image_Provider/png/question.png';
+import editIcon from '../provider/local_Image_Provider/png/editIcon.png';
+import changeRoleIcon from '../provider/local_Image_Provider/png/changeRoleIcon.png';
+import notificationIcon from '../provider/local_Image_Provider/png/notificationIcon.png';
 
 // create a component
 const Setting = props => {
@@ -130,9 +135,17 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <Text style={{color: '#706F6F', textTransform: 'uppercase'}}>
-              Edit Profile
-            </Text>
+            <View style={{flexDirection: 'row'}}>
+              <Image source={editIcon} style={{height: hp(3), width: hp(3)}} />
+              <Text
+                style={{
+                  color: '#706F6F',
+                  textTransform: 'uppercase',
+                  marginLeft: wp(2),
+                }}>
+                Edit Profile
+              </Text>
+            </View>
             <View>
               <Image
                 source={arrowIcon}
@@ -152,9 +165,17 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <Text style={{color: '#706F6F', textTransform: 'uppercase'}}>
-              Manage Offers
-            </Text>
+            <View style={{flexDirection: 'row'}}>
+              <Image source={editIcon} style={{height: hp(3), width: hp(3)}} />
+              <Text
+                style={{
+                  color: '#706F6F',
+                  textTransform: 'uppercase',
+                  marginLeft: wp(2),
+                }}>
+                Manage Offers
+              </Text>
+            </View>
             <View>
               <Image
                 source={arrowIcon}
@@ -174,9 +195,17 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <Text style={{color: '#706F6F', textTransform: 'uppercase'}}>
-              Change to Business Profile
-            </Text>
+            <View style={{flexDirection: 'row'}}>
+              <Image source={changeRoleIcon} style={{height: hp(3), width: hp(3)}} />
+              <Text
+                style={{
+                  color: '#706F6F',
+                  textTransform: 'uppercase',
+                  marginLeft: wp(2),
+                }}>
+                Change to Business Profile
+              </Text>
+            </View>
             <View>
               <Image
                 source={arrowIcon}
@@ -196,9 +225,17 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <Text style={{color: '#706F6F', textTransform: 'uppercase'}}>
-              Notification
-            </Text>
+              <View style={{flexDirection: 'row'}}>
+              <Image source={notificationIcon} style={{height: hp(3), width: hp(3)}} />
+              <Text
+                style={{
+                  color: '#706F6F',
+                  textTransform: 'uppercase',
+                  marginLeft: wp(2),
+                }}>
+                Notification
+              </Text>
+            </View>
             <View>
               <Image
                 source={arrowIcon}
@@ -218,9 +255,17 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <Text style={{color: '#706F6F', textTransform: 'uppercase'}}>
-              About
-            </Text>
+              <View style={{flexDirection: 'row'}}>
+              <Image source={editIcon} style={{height: hp(3), width: hp(3)}} />
+              <Text
+                style={{
+                  color: '#706F6F',
+                  textTransform: 'uppercase',
+                  marginLeft: wp(2),
+                }}>
+                About Weunite
+              </Text>
+            </View>
             <View>
               <Image
                 source={arrowIcon}
@@ -240,9 +285,17 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <Text style={{color: '#706F6F', textTransform: 'uppercase'}}>
-              Help
-            </Text>
+            <View style={{flexDirection: 'row'}}>
+              <Image source={question} style={{height: hp(3), width: hp(3)}} />
+              <Text
+                style={{
+                  color: '#706F6F',
+                  textTransform: 'uppercase',
+                  marginLeft: wp(2),
+                }}>
+                Help
+              </Text>
+            </View>
             <View>
               <Image
                 source={arrowIcon}
@@ -251,6 +304,7 @@ const Setting = props => {
                   height: hp(2.5),
                   aspectRatio: 1 / 1,
                   borderRadius: wp(100),
+                  tintColor: '#D60B52',
                 }}
               />
             </View>
@@ -262,9 +316,18 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <Text style={{color: '#706F6F', textTransform: 'uppercase'}}>
-              Terms & Conditions
-            </Text>
+            <View style={{flexDirection: 'row'}}>
+              <Image source={question} style={{height: hp(3), width: hp(3)}} />
+              <Text
+                style={{
+                  color: '#706F6F',
+                  textTransform: 'uppercase',
+                  marginLeft: wp(2),
+                }}>
+                Terms & Conditions
+              </Text>
+            </View>
+
             <View>
               <Image
                 source={arrowIcon}
@@ -273,6 +336,7 @@ const Setting = props => {
                   height: hp(2.5),
                   aspectRatio: 1 / 1,
                   borderRadius: wp(100),
+                  tintColor: '#D60B52',
                 }}
               />
             </View>
@@ -284,9 +348,17 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <Text style={{color: '#706F6F', textTransform: 'uppercase'}}>
-              Privacy Policy
-            </Text>
+            <View style={{flexDirection: 'row'}}>
+              <Image source={question} style={{height: hp(3), width: hp(3)}} />
+              <Text
+                style={{
+                  color: '#706F6F',
+                  textTransform: 'uppercase',
+                  marginLeft: wp(2),
+                }}>
+                Privacy Policy
+              </Text>
+            </View>
             <View>
               <Image
                 source={arrowIcon}
@@ -295,6 +367,7 @@ const Setting = props => {
                   height: hp(2.5),
                   aspectRatio: 1 / 1,
                   borderRadius: wp(100),
+                  tintColor: '#D60B52',
                 }}
               />
             </View>
@@ -306,8 +379,8 @@ const Setting = props => {
 
       <View
         style={{
-          marginTop: hp(1),
-          paddingTop: hp(2),
+          // marginTop: hp(1),
+          // paddingTop: hp(2),
           elevation: 3,
           borderTopWidth: 0.5,
           borderColor: '#fff',

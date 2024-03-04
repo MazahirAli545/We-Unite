@@ -325,7 +325,7 @@ const SignInScreen = props => {
             {/* <NormalButton title="CONTINUE WITH GOOGLE" /> */}
 
             <TouchableOpacity
-              // onPress={onPress}
+              onPress={() => alert('Coming Soon')}
               style={[
                 {
                   paddingVertical: hp(2.5),
@@ -339,7 +339,7 @@ const SignInScreen = props => {
                   flexDirection: 'row',
                 },
               ]}>
-              <Image source={google} style={{height: hp(2), width: wp(3)}} />
+              <Image source={google} style={{height: hp(3), width: hp(3), marginRight: wp(4)}} />
               <Text
                 style={[
                   {

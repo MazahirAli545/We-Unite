@@ -32,6 +32,8 @@ import businessProfile from '../provider/local_Image_Provider/png/businessProfil
 import ic_show from '../provider/local_Image_Provider/png/ic_show.png';
 import ic_hide from '../provider/local_Image_Provider/png/ic_hide.png';
 import AuthHeader from '../component/AuthHeader';
+
+import uploadIcon from '../provider/local_Image_Provider/png/uploadIcon.png';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {isEmailAddress} from '../provider/validation_Provider/FormValidator';
 import {makeRequest} from '../api/ApiInfo';
@@ -310,8 +312,11 @@ const BusinessRegistration = props => {
               100,
             );
             return {uri: resizedImage.uri};
+            // return {uri: `file://${resizedImage}`};
           }),
         );
+
+        // const imagePath = resizedImages.path;
 
         // Combining new images with existing ones but limiting to 5
         setbusinessImage([
@@ -355,6 +360,12 @@ const BusinessRegistration = props => {
     } catch (error) {
       console.log(error);
     }
+  };
+
+  const removeImage = index => {
+    const updatedImages = [...businessImage];
+    updatedImages.splice(index, 1);
+    setbusinessImage(updatedImages);
   };
 
   useEffect(() => {
@@ -632,20 +643,28 @@ const BusinessRegistration = props => {
 
             <ScrollView horizontal style={{marginHorizontal: wp(2)}}>
               {businessImage.map((image, index) => (
-                <Image
-                  key={index}
-                  source={image}
-                  resizeMode="cover"
-                  style={{
-                    height: hp(15),
-                    aspectRatio: 2 / 1,
-                    borderRadius: wp(3),
-                    borderWidth: 1,
-                    alignSelf: 'center',
-                    marginVertical: hp(2),
-                    marginRight: wp(2),
-                  }}
-                />
+                <View>
+                  <TouchableOpacity
+                    onPress={() => removeImage(index)}
+                    style={styles.closeButton}>
+                    <Text style={styles.closeButtonText}>X</Text>
+                  </TouchableOpacity>
+                  <Image
+                    key={index}
+                    source={image}
+                    // source={image}
+                    resizeMode="cover"
+                    style={{
+                      height: hp(15),
+                      aspectRatio: 2 / 1,
+                      borderRadius: wp(3),
+                      borderWidth: 1,
+                      alignSelf: 'center',
+                      marginVertical: hp(2),
+                      marginRight: wp(2),
+                    }}
+                  />
+                </View>
               ))}
             </ScrollView>
 
@@ -662,6 +681,10 @@ const BusinessRegistration = props => {
                 },
               ]}>
               <View style={{flexDirection: 'row'}}>
+                <Image
+                  source={uploadIcon}
+                  style={{height: hp(3), width: hp(3), marginRight: wp(4)}}
+                />
                 <Text
                   style={{
                     color: '#706F6F',
@@ -683,75 +706,6 @@ const BusinessRegistration = props => {
               </View>
             </TouchableOpacity>
             {/* )} */}
-
-            {/* <Modal
-              style={{margin: 0}}
-              animationType="slide"
-              transparent={true}
-              visible={modalVisible1}
-              onBackButtonPress={() => {
-                setModalVisible1(false);
-              }}
-              onBackdropPress={() => {
-                setModalVisible1(false);
-              }}
-              onRequestClose={() => {
-                setModalVisible1(false);
-              }}>
-              <View style={styles.modalContainer}>
-                <View style={styles.modalContent}>
-                  <LinearGradient
-                    start={{x: 0, y: 0}}
-                    end={{x: 1, y: 1}}
-                    colors={['#701750', '#D80D54']}
-                    style={{
-                      padding: 20,
-                      borderTopLeftRadius: wp(10),
-                      borderTopRightRadius: wp(10),
-                    }}>
-                    <TouchableOpacity
-                      style={styles.option}
-                      onPress={handleShowCamera1}>
-                      <Text
-                        style={{
-                          fontSize: wp(3.9),
-                          fontFamily: 'Roboto-Bold',
-                          color: '#fff',
-                          marginLeft: wp(2),
-                        }}>
-                        Take Photo...
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={styles.option}
-                      onPress={handleBusinessFileUpload}>
-                      <Text
-                        style={{
-                          fontSize: wp(3.9),
-                          fontFamily: 'Roboto-Bold',
-                          color: '#fff',
-                          marginLeft: wp(2),
-                        }}>
-                        Choose from Library...
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={styles.option}
-                      onPress={() => setModalVisible1(false)}>
-                      <Text
-                        style={{
-                          fontSize: wp(3.9),
-                          fontFamily: 'Roboto-Bold',
-                          color: '#fff',
-                          marginLeft: wp(2),
-                        }}>
-                        Cancel
-                      </Text>
-                    </TouchableOpacity>
-                  </LinearGradient>
-                </View>
-              </View>
-            </Modal> */}
 
             <TextInput
               placeholder="BUSINESS NAME"
@@ -1086,7 +1040,7 @@ const BusinessRegistration = props => {
             )}
 
             <TextInput
-              placeholder="FACEBOOKS"
+              placeholder="FACEBOOK"
               placeholderTextColor="#706F6F"
               textColor="#000"
               value={facebook}
@@ -1098,7 +1052,7 @@ const BusinessRegistration = props => {
             />
 
             <TextInput
-              placeholder="INSTAGRAMS"
+              placeholder="INSTAGRAM"
               placeholderTextColor="#706F6F"
               textColor="#000"
               value={instagram}
@@ -1434,19 +1388,7 @@ const styles = StyleSheet.create({
     fontSize: wp(3.5),
     color: '#000',
   },
-  //   inputContainer1: {
-  //     // flexDirection: 'row',
-  //     // alignItems: 'center',
-  //     justifyContent: 'center',
-  //     borderColor: '#D0D0D0',
-  //     borderWidth: 1,
-  //     borderRadius: wp(100),
-  //     marginHorizontal: wp(8),
-  //     marginTop: hp(2),
-  //     paddingHorizontal: wp(5),
-  //     fontSize: wp(3.5),
-  //     color: '#000',
-  //   },
+
   formText: {
     // paddingVertical: hp(2),
     fontSize: wp(3.5),
@@ -1500,6 +1442,23 @@ const styles = StyleSheet.create({
   },
   selectedTextStyle: {
     color: '#000',
+  },
+  closeButton: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    zIndex: 1,
+    backgroundColor: '#D60B52',
+    borderRadius: wp(10),
+    width: wp(5),
+    height: wp(5),
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  closeButtonText: {
+    color: '#FFF',
+    fontSize: wp(2),
+    fontWeight: 'bold',
   },
 });
 

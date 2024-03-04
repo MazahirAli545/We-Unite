@@ -48,6 +48,7 @@ const HomeScreen = props => {
   ]);
   const [selectedglobeDrop, setSelectedglobeDrop] = useState('');
   const [loading, setLoading] = useState(true); // State to manage loading
+  const [selectedCategory, setSelectedCategory] = useState(null);
 
   useEffect(() => {
     getDetail();
@@ -118,13 +119,11 @@ const HomeScreen = props => {
           colors={['#F1E8ED', '#FBE7EE']}
           style={{borderRadius: wp(6)}}>
           <TouchableOpacity
-            style={{
-              paddingVertical: hp(2),
-              height: hp(10),
-              width: hp(10),
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}>
+            onPress={() => setSelectedCategory(item)}
+            style={[
+              styles.categoryContainer,
+              selectedCategory === item && {backgroundColor: 'purple'},
+            ]}>
             <View
               style={{
                 height: hp(4),
@@ -132,11 +131,11 @@ const HomeScreen = props => {
                 // borderWidth: 1,
               }}>
               <Image
-                source={businessProfile}
-                style={{height: hp(4), width: hp(4), alignSelf: 'center'}}
+                source={{uri: item.images}}
+                style={[styles.categoryIcon, selectedCategory === item && {tintColor: '#fff'}]}
               />
             </View>
-            <Text style={{color: '#706F6F'}}>{item.name}</Text>
+            <Text style={[styles.categoryName, selectedCategory === item && {color: '#fff'}]}>{item.name}</Text>
           </TouchableOpacity>
         </LinearGradient>
       </View>
@@ -149,7 +148,7 @@ const HomeScreen = props => {
         <Image
           source={homePostCard}
           style={{
-            height: hp(60),
+            height: hp(65),
             width: wp(90),
             // aspectRatio: 1 / 1,
             marginVertical: hp(1),
@@ -160,7 +159,7 @@ const HomeScreen = props => {
           style={{
             position: 'absolute',
             marginTop: hp(4),
-            marginHorizontal: wp(3),
+            marginHorizontal: wp(2),
             // borderWidth: 1,
             alignSelf: 'center',
           }}>
@@ -183,7 +182,7 @@ const HomeScreen = props => {
               alignSelf: 'center',
               textAlign: 'center',
             }}>
-            {item.title}
+            {item.description}
           </Text>
         </View>
       </View>
@@ -330,7 +329,8 @@ const HomeScreen = props => {
               color: '#D60B52',
               fontSize: wp(4.5),
               fontWeight: '500',
-              fontStyle: 'italic',
+              // fontStyle: 'italic',
+              fontFamily: 'Lobster-Regular',
             }}>
             Hey {profile.first_name}, how are you?
           </Text>
@@ -348,12 +348,12 @@ const HomeScreen = props => {
               />
             )}
 
-            <TouchableOpacity onPress={dropdown} >
+            <TouchableOpacity onPress={dropdown}>
               <Image
                 source={globe}
                 style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
               />
-            </TouchableOpacity >
+            </TouchableOpacity>
           </View>
         </View>
 
@@ -425,6 +425,25 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
+  },
+  categoryContainer: {
+    paddingVertical: hp(2),
+    height: hp(11),
+    width: hp(11),
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: wp(6),
+  },
+  categoryIcon: {
+    height: hp(4),
+    width: hp(4),
+    alignSelf: 'center',
+    tintColor: '#706F6F',
+    marginBottom: hp(4),
+  },
+  categoryName: {
+    color: '#706F6F',
+    
   },
 });
 

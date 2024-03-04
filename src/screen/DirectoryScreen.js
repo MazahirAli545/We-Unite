@@ -39,6 +39,7 @@ const Directory = props => {
   const [search, setSearch] = useState('');
   const [profile, setProfile] = useState([]);
   const [loading, setLoading] = useState(true); // State to manage loading
+  const [selectedCategory, setSelectedCategory] = useState(null);
 
   const [category, setCategory] = useState([
     {
@@ -135,7 +136,7 @@ const Directory = props => {
 
         if (Status === true) {
           setPopular(Data.filter(item => item.Is_featured === 'on'));
-          setDirectory(Data.filter(item => item.Is_featured === 'off'));
+          setDirectory(Data);
         }
       }
 
@@ -188,6 +189,11 @@ const Directory = props => {
     setSearch(search);
   };
 
+  // Filter directory data based on search query
+  const filteredDirectory = directory.filter(item =>
+    item.title.toLowerCase().includes(search.toLowerCase()),
+  );
+
   const categoryItem = ({item}) => {
     return (
       <View style={{marginHorizontal: wp(2)}}>
@@ -197,13 +203,11 @@ const Directory = props => {
           colors={['#F1E8ED', '#FBE7EE']}
           style={{borderRadius: wp(6)}}>
           <TouchableOpacity
-            style={{
-              paddingVertical: hp(2),
-              height: hp(10),
-              width: hp(10),
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}>
+            onPress={() => setSelectedCategory(item)}
+            style={[
+              styles.categoryContainer,
+              selectedCategory === item && {backgroundColor: 'purple'},
+            ]}>
             <View
               style={{
                 height: hp(4),
@@ -211,11 +215,20 @@ const Directory = props => {
                 // borderWidth: 1,
               }}>
               <Image
-                source={businessProfile}
-                style={{height: hp(4), width: hp(4), alignSelf: 'center'}}
+                source={{uri: item.images}}
+                style={[
+                  styles.categoryIcon,
+                  selectedCategory === item && {tintColor: '#fff'},
+                ]}
               />
             </View>
-            <Text style={{color: '#706F6F'}}>{item.name}</Text>
+            <Text
+              style={[
+                styles.categoryName,
+                selectedCategory === item && {color: '#fff'},
+              ]}>
+              {item.name}
+            </Text>
           </TouchableOpacity>
         </LinearGradient>
       </View>
@@ -229,7 +242,7 @@ const Directory = props => {
         style={{
           marginHorizontal: wp(2),
           marginVertical: hp(2),
-          borderWidth: 1,
+          // borderWidth: 1,
         }}>
         <Image
           source={{uri: item.banner_url}}
@@ -279,7 +292,7 @@ const Directory = props => {
   };
 
   // const handleDetails = () => {
-  //   props.navigation.navigate('DirectoryDetails') 
+  //   props.navigation.navigate('DirectoryDetails')
   // }
 
   // const handleDetails = () => {
@@ -402,7 +415,8 @@ const Directory = props => {
               color: '#D60B52',
               fontSize: wp(4.5),
               fontWeight: '500',
-              fontStyle: 'italic',
+              fontFamily: 'Lobster-Regular',
+              // fontStyle: 'italic',
             }}>
             Hey {profile.first_name}, what are you {'\n'}exploring today,
             Lovely?
@@ -421,10 +435,14 @@ const Directory = props => {
               />
             )}
 
-            <Image
-              source={globe}
-              style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
-            />
+            <TouchableOpacity
+            // onPress={handleDetails}
+            >
+              <Image
+                source={globe}
+                style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
+              />
+            </TouchableOpacity>
           </View>
         </View>
 
@@ -442,43 +460,49 @@ const Directory = props => {
             placeholder="SEARCH DIRECTORY..."
             placeholderTextColor={'rgba(177, 177, 177, 1)'}
             style={styles.searchText}
+            onChangeText={updateSearch} // Call updateSearch when text changes
+            value={search} // Pass the search state as value to the input field
           />
         </View>
       </View>
 
       <ScrollView style={{marginTop: hp(-8)}}>
-        <View
-          style={
-            {
-              // marginTop: hp(-8)
-            }
-          }>
-          <FlatList
-            showsHorizontalScrollIndicator={false}
-            data={category}
-            renderItem={categoryItem}
-            horizontal={true}
-            keyExtractor={item => item.key}
-            style={{marginBottom: hp(2), marginLeft: wp(4)}}
-          />
+        <FlatList
+          showsHorizontalScrollIndicator={false}
+          data={category}
+          renderItem={categoryItem}
+          horizontal={true}
+          keyExtractor={item => item.key}
+          style={{marginBottom: hp(2), marginLeft: wp(4)}}
+        />
 
-          <FlatList
-            showsHorizontalScrollIndicator={false}
-            data={popular}
-            renderItem={popularItem}
-            horizontal={true}
-            keyExtractor={item => item.key}
-            style={{marginBottom: hp(1), marginLeft: wp(4)}}
-          />
-
+        {search === '' ? (
+          <View>
+            <FlatList
+              showsHorizontalScrollIndicator={false}
+              data={popular}
+              renderItem={popularItem}
+              horizontal={true}
+              keyExtractor={item => item.key}
+              style={{marginBottom: hp(1), marginLeft: wp(4)}}
+            />
+            <FlatList
+              showsVerticalScrollIndicator={false}
+              data={directory}
+              renderItem={postItem}
+              keyExtractor={item => item.key}
+              style={{marginBottom: hp(2)}}
+            />
+          </View>
+        ) : (
           <FlatList
             showsVerticalScrollIndicator={false}
-            data={directory}
+            data={filteredDirectory}
             renderItem={postItem}
             keyExtractor={item => item.key}
             style={{marginBottom: hp(2)}}
           />
-        </View>
+        )}
       </ScrollView>
 
       <FooterComponent title="Directory" />
@@ -517,6 +541,24 @@ const styles = StyleSheet.create({
     elevation: 4,
     shadowRadius: 100,
     shadowColor: '#7F7F7F',
+  },
+  categoryContainer: {
+    paddingVertical: hp(2),
+    height: hp(11),
+    width: hp(11),
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: wp(6),
+  },
+  categoryIcon: {
+    height: hp(4),
+    width: hp(4),
+    alignSelf: 'center',
+    tintColor: '#706F6F',
+    marginBottom: hp(4),
+  },
+  categoryName: {
+    color: '#706F6F',
   },
 });
 

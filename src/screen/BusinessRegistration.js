@@ -24,6 +24,7 @@ import Modal from 'react-native-modal';
 import {MessageProvider} from '..//provider/message_Provider/MessageProvider';
 import SubmitButton from '../component/SubmitButton';
 import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
+import ShimmerPlaceHolder from 'react-native-shimmer-placeholder';
 
 //images
 import BackgroundImage_1 from '../provider/local_Image_Provider/png/BackgroundImage_1.png';
@@ -36,6 +37,7 @@ import {isEmailAddress} from '../provider/validation_Provider/FormValidator';
 import {makeRequest} from '../api/ApiInfo';
 import {async_keys, storeData} from '../api/UserPreference';
 import {Dropdown} from 'react-native-element-dropdown';
+import {FlatList} from 'react-native';
 
 // create a component
 const BusinessRegistration = props => {
@@ -51,11 +53,6 @@ const BusinessRegistration = props => {
     address: false,
     description: false,
     offer: false,
-    facebook: false,
-    instagram: false,
-    tiktok: false,
-    linkedin: false,
-    website: false,
   });
 
   const [inputs, setInputs] = useState({
@@ -70,11 +67,6 @@ const BusinessRegistration = props => {
     address: '',
     description: '',
     offer: '',
-    facebook: '',
-    instagram: '',
-    tiktok: '',
-    linkedin: '',
-    website: '',
   });
 
   const [businessName, setBusinessName] = useState('');
@@ -82,9 +74,7 @@ const BusinessRegistration = props => {
   const [lastName, setlastName] = useState('');
   const [email, setEmail] = useState('');
   const [number, setNumber] = useState('');
-  const [category, setCategory] = useState([
-    
-  ]);
+  const [category, setCategory] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('');
   const [country, setCountry] = useState([
     {
@@ -111,8 +101,7 @@ const BusinessRegistration = props => {
   const [showCamera, setShowCamera] = useState(false);
   const [showCamera1, setShowCamera1] = useState(false);
   const [{cameraRef}, {takePicture}] = useCamera(null);
-
-  const [showButton, setshowButton] = useState(true);
+  const [loading, setLoading] = useState(true); // State to manage loading
 
   const handleBusinessNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
@@ -174,35 +163,35 @@ const BusinessRegistration = props => {
   const handleFacebookChange = text => {
     //  Remove non-alphabetic characters using a regular expression
     // const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
-    setError({...error, facebook: false});
+    // setError({...error, facebook: false});
     setFacebook(text);
   };
 
   const handleInstagramChange = text => {
     //  Remove non-alphabetic characters using a regular expression
     // const text = text.replace(/[^a-zA-Z]/g, ' ');
-    setError({...error, instagram: false});
+    // setError({...error, instagram: false});
     setInstagram(text);
   };
 
   const handleTiktokChange = text => {
     //  Remove non-alphabetic characters using a regular expression
     // const text = text.replace(/[^a-zA-Z]/g, ' ');
-    setError({...error, tiktok: false});
+    // setError({...error, tiktok: false});
     setTiktok(text);
   };
 
   const handleLinkedinChange = text => {
     //  Remove non-alphabetic characters using a regular expression
     // const text = text.replace(/[^a-zA-Z]/g, ' ');
-    setError({...error, linkedin: false});
+    // setError({...error, linkedin: false});
     setLinkedin(text);
   };
 
   const handleWebsiteChange = text => {
     //  Remove non-alphabetic characters using a regular expression
     // const text = text.replace(/[^a-zA-Z]/g, ' ');
-    setError({...error, website: false});
+    // setError({...error, website: false});
     setWebsite(text);
   };
 
@@ -254,11 +243,11 @@ const BusinessRegistration = props => {
         const imagePath = resizedImageURI.path;
 
         // Use rn-fetch-blob to read the image file
-        const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
+        // const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
 
         setShowCamera(false);
         setModalVisible(false);
-        setProfilePicture(imageBase64);
+        setProfilePicture(imagePath);
       }
     });
   };
@@ -266,7 +255,7 @@ const BusinessRegistration = props => {
   const handleProfileCameraUpload = async () => {
     try {
       // const {uri} = await takePicture(options);
-      const options = {quality: 0.5, base64: true};
+      const options = {quality: 0.5, base64: false};
 
       const data = await takePicture(options);
 
@@ -284,11 +273,11 @@ const BusinessRegistration = props => {
       const imagePath = resizedImageURI.path;
 
       // Use rn-fetch-blob to read the image file
-      const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
+      // const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
 
       setShowCamera(false);
       setModalVisible(false);
-      setProfilePicture(imageBase64);
+      setProfilePicture(imagePath);
     } catch (error) {
       console.log(error);
     }
@@ -374,7 +363,7 @@ const BusinessRegistration = props => {
 
   const getBusinessCategory = async () => {
     try {
-      //   setLoader(true);
+      setLoading(true);
       const response = await makeRequest('category');
 
       if (response) {
@@ -384,9 +373,9 @@ const BusinessRegistration = props => {
           setCategory(Data);
         }
       }
-      //   setLoader(false);
+      setLoading(false);
     } catch (error) {
-      //   setLoader(false);
+      setLoading(false);
       console.log(error.message);
     }
   };
@@ -403,10 +392,11 @@ const BusinessRegistration = props => {
       if (!inputs[key]?.toString()?.trim()) {
         newErrors[key] = true;
         foundError = true;
-      } else if (key === 'email' && !isEmailAddress(inputs[key])) {
-        newErrors[key] = true;
-        foundError = true;
       }
+      //  else if (key === 'email' && !isEmailAddress(inputs[key])) {
+      //   newErrors[key] = true;
+      //   foundError = true;
+      // }
     }
 
     setError(newErrors);
@@ -415,8 +405,7 @@ const BusinessRegistration = props => {
     // preparing params
     const params = {
       business_name: inputs.businessName,
-      first_name: inputs.ownerName,
-      last_name: inputs.lastName,
+      owner_name: inputs.ownerName,
       mobile: inputs.number,
       business_category: inputs.selectedCategory,
       country: inputs.selectedCountry,
@@ -425,24 +414,24 @@ const BusinessRegistration = props => {
       address: inputs.address,
       business_description: inputs.description,
       offer: inputs.offer,
-      profile: 'data:image/jpeg;base64,' + profilePicture,
-      facebook: inputs.facebook,
-      instagram: inputs.instagram,
-      tiktok: inputs.tiktok,
-      linkedIn: inputs.linkedin,
-      website: inputs.website,
-      'business_image[]' : businessImage,
+      profile: profilePicture,
+      facebook: facebook,
+      instagram: instagram,
+      tiktok: tiktok,
+      linkedIn: linkedin,
+      website: website,
+      'business_image[]': businessImage,
     };
 
-    // setLoader(true);
+    setLoading(true);
     makeRequest('business_register', params, true)
       .then(async result => {
         // await storeData(async_keys.user_detail);
-        // setLoader(false);
+        setLoading(false);
         props.navigation.navigate('OtpScreen', {eMail: email});
       })
       .catch(e => {
-        // setLoader(false);
+        setLoading(false);
         console.log('error', e);
       });
   };
@@ -451,7 +440,68 @@ const BusinessRegistration = props => {
   //   props.navigation.navigate('OtpScreen');
   // };
 
-  return (
+  return loading ? (
+    <View style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>
+      <ShimmerPlaceHolder
+        LinearGradient={LinearGradient}
+        style={{
+          width: '100%',
+          height: hp(5),
+          marginBottom: hp(5),
+          alignSelf: 'center',
+        }}
+        autoRun={true}
+        visible={false}
+      />
+      {/* Shimmer effect for WE ARE WeUNITE */}
+      <ShimmerPlaceHolder
+        LinearGradient={LinearGradient}
+        style={{
+          aspectRatio: 1 / 1,
+          height: hp(20),
+          borderRadius: wp(100),
+          marginBottom: hp(2),
+          alignSelf: 'center',
+        }}
+        autoRun={true}
+        visible={false}
+      />
+      {/* Shimmer effect for post */}
+      <FlatList
+        data={[1, 2, 3, 4]} // Placeholder data
+        showsVerticalScrollIndicator={false}
+        renderItem={() => (
+          <View style={{marginVertical: hp(2)}}>
+            <ShimmerPlaceHolder
+              LinearGradient={LinearGradient}
+              style={{
+                height: hp(7),
+                width: wp(90),
+                marginBottom: hp(1),
+                borderRadius: wp(4),
+              }}
+              autoRun={true}
+              visible={false}
+            />
+          </View>
+        )}
+        keyExtractor={(_, index) => index.toString()}
+      />
+
+      <ShimmerPlaceHolder
+        LinearGradient={LinearGradient}
+        style={{
+          width: '50%',
+          height: hp(10),
+          marginVertical: hp(3),
+          alignSelf: 'center',
+          borderRadius: wp(100),
+        }}
+        autoRun={true}
+        visible={false}
+      />
+    </View>
+  ) : (
     <ImageBackground
       source={BackgroundImage_1}
       resizeMode="cover"
@@ -500,7 +550,7 @@ const BusinessRegistration = props => {
                 onPress={handleCombinedUpload}
                 style={{alignSelf: 'center', marginBottom: hp(2)}}>
                 <Image
-                  source={{uri: 'data:image/jpeg;base64,' + profilePicture}}
+                  source={{uri: `file://${profilePicture}`}}
                   resizeMode="cover"
                   style={{
                     height: hp(20),

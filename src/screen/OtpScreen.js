@@ -119,7 +119,7 @@ const OTP = ({route, navigation}) => {
               textAlign: 'center',
               lineHeight: hp(4),
             }}>
-            Code send to your email. This code will expired in{' '}
+            Code has been sent to your email. This code will expired in{' '}
             {formatTime(countdown)}
           </Text>
 

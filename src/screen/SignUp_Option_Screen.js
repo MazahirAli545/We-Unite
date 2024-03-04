@@ -96,7 +96,7 @@ const SignUpScreen = props => {
           </Text>
 
           <NormalButton
-            title="REGULAR USER"
+            title="personal user"
             titleStyle={{color: '#6C3082'}}
               onPress={handledUser}
             style={{
@@ -105,7 +105,7 @@ const SignUpScreen = props => {
           />
           
           <NormalButton
-            title="BUSINESS"
+            title="Business owner"
             titleStyle={{color: '#D60B52'}}
               onPress={handledBusiness}
           />

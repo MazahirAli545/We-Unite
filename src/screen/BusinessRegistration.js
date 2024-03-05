@@ -78,14 +78,7 @@ const BusinessRegistration = props => {
   const [number, setNumber] = useState('');
   const [category, setCategory] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('');
-  const [country, setCountry] = useState([
-    {
-      name: 'UNITED ARAB EMIRATES',
-    },
-    {
-      name: 'KINGDOM OF SAUDI ARABIA',
-    },
-  ]);
+  const [country, setCountry] = useState([]);
   const [selectedCountry, setSelectedCountry] = useState('');
   const [password, setPassword] = useState('');
   const [address, setAddress] = useState('');
@@ -99,7 +92,7 @@ const BusinessRegistration = props => {
   const [profilePicture, setProfilePicture] = useState(null);
   const [businessImage, setbusinessImage] = useState([]);
   const [modalVisible, setModalVisible] = useState(false);
-  const [modalVisible1, setModalVisible1] = useState(false);
+  const [modalVisible1, setModalVisible1] = useState(false); 
   const [showCamera, setShowCamera] = useState(false);
   const [showCamera1, setShowCamera1] = useState(false);
   const [{cameraRef}, {takePicture}] = useCamera(null);
@@ -107,23 +100,23 @@ const BusinessRegistration = props => {
 
   const handleBusinessNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
+    const sanitizedText = text.replace(/[^a-zA-Z]/g, '');
     setError({...error, businessName: false});
     setBusinessName(sanitizedText);
   };
 
   const handleOwnerNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
+    const sanitizedText = text.replace(/[^a-zA-Z]/g, '');
     setError({...error, ownerName: false});
     setOwnerName(sanitizedText);
   };
 
   const handleLastNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
+    // const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
     setError({...error, lastName: false});
-    setlastName(sanitizedText);
+    setlastName(text);
   };
 
   const handleEmailChange = text => {
@@ -143,14 +136,14 @@ const BusinessRegistration = props => {
 
   const handleAddressChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
+    // const sanitizedText = text.replace(/[^a-zA-Z]/g, '');
     setError({...error, address: false});
-    setAddress(sanitizedText);
+    setAddress(text);
   };
 
   const handleDescriptionChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
+    const sanitizedText = text.replace(/[^a-zA-Z]/g, '');
     setError({...error, description: false});
     setDescription(sanitizedText);
   };
@@ -245,11 +238,11 @@ const BusinessRegistration = props => {
         const imagePath = resizedImageURI.path;
 
         // Use rn-fetch-blob to read the image file
-        // const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
+        const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
 
         setShowCamera(false);
         setModalVisible(false);
-        setProfilePicture(imagePath);
+        setProfilePicture(imageBase64);
       }
     });
   };
@@ -275,11 +268,11 @@ const BusinessRegistration = props => {
       const imagePath = resizedImageURI.path;
 
       // Use rn-fetch-blob to read the image file
-      // const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
+      const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
 
       setShowCamera(false);
       setModalVisible(false);
-      setProfilePicture(imagePath);
+      setProfilePicture(imageBase64);
     } catch (error) {
       console.log(error);
     }
@@ -331,36 +324,37 @@ const BusinessRegistration = props => {
     }
   };
 
-  const handleBusinessCameraUpload = async () => {
-    try {
-      // const {uri} = await takePicture(options);
-      const options = {quality: 0.5, base64: true};
 
-      const data = await takePicture(options);
+  // const handleBusinessCameraUpload = async () => {
+  //   try {
+  //     // const {uri} = await takePicture(options);
+  //     const options = {quality: 0.5, base64: true};
 
-      const newWidth = 500;
-      const newHeight = 500;
+  //     const data = await takePicture(options);
 
-      const resizedImageURI = await ImageResizer.createResizedImage(
-        data.uri,
-        newWidth,
-        newHeight,
-        'JPEG',
-        100,
-      );
+  //     const newWidth = 500;
+  //     const newHeight = 500;
 
-      const imagePath = resizedImageURI.path;
+  //     const resizedImageURI = await ImageResizer.createResizedImage(
+  //       data.uri,
+  //       newWidth,
+  //       newHeight,
+  //       'JPEG',
+  //       100,
+  //     );
 
-      // Use rn-fetch-blob to read the image file
-      const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
+  //     const imagePath = resizedImageURI.path;
 
-      setbusinessImage(imageBase64);
-      setShowCamera1(false);
-      setModalVisible1(false);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  //     // Use rn-fetch-blob to read the image file
+  //     const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
+
+  //     setbusinessImage(imageBase64);
+  //     setShowCamera1(false);
+  //     setModalVisible1(false);
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
 
   const removeImage = index => {
     const updatedImages = [...businessImage];
@@ -370,6 +364,7 @@ const BusinessRegistration = props => {
 
   useEffect(() => {
     getBusinessCategory();
+    getCountry();
   }, []);
 
   const getBusinessCategory = async () => {
@@ -391,11 +386,30 @@ const BusinessRegistration = props => {
     }
   };
 
+  const getCountry = async () => {
+    try {
+      setLoading(true);
+      const response = await makeRequest('country');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setCountry(Data);
+        }
+      }
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      console.log(error.message);
+    }
+  };
+
   const handleSignIn = () => {
     props.navigation.navigate('SignIn');
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async() => {
     const newErrors = {};
     let foundError = false;
 
@@ -413,6 +427,23 @@ const BusinessRegistration = props => {
     setError(newErrors);
     if (foundError) return; // Prevent navigation if there are errors
 
+      // Convert all uploaded images to base64
+  // const base64Images = [];
+  // for (let i = 0; i < businessImage.length; i++) {
+  //   const response = await fetch(businessImage[i]);
+  //   const blob = await response.blob();
+  //   const base64 = await new Promise((resolve, reject) => {
+  //     const reader = new FileReader();
+  //     reader.onloadend = () => resolve(reader.result);
+  //     reader.onerror = reject;
+  //     reader.readAsDataURL(blob);
+  //   });
+  //   base64Images.push(base64);
+  // }
+
+  // // 'business_image[]': base64Images, 
+
+
     // preparing params
     const params = {
       business_name: inputs.businessName,
@@ -425,13 +456,13 @@ const BusinessRegistration = props => {
       address: inputs.address,
       business_description: inputs.description,
       offer: inputs.offer,
-      profile: profilePicture,
+      profile: 'data:image/jpeg;base64,' + profilePicture,
       facebook: facebook,
       instagram: instagram,
       tiktok: tiktok,
       linkedIn: linkedin,
       website: website,
-      'business_image[]': businessImage,
+      'business_image[]':  businessImage.map(item => 'data:image/jpeg;base64,' + item.uri),
     };
 
     setLoading(true);
@@ -561,7 +592,7 @@ const BusinessRegistration = props => {
                 onPress={handleCombinedUpload}
                 style={{alignSelf: 'center', marginBottom: hp(2)}}>
                 <Image
-                  source={{uri: `file://${profilePicture}`}}
+                  source={{uri: 'data:image/jpeg;base64,' + profilePicture}}
                   resizeMode="cover"
                   style={{
                     height: hp(20),
@@ -909,8 +940,6 @@ const BusinessRegistration = props => {
               valueField="name"
               placeholder="SELECT COUNTRY"
               value={selectedCountry}
-              // onFocus={() => setIsFocus(true)}
-              // onBlur={() => setIsFocus(false)}
               onChange={item => {
                 handleInputs('selectedCountry', item.name);
                 setSelectedCountry(item.name);

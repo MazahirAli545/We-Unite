@@ -1,6 +1,13 @@
 //import liraries
 import React, {Component, useState} from 'react';
-import {View, Text, StyleSheet, TouchableOpacity, Image} from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Image,
+  FlatList,
+} from 'react-native';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
@@ -14,6 +21,20 @@ import Design from '../provider/local_Image_Provider/png/Design.png';
 
 // create a component
 const DirectoryDetails = ({length}) => {
+  const [image, setImage] = useState([
+    {
+      image: PostImage,
+    },
+    {
+      image: PostImage,
+    },
+    {
+      image: PostImage,
+    },
+    {
+      image: PostImage,
+    },
+  ]);
   const [category, setCategory] = useState([
     {
       id: 1,
@@ -65,116 +86,91 @@ const DirectoryDetails = ({length}) => {
     },
   ]);
 
-  return (
-    <View style={styles.container}>
-      <AuthHeader title="Event Details" />
-
+  const renderImage = ({item}) => {
+    return (
       <View
-        activeOpacity={0.5}
-        style={{marginHorizontal: hp(2), marginBottom: hp(1)}}>
+        style={{
+          // position: 'absolute',
+          marginTop: hp(3),
+          marginLeft: wp(7),
+          // marginHorizontal: wp(3),
+        }}>
         <Image
-          source={homePostCard}
+          source={item.image}
           style={{
-            height: hp(35),
-            aspectRatio: 1 / 1,
-            marginVertical: hp(4.5),
-            borderRadius: wp(4),
+            height: hp(20),
+            width: hp(30),
+            borderRadius: wp(3),
           }}
         />
-        <View
-          style={{
-            position: 'absolute',
-            marginTop: hp(3),
-            marginLeft: wp(7),
-            // marginHorizontal: wp(3),
-          }}>
-          <Image
-            source={PostImage}
-            style={{
-              height: hp(38),
-              aspectRatio: 0.9 / 1,
-              borderRadius: wp(3),
-            }}
-          />
-
-          <View style={{position: 'absolute', alignSelf: 'flex-end'}}>
-            <View
-              style={{
-                backgroundColor: '#fff',
-                paddingVertical: hp(3),
-                paddingHorizontal: wp(4),
-                alignItems: 'center',
-                borderRadius: wp(100),
-                marginHorizontal: wp(6),
-                marginTop: hp(3),
-              }}>
-              <Text
-                style={{
-                  textAlign: 'center',
-                  color: '#6C3082',
-                  textTransform: 'uppercase',
-                }}>
-                FEB
-                {/* {category.date.length > 6 ? category.date.slice(3, 7) : category.date}{' '} */}
-                {'\n'}
-                <Text>
-                  12
-                  {/* {category.date.length > 6 ? category.date.slice(0, 3) : category.date} */}
-                </Text>
-              </Text>
-            </View>
-          </View>
-        </View>
       </View>
+    );
+  };
+
+  return (
+    <View style={styles.container}>
+      <AuthHeader title="Google" />
 
       <View style={{marginHorizontal: wp(6)}}>
-
-      <View style={styles.tabSection}>
+        <FlatList data={image} horizontal={true} renderItem={renderImage} />
+        <View
+          style={{
+            paddingVertical: hp(3),
+            flexDirection: 'row',
+            marginHorizontal: wp(6),
+          }}>
           <TouchableOpacity
             style={{
+              paddingVertical: hp(2),
               backgroundColor: '#fff',
               flex: 1,
               alignItems: 'center',
               justifyContent: 'center',
               borderRadius: wp(100),
+              borderColor: '#000',
+              borderWidth: 1,
+              marginRight: hp(2),
             }}
             // onPress={handleChangeTab}
-            >
+          >
             <Text
               style={[
                 styles.tabText,
                 {
                   textAlign: 'justify',
-                  fontWeight: selectedTab === 1 ? '900' : '400',
+                  fontWeight: '400',
                   color: '#D90E55',
                 },
                 // selectedTab === 1 && {fontWeight: '900'},
               ]}>
-              Upcoming Events
+              website
             </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             style={{
-              backgroundColor:  '#fff',
+              backgroundColor: '#fff',
               flex: 1,
+              paddingVertical: hp(2),
               alignItems: 'center',
               justifyContent: 'center',
-              borderRadius: wp(100),
+              borderRadius: wp(100), 
+              borderColor: '#000',
+              borderWidth: 1
             }}
             // onPress={handleChangeTab2}
-            >
+          >
             <Text
               style={[
                 styles.tabText,
                 {
                   textAlign: 'justify',
-                  fontWeight: selectedTab === 2 ? '900' : '400',
-                  color:  '#D90E55',
+                  fontWeight: '900',
+                  color: '#6C3082',
                 },
                 // selectedTab === 2 && {fontWeight: '900'},
               ]}>
-              Past Events
+              Email
             </Text>
           </TouchableOpacity>
         </View>
@@ -184,22 +180,21 @@ const DirectoryDetails = ({length}) => {
             color: '#6C3082',
             textTransform: 'uppercase',
             fontSize: wp(5),
-            letterSpacing: 1
+            marginTop: hp(2),
+            letterSpacing: 1,
           }}>
           Eliana
         </Text>
 
-        <View style={{marginVertical: hp(1.5)}}>
+        <View style={{marginVertical: hp(1)}}>
           <Text
             style={{
               color: '#D90E55',
-              fontSize: wp(7),
-              
+              fontSize: wp(8),
               fontWeight: '500',
             }}>
-            GOOGLE
+            Google
           </Text>
-         
           <Image
             source={Design}
             resizeMode="center"
@@ -212,7 +207,14 @@ const DirectoryDetails = ({length}) => {
           />
         </View>
 
-        <Text style={{color: '#706F6F', textTransform: 'uppercase', fontSize: wp(4)}}>About My Business</Text>
+        <Text
+          style={{
+            color: '#706F6F',
+            textTransform: 'uppercase',
+            fontSize: wp(4),
+          }}>
+          Description
+        </Text>
         <Text style={{color: '#706F6F', marginTop: hp(1), fontSize: wp(4)}}>
           sdfgbmcbnfgcbnfdsfbg sv sbjfszbsmvbszkdujcv wsfc sfebskzfweasifewsfbv
           uskfsfkbwesifbcvdfbc usifkcssfvsk ukfvskvc

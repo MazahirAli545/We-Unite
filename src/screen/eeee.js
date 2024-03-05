@@ -674,7 +674,7 @@
 //     // paddingVertical: hp(2),
 //     fontSize: wp(3.5),
 //     flex: 1,
-//     color: '#000', 
+//     color: '#000',
 //   },
 //   buttonImage: {
 //     resizeMode: 'contain',
@@ -832,55 +832,16 @@
 // //make this component available to the app
 // export default UserRegistration;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // const removeImage = index => {
 //     const updatedImages = [...businessImages];
 //     updatedImages.splice(index, 1);
 //     setBusinessImages(updatedImages);
 //   };
 
-{/* <TouchableOpacity onPress={() => removeImage(index)} style={styles.closeButton}>
-              <Text style={styles.closeButtonText}>X</Text> */}
+{
+  /* <TouchableOpacity onPress={() => removeImage(index)} style={styles.closeButton}>
+              <Text style={styles.closeButtonText}>X</Text> */
+}
 
 // closeButton: {
 //     position: 'absolute',
@@ -899,10 +860,6 @@
 //     fontSize: wp(3),
 //     fontWeight: 'bold',
 //   },
-
-
-
-
 
 // import React, { Component, useEffect, useState } from 'react';
 // import {
@@ -1057,69 +1014,57 @@
 // //make this component available to the app
 // export default HomeScreen;
 
+// // Inside your Directory component
+// const Directory = props => {
+//   const [search, setSearch] = useState('');
+//   const [directory, setDirectory] = useState([
+//     // Your initial data
+//   ]);
 
+//   // Other code...
 
+//   // Update search state
+//   const updateSearch = search => {
+//     setSearch(search);
+//   };
 
+//   // Filter directory data based on search query
+//   const filteredDirectory = directory.filter(item =>
+//     item.title.toLowerCase().includes(search.toLowerCase())
+//   );
 
+//   // Render your FlatList with filteredDirectory
+//   return (
+//     <SafeAreaView style={styles.container}>
+//       {/* Header... */}
+//       <View style={styles.SearchContainer}>
+//         <TouchableOpacity>
+//           <Image source={Search} style={styles.headerImage} />
+//         </TouchableOpacity>
+//         <TextInput
+//           placeholder="SEARCH DIRECTORY..."
+//           placeholderTextColor={'rgba(177, 177, 177, 1)'}
+//           style={styles.searchText}
+//           onChangeText={updateSearch} // Call updateSearch when text changes
+//           value={search} // Pass the search state as value to the input field
+//         />
+//       </View>
 
+//       <ScrollView style={{marginTop: hp(-8)}}>
+//         {/* Render FlatList with filtered data */}
+//         <FlatList
+//           showsVerticalScrollIndicator={false}
+//           data={filteredDirectory}
+//           renderItem={postItem}
+//           keyExtractor={item => item.key}
+//           style={{marginBottom: hp(2)}}
+//         />
+//       </ScrollView>
 
-
-// Inside your Directory component
-const Directory = props => {
-  const [search, setSearch] = useState('');
-  const [directory, setDirectory] = useState([
-    // Your initial data
-  ]);
-
-  // Other code...
-
-  // Update search state
-  const updateSearch = search => {
-    setSearch(search);
-  };
-
-  // Filter directory data based on search query
-  const filteredDirectory = directory.filter(item =>
-    item.title.toLowerCase().includes(search.toLowerCase())
-  );
-
-  // Render your FlatList with filteredDirectory
-  return (
-    <SafeAreaView style={styles.container}>
-      {/* Header... */}
-      <View style={styles.SearchContainer}>
-        <TouchableOpacity>
-          <Image source={Search} style={styles.headerImage} />
-        </TouchableOpacity>
-        <TextInput
-          placeholder="SEARCH DIRECTORY..."
-          placeholderTextColor={'rgba(177, 177, 177, 1)'}
-          style={styles.searchText}
-          onChangeText={updateSearch} // Call updateSearch when text changes
-          value={search} // Pass the search state as value to the input field
-        />
-      </View>
-
-      <ScrollView style={{marginTop: hp(-8)}}>
-        {/* Render FlatList with filtered data */}
-        <FlatList
-          showsVerticalScrollIndicator={false}
-          data={filteredDirectory}
-          renderItem={postItem}
-          keyExtractor={item => item.key}
-          style={{marginBottom: hp(2)}}
-        />
-      </ScrollView>
-
-      <FooterComponent title="Directory" />
-    </SafeAreaView>
-  );
-};
-
-
-
-
-
+//       <FooterComponent title="Directory" />
+//     </SafeAreaView>
+//   );
+// };
 
 // // create a component
 // const Directory = props => {
@@ -1179,4 +1124,107 @@ const Directory = props => {
 //   return (
 //     // Your existing JSX
 //   );
+// };
+
+
+
+
+
+
+// import React, { useState } from 'react';
+// import { View, Image, TouchableOpacity, Text } from 'react-native';
+
+// const DropdownComponent = () => {
+//   const [dropdownVisible, setDropdownVisible] = useState(false);
+
+//   const toggleDropdown = () => {
+//     setDropdownVisible(!dropdownVisible);
+//   };
+
+//   return (
+//     <View style={{ flex: 1 }}>
+//       <TouchableOpacity onPress={toggleDropdown}>
+//         <Image
+//           source={require('./path/to/your/image.png')}
+//           style={{ width: 50, height: 50 }}
+//         />
+//       </TouchableOpacity>
+//       {dropdownVisible && (
+//         <View style={{ marginTop: 10 }}>
+//           <Text>Dropdown Content Here</Text>
+//         </View>
+//       )}
+//     </View>
+//   );
+// };
+
+// export default DropdownComponent;
+
+
+
+
+
+
+
+//                                               Image in 64
+
+// const handleSubmit = async () => {
+//   const newErrors = {};
+//   let foundError = false;
+
+//   for (let key in inputs) {
+//     if (!inputs[key]?.toString()?.trim()) {
+//       newErrors[key] = true;
+//       foundError = true;
+//     }
+//   }
+
+//   setError(newErrors);
+//   if (foundError) return; // Prevent navigation if there are errors
+
+//   // Convert all uploaded images to base64
+//   const base64Images = [];
+//   for (let i = 0; i < businessImage.length; i++) {
+//     const response = await fetch(businessImage[i]);
+//     const blob = await response.blob();
+//     const base64 = await new Promise((resolve, reject) => {
+//       const reader = new FileReader();
+//       reader.onloadend = () => resolve(reader.result);
+//       reader.onerror = reject;
+//       reader.readAsDataURL(blob);
+//     });
+//     base64Images.push(base64);
+//   }
+
+//   // preparing params
+//   const params = {
+//     business_name: inputs.businessName,
+//     owner_name: inputs.ownerName,
+//     mobile: inputs.number,
+//     business_category: inputs.selectedCategory,
+//     country: inputs.selectedCountry,
+//     email: inputs.email,
+//     password: inputs.password,
+//     address: inputs.address,
+//     business_description: inputs.description,
+//     offer: inputs.offer,
+//     profile: 'data:image/jpeg;base64,' + profilePicture,
+//     facebook: facebook,
+//     instagram: instagram,
+//     tiktok: tiktok,
+//     linkedIn: linkedin,
+//     website: website,
+//     'business_image[]': base64Images,
+//   };
+
+//   setLoading(true);
+//   makeRequest('business_register', params, true)
+//     .then(async result => {
+//       setLoading(false);
+//       props.navigation.navigate('OtpScreen', { eMail: email });
+//     })
+//     .catch(e => {
+//       setLoading(false);
+//       console.log('error', e);
+//     });
 // };

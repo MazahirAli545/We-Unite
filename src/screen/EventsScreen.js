@@ -148,7 +148,7 @@ const Events = props => {
   const [pastEvents, setPastEvents] = useState([
     {
       id: 1,
-      name: 'Festival Chinatown',
+      name: 'Arbaz',
       date: '12 june',
       location: 'Pontianak, Indonesia',
       country: 'UAE',
@@ -156,7 +156,7 @@ const Events = props => {
     },
     {
       id: 1,
-      name: 'Festival Chinatown',
+      name: 'Arpit',
       date: '12 june',
       location: 'Pontianak, Indonesia',
       country: 'UAE',
@@ -164,7 +164,7 @@ const Events = props => {
     },
     {
       id: 1,
-      name: 'Festival Chinatown',
+      name: 'Deepak',
       date: '12 june',
       location: 'Pontianak, Indonesia',
       country: 'UAE',
@@ -172,7 +172,7 @@ const Events = props => {
     },
     {
       id: 1,
-      name: 'Festival Chinatown',
+      name: 'Jay',
       date: '12 june',
       location: 'Pontianak, Indonesia',
       country: 'UAE',
@@ -180,7 +180,7 @@ const Events = props => {
     },
     {
       id: 1,
-      name: 'Festival Chinatown',
+      name: 'Keshav',
       date: '12 june',
       location: 'Pontianak, Indonesia',
       country: 'UAE',
@@ -188,7 +188,7 @@ const Events = props => {
     },
     {
       id: 1,
-      name: 'Festival Chinatown',
+      name: 'Hariom',
       date: '12 june',
       location: 'Pontianak, Indonesia',
       country: 'UAE',
@@ -210,25 +210,7 @@ const Events = props => {
     getDetail();
   }, []);
 
-  const getEvent = async () => {
-    try {
-      const response = await makeRequest('event_listing');
-
-      if (response) {
-        const {Status, Data} = response;
-
-        if (Status === true) {
-          setPopularEvents(Data.filter(item => item.status === 'on'));
-          setUpcomingEvents(
-            Data.filter(item => item.event_status === 'Upcoming'),
-          );
-          setPastEvents(Data.filter(item => item.event_status === 'Past'));
-        }
-      }
-    } catch (error) {
-      console.log(error.message);
-    }
-  };
+   
 
   const getDetail = async () => {
     try {
@@ -293,10 +275,10 @@ const Events = props => {
                   color: '#6C3082',
                   textTransform: 'uppercase',
                 }}>
-                {item.date.length > 6 ? item.date.slice(3, 7) : item.date}{' '}
+                {item.month}{' '}
                 {'\n'}
                 <Text>
-                  {item.date.length > 6 ? item.date.slice(0, 3) : item.date}
+                  {item.new_date}
                 </Text>
               </Text>
             </View>
@@ -406,13 +388,8 @@ const Events = props => {
                     textTransform: 'uppercase',
                   }}>
                   {/* 12{'\n'} */}
-                  {item.date.length > 6
-                    ? item.date.slice(3, 7)
-                    : item.date}{' '}
-                  {'\n'}
-                  <Text>
-                    {item.date.length > 6 ? item.date.slice(0, 3) : item.date}
-                  </Text>
+                  {item.month} {'\n'}
+                  <Text>{item.new_date}</Text>
                 </Text>
               </View>
             </View>

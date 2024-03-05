@@ -77,14 +77,14 @@ const UserRegistration = props => {
 
   const handleNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
+    const sanitizedText = text.replace(/[^a-zA-Z]/g, '');
     setError({...error, name: false});
     setName(sanitizedText);
   };
 
   const handleLastChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
+    const sanitizedText = text.replace(/[^a-zA-Z]/g, '');
     setError({...error, name: false});
     setLastName(sanitizedText);
   };
@@ -127,26 +127,26 @@ const UserRegistration = props => {
   };
 
   const handleProfilePicFileUpload = async () => {
-    const options = {
-      mediaType: 'photo',
-      // Specify acceptable file formats here
-      // For example, allow only JPEG and PNG formats
-      allowsEditing: true,
-      quality: 1,
-      maxWidth: 500,
-      maxHeight: 500,
-      storageOptions: {
-        skipBackup: true,
-        path: 'images',
-      },
-      // Specify allowed file types
-      // For example, restrict to JPEG and PNG files
-      // Change this according to your requirements
-      // Make sure to test thoroughly
-      // Refer to the documentation for more options
-      // https://github.com/react-native-image-picker/react-native-image-picker#options
-      mimeTypes: ['image/jpeg', 'image/png'],
-    };
+    // const options = {
+    //   mediaType: 'photo',
+    //   // Specify acceptable file formats here
+    //   // For example, allow only JPEG and PNG formats
+    //   allowsEditing: true,
+    //   quality: 1,
+    //   maxWidth: 500,
+    //   maxHeight: 500,
+    //   storageOptions: {
+    //     skipBackup: true,
+    //     path: 'images',
+    //   },
+    //   // Specify allowed file types
+    //   // For example, restrict to JPEG and PNG files
+    //   // Change this according to your requirements
+    //   // Make sure to test thoroughly
+    //   // Refer to the documentation for more options
+    //   // https://github.com/react-native-image-picker/react-native-image-picker#options
+    //   mimeTypes: ['image/jpeg', 'image/png'],
+    // };
 
     launchImageLibrary({mediaType: 'photo'}, async response => {
       if (!response.didCancel && !response.error) {
@@ -173,7 +173,7 @@ const UserRegistration = props => {
     });
   };
 
-  const handleAadharCameraUpload = async () => {
+  const handleProfileCameraUpload = async () => {
     try {
       // const {uri} = await takePicture(options);
       const options = {quality: 0.5, base64: false};
@@ -194,11 +194,11 @@ const UserRegistration = props => {
       const imagePath = resizedImageURI.path;
 
       // Use rn-fetch-blob to read the image file
-      // const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
+      const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
 
       setShowCamera(false);
       setModalVisible(false);
-      setProfilePicture(imagePath);
+      setProfilePicture(imageBase64);
     } catch (error) {
       console.log(error);
     }
@@ -237,7 +237,7 @@ const UserRegistration = props => {
       email: inputs.email,
       mobile: inputs.number,
       password: inputs.password,
-      profile: profilePicture,
+      profile: 'data:image/jpeg;base64,' + profilePicture,
     };
 
     setLoading(true);
@@ -766,7 +766,7 @@ const UserRegistration = props => {
               <View style={modal.captureButton}>
                 <TouchableOpacity
                   style={modal.insideCaptureButton}
-                  onPress={() => handleAadharCameraUpload()}
+                  onPress={() => handleProfileCameraUpload()}
                 />
               </View>
             </View>

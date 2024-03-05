@@ -41,84 +41,9 @@ const Directory = props => {
   const [loading, setLoading] = useState(true); // State to manage loading
   const [selectedCategory, setSelectedCategory] = useState(null);
 
-  const [category, setCategory] = useState([
-    {
-      key: 1,
-      title: 'food',
-    },
-    {
-      key: 2,
-      title: 'About',
-    },
-    {
-      key: 3,
-      title: 'Night',
-    },
-    {
-      key: 4,
-      title: 'Cloths',
-    },
-    {
-      key: 5,
-      title: 'food',
-    },
-    {
-      key: 6,
-      title: 'food',
-    },
-  ]);
-  const [popular, setPopular] = useState([
-    {
-      key: 1,
-      title: 'food',
-    },
-    {
-      key: 2,
-      title: 'About',
-    },
-    {
-      key: 3,
-      title: 'Night',
-    },
-    {
-      key: 4,
-      title: 'Cloths',
-    },
-    {
-      key: 5,
-      title: 'food',
-    },
-    {
-      key: 6,
-      title: 'food',
-    },
-  ]);
-  const [directory, setDirectory] = useState([
-    {
-      key: 1,
-      title: 'food',
-    },
-    {
-      key: 2,
-      title: 'About',
-    },
-    {
-      key: 3,
-      title: 'Night',
-    },
-    {
-      key: 4,
-      title: 'Cloths',
-    },
-    {
-      key: 5,
-      title: 'food',
-    },
-    {
-      key: 6,
-      title: 'food',
-    },
-  ]);
+  const [category, setCategory] = useState([]);
+  const [popular, setPopular] = useState([]);
+  const [directory, setDirectory] = useState([]);
 
   useEffect(() => {
     getDirectory();
@@ -196,7 +121,9 @@ const Directory = props => {
 
   const categoryItem = ({item}) => {
     return (
-      <View style={{marginHorizontal: wp(2)}}>
+      <TouchableOpacity
+        onPress={() => handleCategorySelection(item.title)}
+        style={{marginHorizontal: wp(2)}}>
         <LinearGradient
           start={{x: 0, y: 0}}
           end={{x: 1, y: 1}}
@@ -231,21 +158,21 @@ const Directory = props => {
             </Text>
           </TouchableOpacity>
         </LinearGradient>
-      </View>
+      </TouchableOpacity>
     );
   };
 
   const popularItem = ({item}) => {
     return (
       <TouchableOpacity
-        // onPress={handleDetails}
+        onPress={handleDetails}
         style={{
           marginHorizontal: wp(2),
           marginVertical: hp(2),
           // borderWidth: 1,
         }}>
         <Image
-          source={{uri: item.banner_url}}
+          source={{uri: item.images}}
           resizeMode="cover"
           style={{height: hp(20), aspectRatio: 1 / 0.6, borderRadius: wp(3)}}
         />
@@ -262,6 +189,7 @@ const Directory = props => {
           colors={['#F1E8ED', '#FBE7EE']}
           style={{borderRadius: wp(6), marginVertical: hp(1)}}>
           <TouchableOpacity
+            onPress={handleDetails}
             style={{
               paddingVertical: hp(2),
               paddingHorizontal: wp(4),
@@ -291,13 +219,9 @@ const Directory = props => {
     );
   };
 
-  // const handleDetails = () => {
-  //   props.navigation.navigate('DirectoryDetails')
-  // }
-
-  // const handleDetails = () => {
-  //   props.navigation.navigate('Roughf');
-  // };
+  const handleDetails = () => {
+    props.navigation.navigate('DirectoryDetails');
+  };
 
   return loading ? (
     <View style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>

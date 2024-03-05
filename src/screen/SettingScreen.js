@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   Image,
   Alert,
+  Switch,
 } from 'react-native';
 import AuthHeader from '../component/AuthHeader';
 import FooterComponent from '../component/FooterComponent';
@@ -19,7 +20,7 @@ import businessProfile from '../provider/local_Image_Provider/png/businessProfil
 import arrowIcon from '../provider/local_Image_Provider/png/arrowIcon.png';
 import SubmitButton from '../component/SubmitButton';
 import {AuthContext} from '../provider/Context';
-import {clearData} from '../api/UserPreference';
+import {async_keys, clearData, getData} from '../api/UserPreference';
 import {makeRequest} from '../api/ApiInfo';
 
 import question from '../provider/local_Image_Provider/png/question.png';
@@ -27,30 +28,43 @@ import editIcon from '../provider/local_Image_Provider/png/editIcon.png';
 import changeRoleIcon from '../provider/local_Image_Provider/png/changeRoleIcon.png';
 import notificationIcon from '../provider/local_Image_Provider/png/notificationIcon.png';
 
+import {useIsFocused} from '@react-navigation/native';
+
 // create a component
 const Setting = props => {
   const {setMainRoute} = useContext(AuthContext);
   const [profile, setProfile] = useState([]);
+  const [isEnabled, setIsEnabled] = useState(false);
+
+  const focus = useIsFocused();
+
+  const toggleSwitch = () => {
+    setIsEnabled(previousState => !previousState);
+  };
 
   useEffect(() => {
-    getDetail();
-  }, []);
-
-  const getDetail = async () => {
-    try {
-      const response = await makeRequest('get_profile');
-
-      if (response) {
-        const {Status, Data} = response;
-
-        if (Status === true) {
-          setProfile(Data);
-        }
-      }
-    } catch (error) {
-      console.log(error.message);
+    if (focus) {
+      getData(async_keys.user_detail)
+        .then(detail => setProfile(detail))
+        .catch(e => console.log(e));
     }
-  };
+  }, [focus]);
+
+  // const getDetail = async () => {
+  //   try {
+  //     const response = await makeRequest('get_profile');
+
+  //     if (response) {
+  //       const {Status, Data} = response;
+
+  //       if (Status === true) {
+  //         setProfile(Data);
+  //       }
+  //     }
+  //   } catch (error) {
+  //     console.log(error.message);
+  //   }
+  // };
 
   const onLogout = async () => {
     try {
@@ -81,6 +95,20 @@ const Setting = props => {
   const handleProfile = () => {
     props.navigation.navigate('Profile');
   };
+
+  if (profile?.role === '2') {
+    setIsEnabled(true);
+  }
+
+  const handlerole = () => {
+    props.navigation.navigate('ChangeToBusinessProfile');
+  };
+
+  //  if (isEnabled === true) {
+  //     props.navigation.navigate('ChangeToBusinessProfile');
+  //   } else {
+  //     null
+  //   }
 
   return (
     <View style={styles.container}>
@@ -188,7 +216,8 @@ const Setting = props => {
               />
             </View>
           </View>
-          <View
+          <TouchableOpacity
+         
             style={{
               marginHorizontal: wp(3),
               marginBottom: hp(4),
@@ -196,7 +225,10 @@ const Setting = props => {
               justifyContent: 'space-between',
             }}>
             <View style={{flexDirection: 'row'}}>
-              <Image source={changeRoleIcon} style={{height: hp(3), width: hp(3)}} />
+              <Image
+                source={changeRoleIcon}
+                style={{height: hp(3), width: hp(3)}}
+              />
               <Text
                 style={{
                   color: '#706F6F',
@@ -206,18 +238,21 @@ const Setting = props => {
                 Change to Business Profile
               </Text>
             </View>
-            <View>
-              <Image
-                source={arrowIcon}
-                resizeMode="cover"
-                style={{
-                  height: hp(2.5),
-                  aspectRatio: 1 / 1,
-                  borderRadius: wp(100),
-                }}
+            <TouchableOpacity
+                onPress={handlerole}
+              style={[
+                styles.switchButton,
+                {backgroundColor: isEnabled === false ? '#D90E55' : '#48BA68'},
+              ]}>
+              <Switch
+                trackColor={{false: '#D90E55', true: '#48BA68'}}
+                thumbColor={isEnabled ? '#f4f3f4' : '#f4f3f4'}
+                ios_backgroundColor="#3e3e3e"
+                onValueChange={toggleSwitch}
+                value={isEnabled}
               />
-            </View>
-          </View>
+            </TouchableOpacity>
+          </TouchableOpacity>
           <View
             style={{
               marginHorizontal: wp(3),
@@ -225,8 +260,11 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-              <View style={{flexDirection: 'row'}}>
-              <Image source={notificationIcon} style={{height: hp(3), width: hp(3)}} />
+            <View style={{flexDirection: 'row'}}>
+              <Image
+                source={notificationIcon}
+                style={{height: hp(3), width: hp(3)}}
+              />
               <Text
                 style={{
                   color: '#706F6F',
@@ -255,7 +293,7 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-              <View style={{flexDirection: 'row'}}>
+            <View style={{flexDirection: 'row'}}>
               <Image source={editIcon} style={{height: hp(3), width: hp(3)}} />
               <Text
                 style={{
@@ -396,6 +434,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F9F9F9',
+  },
+  switchButton: {
+    // borderWidth: 1,
+    borderRadius: wp(100),
   },
 });
 

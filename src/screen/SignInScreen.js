@@ -24,6 +24,8 @@ import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import {Divider} from 'react-native-paper';
 import SubmitButton from '../component/SubmitButton';
 import NormalButton from '../component/NormalButton';
+import useHardwareBackPress from '../component/useHardwareBackPress';
+import back_button from '../provider/local_Image_Provider/png/back_button.png';
 
 //images
 import BackgroundImage_1 from '../provider/local_Image_Provider/png/BackgroundImage_1.png';
@@ -35,6 +37,7 @@ import {AuthContext} from '../provider/Context';
 import {isEmailAddress} from '../provider/validation_Provider/FormValidator';
 import ShimmerPlaceholder from 'react-native-shimmer-placeholder';
 import google from '../provider/local_Image_Provider/png/google.png';
+import AuthHeader from '../component/AuthHeader';
 
 // create a component
 const SignInScreen = props => {
@@ -143,6 +146,14 @@ const SignInScreen = props => {
     }
   };
 
+  useHardwareBackPress(() => {
+    props.navigation.navigate('ForgetPassword');
+  });
+
+  const handleBack = () => {
+    props.navigation.navigate('SignUP');
+  };
+
   return loading ? (
     <View
       style={{
@@ -200,6 +211,29 @@ const SignInScreen = props => {
           keyboardShouldPersistTaps="handled"
           style={{flex: 1}}
           contentContainerStyle={{flex: 1}}>
+          <View style={{paddingHorizontal: wp(7), marginTop: hp(4)}}>
+            <View style={styles.homeContainer}>
+              <TouchableOpacity onPress={handleBack}>
+                <Image
+                  source={back_button}
+                  style={[
+                    styles.backIconContainer,
+                    {height: hp(2.7), aspectRatio: 1 / 1},
+                  ]}
+                />
+              </TouchableOpacity>
+              <Text
+                style={{
+                  fontWeight: '500',
+                  color: '#6C3082',
+                  fontSize: wp(4.5),
+                  textTransform: 'uppercase',
+                  marginLeft: wp(30)
+                }}>
+                Sign In
+              </Text>
+            </View>
+          </View>
           <View style={{flex: 1, justifyContent: 'center'}}>
             <Text
               style={{
@@ -339,7 +373,10 @@ const SignInScreen = props => {
                   flexDirection: 'row',
                 },
               ]}>
-              <Image source={google} style={{height: hp(3), width: hp(3), marginRight: wp(4)}} />
+              <Image
+                source={google}
+                style={{height: hp(3), width: hp(3), marginRight: wp(4)}}
+              />
               <Text
                 style={[
                   {
@@ -393,6 +430,12 @@ const styles = StyleSheet.create({
     height: 1,
     backgroundColor: '#E1E1E1',
     marginHorizontal: wp(2),
+  },
+  homeContainer: {
+    width: '100%',
+    // borderWidth: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
   },
 });
 

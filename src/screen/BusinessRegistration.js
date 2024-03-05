@@ -92,7 +92,7 @@ const BusinessRegistration = props => {
   const [profilePicture, setProfilePicture] = useState(null);
   const [businessImage, setbusinessImage] = useState([]);
   const [modalVisible, setModalVisible] = useState(false);
-  const [modalVisible1, setModalVisible1] = useState(false); 
+  const [modalVisible1, setModalVisible1] = useState(false);
   const [showCamera, setShowCamera] = useState(false);
   const [showCamera1, setShowCamera1] = useState(false);
   const [{cameraRef}, {takePicture}] = useCamera(null);
@@ -310,10 +310,16 @@ const BusinessRegistration = props => {
         );
 
         // const imagePath = resizedImages.path;
+        const imagePath = resizedImages.path;
+
+        // Use rn-fetch-blob to read the image file
+        const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
+
+        console.log('image', imageBase64);
 
         // Combining new images with existing ones but limiting to 5
         setbusinessImage([
-          ...resizedImages.slice(0, 5 - businessImage.length),
+          ...imageBase64.slice(0, 5 - businessImage.length),
           ...businessImage,
         ]);
         setShowCamera1(false);
@@ -323,7 +329,6 @@ const BusinessRegistration = props => {
       console.log('Error selecting image:', error);
     }
   };
-
 
   // const handleBusinessCameraUpload = async () => {
   //   try {
@@ -409,40 +414,39 @@ const BusinessRegistration = props => {
     props.navigation.navigate('SignIn');
   };
 
-  const handleSubmit = async() => {
+  const handleSubmit = async () => {
     const newErrors = {};
     let foundError = false;
 
-    for (let key in inputs) {
-      if (!inputs[key]?.toString()?.trim()) {
-        newErrors[key] = true;
-        foundError = true;
-      }
-      //  else if (key === 'email' && !isEmailAddress(inputs[key])) {
-      //   newErrors[key] = true;
-      //   foundError = true;
-      // }
-    }
+    // for (let key in inputs) {
+    //   if (!inputs[key]?.toString()?.trim()) {
+    //     newErrors[key] = true;
+    //     foundError = true;
+    //   }
+    //   //  else if (key === 'email' && !isEmailAddress(inputs[key])) {
+    //   //   newErrors[key] = true;
+    //   //   foundError = true;
+    //   // }
+    // }
 
-    setError(newErrors);
-    if (foundError) return; // Prevent navigation if there are errors
+    // setError(newErrors);
+    // if (foundError) return; // Prevent navigation if there are errors
 
-      // Convert all uploaded images to base64
-  // const base64Images = [];
-  // for (let i = 0; i < businessImage.length; i++) {
-  //   const response = await fetch(businessImage[i]);
-  //   const blob = await response.blob();
-  //   const base64 = await new Promise((resolve, reject) => {
-  //     const reader = new FileReader();
-  //     reader.onloadend = () => resolve(reader.result);
-  //     reader.onerror = reject;
-  //     reader.readAsDataURL(blob);
-  //   });
-  //   base64Images.push(base64);
-  // }
+    // Convert all uploaded images to base64
+    // const base64Images = [];
+    // for (let i = 0; i < businessImage.length; i++) {
+    //   const response = await fetch(businessImage[i]);
+    //   const blob = await response.blob();
+    //   const base64 = await new Promise((resolve, reject) => {
+    //     const reader = new FileReader();
+    //     reader.onloadend = () => resolve(reader.result);
+    //     reader.onerror = reject;
+    //     reader.readAsDataURL(blob);
+    //   });
+    //   base64Images.push(base64);
+    // }
 
-  // // 'business_image[]': base64Images, 
-
+    // // 'business_image[]': base64Images,
 
     // preparing params
     const params = {
@@ -462,7 +466,9 @@ const BusinessRegistration = props => {
       tiktok: tiktok,
       linkedIn: linkedin,
       website: website,
-      'business_image[]':  businessImage.map(item => 'data:image/jpeg;base64,' + item.uri),
+      'business_image[]': businessImage.map(
+        item => 'data:image/jpeg;base64,' + item.uri,
+      ),
     };
 
     setLoading(true);

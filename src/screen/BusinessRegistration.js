@@ -1328,6 +1328,7 @@ const BusinessRegistration = props => {
                       backgroundColor: '#fff',
                     }}
                   />
+                  
 
                   <View
                     style={{

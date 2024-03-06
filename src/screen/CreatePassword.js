@@ -63,7 +63,7 @@ const CreatePassword = ({route, navigation}) => {
 
   const handlePassword = () => {
     const {password, confirmPassword} = inputs;
-    if (password.trim() === '') {
+    if (password.trim() === '' || password.length < 6) {
       setError(true);
       return false;
     }
@@ -125,8 +125,6 @@ const CreatePassword = ({route, navigation}) => {
                   onChangeText={text => handleInputs('password', text)}
                 />
 
-                
-
                 <TouchableOpacity
                   activeOpacity={0.8}
                   style={styles.touchAbleButton}
@@ -138,16 +136,16 @@ const CreatePassword = ({route, navigation}) => {
                 </TouchableOpacity>
               </View>
 
-              <Text
-                  style={{
-                    color: '#D70000',
-                    fontSize: wp(3),
-                    fontWeight: '500',
-                    top: 5,
-                    marginHorizontal: wp(5),
-                  }}>
-                  {error ? `Please enter your password!` : ''}
-                </Text>
+              {/* <Text
+                style={{
+                  color: '#D70000',
+                  fontSize: wp(3),
+                  fontWeight: '500',
+                  top: 5,
+                  marginHorizontal: wp(5),
+                }}>
+                {error ? `Please enter your password!` : ''}
+              </Text> */}
 
               <View style={styles.inputContainer}>
                 <TextInput

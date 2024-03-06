@@ -1377,7 +1377,7 @@ const HomeScreen = props => {
     if (focus) {
       getData(async_keys.user_detail)
         .then(detail => setProfile(detail))
-        .catch(e => console.log(e));
+        .catch(e => {});
     }
   }, [focus]);
 

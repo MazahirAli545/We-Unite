@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 //import liraries
 import React, {Component, useEffect, useState} from 'react';
 import {
@@ -9,6 +10,8 @@ import {
   Image,
   TouchableOpacity,
   ScrollView,
+  Alert,
+  ToastAndroid,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -77,14 +80,14 @@ const UserRegistration = props => {
 
   const handleNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, '');
+    const sanitizedText = text.replace(/[^a-zA-Z\s]/g, '');
     setError({...error, name: false});
     setName(sanitizedText);
   };
 
   const handleLastChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, '');
+    const sanitizedText = text.replace(/[^a-zA-Z\s]/g, '');
     setError({...error, name: false});
     setLastName(sanitizedText);
   };
@@ -222,9 +225,11 @@ const UserRegistration = props => {
       if (!inputs[key]?.toString()?.trim()) {
         newErrors[key] = true;
         foundError = true;
-      } else if (key === 'email' && !isEmailAddress(inputs[key])) {
-        newErrors[key] = true;
-        foundError = true;
+      } else if (key === 'password') {
+        if (inputs[key].length < 6) {
+          newErrors[key] = true;
+          foundError = true;
+        }
       }
     }
 
@@ -243,19 +248,27 @@ const UserRegistration = props => {
     setLoading(true);
     makeRequest('user_register', params, true)
       .then(async result => {
-        // await storeData(async_keys.user_detail);
+        if (result) {
+          if (result.Status === true) {
+            props.navigation.navigate('OtpScreen', {eMail: email});
+          }
+          ToastAndroid.showWithGravity(
+            result.message,
+            ToastAndroid.LONG,
+            ToastAndroid.BOTTOM,
+          );
+        }
         setLoading(false);
-        props.navigation.navigate('OtpScreen', {eMail: email});
       })
       .catch(e => {
+        ToastAndroid.showWithGravity(
+          'Something went wrong! Please try again.',
+          ToastAndroid.LONG,
+          ToastAndroid.BOTTOM,
+        );
         setLoading(false);
-        console.log('error', e);
       });
   };
-
-  // const handleSubmit = () => {
-  //   props.navigation.navigate('OtpScreen');
-  // };
 
   return loading ? (
     <View style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>
@@ -497,7 +510,11 @@ const UserRegistration = props => {
                 <View style={{flexDirection: 'row'}}>
                   <Image
                     source={uploadIcon}
-                    style={{height: hp(3.5), width: hp(3.5), marginRight: wp(4)}}
+                    style={{
+                      height: hp(3.5),
+                      width: hp(3.5),
+                      marginRight: wp(4),
+                    }}
                   />
                   <Text
                     style={{

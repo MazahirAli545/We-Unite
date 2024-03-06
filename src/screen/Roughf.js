@@ -72,7 +72,7 @@ const BusinessRegistration = props => {
   const [profilePicture, setProfilePicture] = useState(null);
   const [businessImage, setbusinessImage] = useState([]);
   const [modalVisible, setModalVisible] = useState(false);
-  const [modalVisible1, setModalVisible1] = useState(false); 
+  const [modalVisible1, setModalVisible1] = useState(false);
   const [showCamera, setShowCamera] = useState(false);
   const [showCamera1, setShowCamera1] = useState(false);
   const [{cameraRef}, {takePicture}] = useCamera(null);
@@ -88,7 +88,6 @@ const BusinessRegistration = props => {
     setError({...error, email: false});
     setEmail(text);
   };
-
 
   const handlePasswordChange = text => {
     setError({...error, password: false});
@@ -132,7 +131,7 @@ const BusinessRegistration = props => {
     setModalVisible(false);
     setShowCamera(true);
   };
-  
+
   const handleProfilePicFileUpload = async () => {
     launchImageLibrary({mediaType: 'photo'}, async response => {
       if (!response.didCancel && !response.error) {
@@ -285,7 +284,7 @@ const BusinessRegistration = props => {
     }
   };
 
-  const handleSubmit = async() => {
+  const handleSubmit = async () => {
     const newErrors = {};
     let foundError = false;
 
@@ -312,7 +311,9 @@ const BusinessRegistration = props => {
       business_description: inputs.description,
       offer: inputs.offer,
       profile: 'data:image/jpeg;base64,' + profilePicture,
-      'business_image[]':  businessImage.map(item => 'data:image/jpeg;base64,' + item.uri),
+      'business_image[]': businessImage.map(
+        item => 'data:image/jpeg;base64,' + item.uri,
+      ),
     };
 
     setLoading(true);
@@ -328,7 +329,7 @@ const BusinessRegistration = props => {
       });
   };
 
-  return  (
+  return (
     <ImageBackground
       source={BackgroundImage_1}
       resizeMode="cover"

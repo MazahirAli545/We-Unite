@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 //import liraries
 import React, {Component, useContext, useEffect, useState} from 'react';
 import {
@@ -8,6 +9,7 @@ import {
   Image,
   Alert,
   Switch,
+  ScrollView,
 } from 'react-native';
 import AuthHeader from '../component/AuthHeader';
 import FooterComponent from '../component/FooterComponent';
@@ -44,27 +46,15 @@ const Setting = props => {
 
   useEffect(() => {
     if (focus) {
-      getData(async_keys.user_detail)
-        .then(detail => setProfile(detail))
-        .catch(e => console.log(e));
+      getData(async_keys.user_detail).then(detail => {
+        setProfile(detail);
+        console.log(detail);
+        if (detail?.role === '2') {
+          setIsEnabled(true);
+        }
+      });
     }
   }, [focus]);
-
-  // const getDetail = async () => {
-  //   try {
-  //     const response = await makeRequest('get_profile');
-
-  //     if (response) {
-  //       const {Status, Data} = response;
-
-  //       if (Status === true) {
-  //         setProfile(Data);
-  //       }
-  //     }
-  //   } catch (error) {
-  //     console.log(error.message);
-  //   }
-  // };
 
   const onLogout = async () => {
     try {
@@ -96,9 +86,9 @@ const Setting = props => {
     props.navigation.navigate('Profile');
   };
 
-  if (profile?.role === '2') {
-    setIsEnabled(true);
-  }
+  // if (profile?.role === '2') {
+  //   setIsEnabled(true);
+  // }
 
   const handlerole = () => {
     props.navigation.navigate('ChangeToBusinessProfile');
@@ -113,9 +103,12 @@ const Setting = props => {
   return (
     <View style={styles.container}>
       <AuthHeader title="Settings" />
-      <View
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{flexGrow: 1, paddingBottom: hp(2)}}
         style={{
           marginHorizontal: wp(6),
+          flex: 1,
         }}>
         <View
           style={{
@@ -124,7 +117,7 @@ const Setting = props => {
           }}>
           <View style={{marginBottom: hp(2)}}>
             <Image
-              source={{uri: profile.profile}}
+              source={{uri: profile?.profile}}
               resizeMode="cover"
               style={{
                 height: hp(12),
@@ -140,7 +133,7 @@ const Setting = props => {
                 fontSize: wp(4.5),
                 textTransform: 'uppercase',
               }}>
-              {profile.first_name}
+              {profile?.first_name}
             </Text>
             <Text
               style={{
@@ -216,43 +209,50 @@ const Setting = props => {
               />
             </View>
           </View>
-          <TouchableOpacity
-         
-            style={{
-              marginHorizontal: wp(3),
-              marginBottom: hp(4),
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-            }}>
-            <View style={{flexDirection: 'row'}}>
-              <Image
-                source={changeRoleIcon}
-                style={{height: hp(3), width: hp(3)}}
-              />
-              <Text
-                style={{
-                  color: '#706F6F',
-                  textTransform: 'uppercase',
-                  marginLeft: wp(2),
-                }}>
-                Change to Business Profile
-              </Text>
-            </View>
+
+          {!isEnabled && (
             <TouchableOpacity
+              style={{
+                marginHorizontal: wp(3),
+                marginBottom: hp(4),
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+              }}>
+              <View style={{flexDirection: 'row'}}>
+                <Image
+                  source={changeRoleIcon}
+                  style={{height: hp(3), width: hp(3)}}
+                />
+                <Text
+                  style={{
+                    color: '#706F6F',
+                    textTransform: 'uppercase',
+                    marginLeft: wp(2),
+                  }}>
+                  Change to Business Profile
+                </Text>
+              </View>
+
+              <TouchableOpacity
                 onPress={handlerole}
-              style={[
-                styles.switchButton,
-                {backgroundColor: isEnabled === false ? '#D90E55' : '#48BA68'},
-              ]}>
-              <Switch
-                trackColor={{false: '#D90E55', true: '#48BA68'}}
-                thumbColor={isEnabled ? '#f4f3f4' : '#f4f3f4'}
-                ios_backgroundColor="#3e3e3e"
-                onValueChange={toggleSwitch}
-                value={isEnabled}
-              />
+                style={[
+                  styles.switchButton,
+                  {
+                    backgroundColor:
+                      isEnabled === false ? '#D90E55' : '#48BA68',
+                  },
+                ]}>
+                <Switch
+                  trackColor={{false: '#D90E55', true: '#48BA68'}}
+                  thumbColor={isEnabled ? '#f4f3f4' : '#f4f3f4'}
+                  ios_backgroundColor="#3e3e3e"
+                  onValueChange={toggleSwitch}
+                  value={isEnabled}
+                />
+              </TouchableOpacity>
             </TouchableOpacity>
-          </TouchableOpacity>
+          )}
+
           <View
             style={{
               marginHorizontal: wp(3),
@@ -413,18 +413,9 @@ const Setting = props => {
 
           <SubmitButton title="Logout" onPress={onLogout} />
         </View>
-      </View>
+      </ScrollView>
 
-      <View
-        style={{
-          // marginTop: hp(1),
-          // paddingTop: hp(2),
-          elevation: 3,
-          borderTopWidth: 0.5,
-          borderColor: '#fff',
-        }}>
-        <FooterComponent title="Profile" />
-      </View>
+      <FooterComponent title="Profile" />
     </View>
   );
 };

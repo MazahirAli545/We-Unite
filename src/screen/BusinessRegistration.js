@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 //import liraries
 import React, {Component, useEffect, useState} from 'react';
 import {
@@ -9,6 +10,9 @@ import {
   Image,
   TouchableOpacity,
   ScrollView,
+  ActivityIndicator,
+  Alert,
+  ToastAndroid,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -36,7 +40,7 @@ import AuthHeader from '../component/AuthHeader';
 import uploadIcon from '../provider/local_Image_Provider/png/uploadIcon.png';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {isEmailAddress} from '../provider/validation_Provider/FormValidator';
-import {makeRequest} from '../api/ApiInfo';
+import {BASE_URL, makeRequest} from '../api/ApiInfo';
 import {async_keys, storeData} from '../api/UserPreference';
 import {Dropdown} from 'react-native-element-dropdown';
 import {FlatList} from 'react-native';
@@ -97,26 +101,27 @@ const BusinessRegistration = props => {
   const [showCamera1, setShowCamera1] = useState(false);
   const [{cameraRef}, {takePicture}] = useCamera(null);
   const [loading, setLoading] = useState(true); // State to manage loading
+  const [apiLoader, setApiLoader] = useState(false); // State to manage loading
 
   const handleBusinessNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, '');
+    const sanitizedText = text.replace(/[^a-zA-Z\s]/g, '');
     setError({...error, businessName: false});
     setBusinessName(sanitizedText);
   };
 
   const handleOwnerNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, '');
+    const sanitizedText = text.replace(/[^a-zA-Z\s]/g, '');
     setError({...error, ownerName: false});
     setOwnerName(sanitizedText);
   };
 
   const handleLastNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    // const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
+    const sanitizedText = text.replace(/[^a-zA-Z\s]/g, '');
     setError({...error, lastName: false});
-    setlastName(text);
+    setlastName(sanitizedText);
   };
 
   const handleEmailChange = text => {
@@ -234,14 +239,13 @@ const BusinessRegistration = props => {
           100,
         );
 
-        const imagePath = resizedImageURI.path;
-
-        // Use rn-fetch-blob to read the image file
-        const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
-
         setShowCamera(false);
         setModalVisible(false);
-        setProfilePicture(imageBase64);
+        setProfilePicture({
+          name: response.assets[0].fileName,
+          type: 'image/jpeg',
+          uri: resizedImageURI.uri,
+        });
       }
     });
   };
@@ -264,14 +268,15 @@ const BusinessRegistration = props => {
         100,
       );
 
-      const imagePath = resizedImageURI.path;
-
-      // Use rn-fetch-blob to read the image file
-      const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
+      console.log({data, resizedImageURI});
 
       setShowCamera(false);
       setModalVisible(false);
-      setProfilePicture(imageBase64);
+      setProfilePicture({
+        name: resizedImageURI.name,
+        type: 'image/jpeg',
+        uri: resizedImageURI.uri,
+      });
     } catch (error) {
       console.log(error);
     }
@@ -293,6 +298,8 @@ const BusinessRegistration = props => {
         multiple: true,
       });
 
+      console.log(response.assets[0]);
+
       if (!response.didCancel && !response.error) {
         const resizedImages = await Promise.all(
           response.assets.map(async asset => {
@@ -303,22 +310,18 @@ const BusinessRegistration = props => {
               'JPEG',
               100,
             );
-            return {uri: resizedImage.uri};
-            // return {uri: `file://${resizedImage}`};
+
+            return {
+              name: asset.fileName,
+              type: 'image/jpeg',
+              uri: resizedImage.uri,
+            };
           }),
         );
 
-        // const imagePath = resizedImages.path;
-        const imagePath = resizedImages.path;
-
-        // Use rn-fetch-blob to read the image file
-        const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
-
-        console.log('image', imageBase64);
-
-        // Combining new images with existing ones but limiting to 5
+        //   // Combining new images with existing ones but limiting to 5
         setbusinessImage([
-          ...imageBase64.slice(0, 5 - businessImage.length),
+          ...resizedImages.slice(0, 5 - businessImage.length),
           ...businessImage,
         ]);
         setShowCamera1(false);
@@ -417,37 +420,25 @@ const BusinessRegistration = props => {
     const newErrors = {};
     let foundError = false;
 
-    // for (let key in inputs) {
-    //   if (!inputs[key]?.toString()?.trim()) {
-    //     newErrors[key] = true;
-    //     foundError = true;
-    //   }
-    //   //  else if (key === 'email' && !isEmailAddress(inputs[key])) {
-    //   //   newErrors[key] = true;
-    //   //   foundError = true;
-    //   // }
-    // }
+    for (let key in inputs) {
+      if (!inputs[key]?.toString()?.trim()) {
+        newErrors[key] = true;
+        foundError = true;
+      } else if (key === 'password') {
+        if (inputs[key].length < 6) {
+          newErrors[key] = true;
+          foundError = true;
+        }
+      }
+      //  else if (key === 'email' && !isEmailAddress(inputs[key])) {
+      //   newErrors[key] = true;
+      //   foundError = true;
+      // }
+    }
 
-    // setError(newErrors);
-    // if (foundError) return; // Prevent navigation if there are errors
+    setError(newErrors);
+    if (foundError) return; // Prevent navigation if there are errors
 
-    // Convert all uploaded images to base64
-    // const base64Images = [];
-    // for (let i = 0; i < businessImage.length; i++) {
-    //   const response = await fetch(businessImage[i]);
-    //   const blob = await response.blob();
-    //   const base64 = await new Promise((resolve, reject) => {
-    //     const reader = new FileReader();
-    //     reader.onloadend = () => resolve(reader.result);
-    //     reader.onerror = reject;
-    //     reader.readAsDataURL(blob);
-    //   });
-    //   base64Images.push(base64);
-    // }
-
-    // // 'business_image[]': base64Images,
-
-    // preparing params
     const params = {
       business_name: inputs.businessName,
       owner_name: inputs.ownerName,
@@ -459,57 +450,42 @@ const BusinessRegistration = props => {
       address: inputs.address,
       business_description: inputs.description,
       offer: inputs.offer,
-      profile: `'data:image/jpeg;base64,' + profilePicture`,
+      profile: profilePicture,
       facebook: facebook || '',
       instagram: instagram || '',
       tiktok: tiktok || '',
       linkedIn: linkedin || '',
       website: website || '',
-      'business_image[]': `businessImage.map(
-        item => 'data:image/jpeg;base64,' + item.uri,
-      )`,
     };
 
-    var myHeaders = new Headers();
-    myHeaders.append('Content-Type', 'text/plain');
+    businessImage.map((obj, i) => {
+      params[`business_image_${i + 1}`] = obj;
+    });
 
-    const raw = JSON.stringify(params);
+    setApiLoader(true);
 
-    const requestOptions = {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: raw,
-    };
-
-    setLoading(true);
-    fetch('business_register', requestOptions)
-      .then(response => response.json())
+    makeRequest('business_register', params, true)
       .then(result => {
-        console.log(result);
-        const {Status} = result;
+        setApiLoader(false);
+        const {Status, message} = result;
         if (Status === true) {
           setLoading(false);
           props.navigation.navigate('OtpScreen', {eMail: email});
         }
+        ToastAndroid.showWithGravity(
+          message,
+          ToastAndroid.LONG,
+          ToastAndroid.BOTTOM,
+        );
       })
-      .catch(error => {
-        setLoading(false);
-        console.error('Error:', error);
+      .catch(er => {
+        ToastAndroid.showWithGravity(
+          'Something went wrong! Please try again.',
+          ToastAndroid.LONG,
+          ToastAndroid.BOTTOM,
+        );
+        setApiLoader(false);
       });
-
-    // setLoading(true);
-    // makeRequest('business_register', params, true)
-    //   .then(async result => {
-    //     // await storeData(async_keys.user_detail);
-    //     setLoading(false);
-    //     props.navigation.navigate('OtpScreen', {eMail: email});
-    //   })
-    //   .catch(e => {
-    //     setLoading(false);
-    //     console.log('error', e);
-    //   });
   };
 
   // const handleSubmit = () => {
@@ -589,6 +565,27 @@ const BusinessRegistration = props => {
           flex: 1,
         }}>
         <AuthHeader title="Business REGISTRATION" />
+
+        {apiLoader && (
+          <View
+            style={{
+              position: 'absolute',
+              height: hp(100),
+              width: wp(100),
+              justifyContent: 'center',
+              alignItems: 'center',
+              zIndex: 999,
+            }}>
+            <View
+              style={{
+                backgroundColor: '#000',
+                padding: wp(3),
+                borderRadius: 3,
+              }}>
+              <ActivityIndicator color="#fff" size="large" />
+            </View>
+          </View>
+        )}
         {/* <KeyboardAwareScrollView
           keyboardShouldPersistTaps="handled"
           style={{flex: 1}}
@@ -626,7 +623,7 @@ const BusinessRegistration = props => {
                 onPress={handleCombinedUpload}
                 style={{alignSelf: 'center', marginBottom: hp(2)}}>
                 <Image
-                  source={{uri: 'data:image/jpeg;base64,' + profilePicture}}
+                  source={{uri: profilePicture.uri}}
                   resizeMode="cover"
                   style={{
                     height: hp(20),
@@ -716,7 +713,7 @@ const BusinessRegistration = props => {
                   </TouchableOpacity>
                   <Image
                     key={index}
-                    source={image}
+                    source={{uri: image.uri}}
                     // source={image}
                     resizeMode="cover"
                     style={{
@@ -899,7 +896,6 @@ const BusinessRegistration = props => {
               style={[
                 styles.dropdown,
                 {
-                  marginHorizontal: wp(5),
                   borderWidth: 1,
                   borderColor: '#D0D0D0',
                   borderRadius: wp(100),
@@ -930,6 +926,7 @@ const BusinessRegistration = props => {
                 // setIsFocus(false);
               }}
             />
+
             {error.selectedCategory && (
               <Text
                 style={{
@@ -937,19 +934,16 @@ const BusinessRegistration = props => {
                   fontSize: wp(3),
                   fontWeight: '500',
                   top: 5,
-                  marginHorizontal: wp(5),
+                  marginHorizontal: wp(8),
                 }}>
-                {MessageProvider.state}
+                {MessageProvider.select_category}
               </Text>
             )}
 
-            {/* <View style={styles.inputContainer1}> */}
             <Dropdown
-              // mode="auto"
               style={[
                 styles.dropdown,
                 {
-                  marginHorizontal: wp(5),
                   borderWidth: 1,
                   borderColor: '#D0D0D0',
                   borderRadius: wp(100),
@@ -959,7 +953,6 @@ const BusinessRegistration = props => {
                   paddingVertical: hp(1),
                   color: '#000',
                 },
-                // isFocus && {borderColor: 'blue'},
               ]}
               itemTextStyle={{color: '#000'}}
               placeholderStyle={styles.placeholderStyle}
@@ -967,8 +960,6 @@ const BusinessRegistration = props => {
               inputSearchStyle={styles.inputSearchStyle}
               iconStyle={styles.iconStyle}
               data={country}
-              //   search
-              //   searchPlaceholder="Search..."
               maxHeight={300}
               labelField="name"
               valueField="name"
@@ -977,10 +968,8 @@ const BusinessRegistration = props => {
               onChange={item => {
                 handleInputs('selectedCountry', item.name);
                 setSelectedCountry(item.name);
-                // setIsFocus(false);
               }}
             />
-            {/* </View> */}
             {error.selectedCountry && (
               <Text
                 style={{
@@ -988,9 +977,9 @@ const BusinessRegistration = props => {
                   fontSize: wp(3),
                   fontWeight: '500',
                   top: 5,
-                  marginHorizontal: wp(5),
+                  marginHorizontal: wp(8),
                 }}>
-                {MessageProvider.city}
+                {MessageProvider.select_country}
               </Text>
             )}
 
@@ -1255,7 +1244,6 @@ const BusinessRegistration = props => {
                   <View
                     style={{
                       height: 61,
-                      // marginLeft: wp(8),
                       width: 6,
                       backgroundColor: '#fff',
                     }}
@@ -1328,7 +1316,6 @@ const BusinessRegistration = props => {
                       backgroundColor: '#fff',
                     }}
                   />
-                  
 
                   <View
                     style={{
@@ -1416,13 +1403,6 @@ const BusinessRegistration = props => {
                     }}
                   />
                 </View>
-              </View>
-
-              <View style={modal.captureButton}>
-                <TouchableOpacity
-                  style={modal.insideCaptureButton}
-                  onPress={() => handleBusinessCameraUpload()}
-                />
               </View>
             </View>
           </Modal>

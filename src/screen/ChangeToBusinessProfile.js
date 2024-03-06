@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 //import liraries
 import React, {Component, useEffect, useState} from 'react';
 import {
@@ -9,6 +10,9 @@ import {
   Image,
   TouchableOpacity,
   ScrollView,
+  ActivityIndicator,
+  Alert,
+  ToastAndroid,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -36,13 +40,13 @@ import AuthHeader from '../component/AuthHeader';
 import uploadIcon from '../provider/local_Image_Provider/png/uploadIcon.png';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {isEmailAddress} from '../provider/validation_Provider/FormValidator';
-import {makeRequest} from '../api/ApiInfo';
+import {BASE_URL, makeRequest} from '../api/ApiInfo';
 import {async_keys, storeData} from '../api/UserPreference';
 import {Dropdown} from 'react-native-element-dropdown';
 import {FlatList} from 'react-native';
 
 // create a component
-const ChangeUser = props => {
+const BusinessRegistration = props => {
   const [error, setError] = useState({
     businessName: false,
     ownerName: false,
@@ -76,14 +80,7 @@ const ChangeUser = props => {
   const [number, setNumber] = useState('');
   const [category, setCategory] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('');
-  const [country, setCountry] = useState([
-    {
-      name: 'UNITED ARAB EMIRATES',
-    },
-    {
-      name: 'KINGDOM OF SAUDI ARABIA',
-    },
-  ]);
+  const [country, setCountry] = useState([]);
   const [selectedCountry, setSelectedCountry] = useState('');
   const [address, setAddress] = useState('');
   const [description, setDescription] = useState('');
@@ -101,24 +98,25 @@ const ChangeUser = props => {
   const [showCamera1, setShowCamera1] = useState(false);
   const [{cameraRef}, {takePicture}] = useCamera(null);
   const [loading, setLoading] = useState(true); // State to manage loading
+  const [apiLoader, setApiLoader] = useState(false); // State to manage loading
 
   const handleBusinessNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g + /[' ']/g, '');
+    const sanitizedText = text.replace(/[^a-zA-Z\s]/g, '');
     setError({...error, businessName: false});
     setBusinessName(sanitizedText);
   };
 
   const handleOwnerNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
+    const sanitizedText = text.replace(/[^a-zA-Z\s]/g, '');
     setError({...error, ownerName: false});
     setOwnerName(sanitizedText);
   };
 
   const handleLastNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
+    const sanitizedText = text.replace(/[^a-zA-Z\s]/g, '');
     setError({...error, lastName: false});
     setlastName(sanitizedText);
   };
@@ -135,15 +133,15 @@ const ChangeUser = props => {
 
   const handleAddressChange = text => {
     //  Remove non-alphabetic characters using a regular expression
+    // const sanitizedText = text.replace(/[^a-zA-Z]/g, '');
     setError({...error, address: false});
     setAddress(text);
   };
 
   const handleDescriptionChange = text => {
-    //  Remove non-alphabetic characters using a regular expressio
+    //  Remove non-alphabetic characters using a regular expression
     setError({...error, description: false});
-    setDescription(text
-      );
+    setDescription(text);
   };
 
   const handleOfferChange = text => {
@@ -233,14 +231,13 @@ const ChangeUser = props => {
           100,
         );
 
-        const imagePath = resizedImageURI.path;
-
-        // Use rn-fetch-blob to read the image file
-        const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
-
         setShowCamera(false);
         setModalVisible(false);
-        setProfilePicture(imageBase64);
+        setProfilePicture({
+          name: response.assets[0].fileName,
+          type: 'image/jpeg',
+          uri: resizedImageURI.uri,
+        });
       }
     });
   };
@@ -263,14 +260,15 @@ const ChangeUser = props => {
         100,
       );
 
-      const imagePath = resizedImageURI.path;
-
-      // Use rn-fetch-blob to read the image file
-      // const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
+      console.log({data, resizedImageURI});
 
       setShowCamera(false);
       setModalVisible(false);
-      setProfilePicture(imagePath);
+      setProfilePicture({
+        name: resizedImageURI.name,
+        type: 'image/jpeg',
+        uri: resizedImageURI.uri,
+      });
     } catch (error) {
       console.log(error);
     }
@@ -292,6 +290,8 @@ const ChangeUser = props => {
         multiple: true,
       });
 
+      console.log(response.assets[0]);
+
       if (!response.didCancel && !response.error) {
         const resizedImages = await Promise.all(
           response.assets.map(async asset => {
@@ -302,14 +302,16 @@ const ChangeUser = props => {
               'JPEG',
               100,
             );
-            return {uri: resizedImage.uri};
-            // return {uri: `file://${resizedImage}`};
+
+            return {
+              name: asset.fileName,
+              type: 'image/jpeg',
+              uri: resizedImage.uri,
+            };
           }),
         );
 
-        // const imagePath = resizedImages.path;
-
-        // Combining new images with existing ones but limiting to 5
+        //   // Combining new images with existing ones but limiting to 5
         setbusinessImage([
           ...resizedImages.slice(0, 5 - businessImage.length),
           ...businessImage,
@@ -322,36 +324,36 @@ const ChangeUser = props => {
     }
   };
 
-  const handleBusinessCameraUpload = async () => {
-    try {
-      // const {uri} = await takePicture(options);
-      const options = {quality: 0.5, base64: true};
+  // const handleBusinessCameraUpload = async () => {
+  //   try {
+  //     // const {uri} = await takePicture(options);
+  //     const options = {quality: 0.5, base64: true};
 
-      const data = await takePicture(options);
+  //     const data = await takePicture(options);
 
-      const newWidth = 500;
-      const newHeight = 500;
+  //     const newWidth = 500;
+  //     const newHeight = 500;
 
-      const resizedImageURI = await ImageResizer.createResizedImage(
-        data.uri,
-        newWidth,
-        newHeight,
-        'JPEG',
-        100,
-      );
+  //     const resizedImageURI = await ImageResizer.createResizedImage(
+  //       data.uri,
+  //       newWidth,
+  //       newHeight,
+  //       'JPEG',
+  //       100,
+  //     );
 
-      const imagePath = resizedImageURI.path;
+  //     const imagePath = resizedImageURI.path;
 
-      // Use rn-fetch-blob to read the image file
-      const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
+  //     // Use rn-fetch-blob to read the image file
+  //     const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
 
-      setbusinessImage(imageBase64);
-      setShowCamera1(false);
-      setModalVisible1(false);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  //     setbusinessImage(imageBase64);
+  //     setShowCamera1(false);
+  //     setModalVisible1(false);
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
 
   const removeImage = index => {
     const updatedImages = [...businessImage];
@@ -406,7 +408,7 @@ const ChangeUser = props => {
     props.navigation.navigate('SignIn');
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const newErrors = {};
     let foundError = false;
 
@@ -424,7 +426,6 @@ const ChangeUser = props => {
     setError(newErrors);
     if (foundError) return; // Prevent navigation if there are errors
 
-    // preparing params
     const params = {
       business_name: inputs.businessName,
       owner_name: inputs.ownerName,
@@ -436,24 +437,40 @@ const ChangeUser = props => {
       business_description: inputs.description,
       offer: inputs.offer,
       profile: profilePicture,
-      facebook: facebook,
-      instagram: instagram,
-      tiktok: tiktok,
-      linkedIn: linkedin,
-      website: website,
-      'business_image[]': businessImage,
+      facebook: facebook || '',
+      instagram: instagram || '',
+      tiktok: tiktok || '',
+      linkedIn: linkedin || '',
+      website: website || '',
     };
 
-    setLoading(true);
+    businessImage.map((obj, i) => {
+      params[`business_image_${i + 1}`] = obj;
+    });
+
+    setApiLoader(true);
+
     makeRequest('role_changer', params, true)
-      .then(async result => {
-        // await storeData(async_keys.user_detail);
-        setLoading(false);
-        props.navigation.navigate('Setting', {eMail: email});
+      .then(result => {
+        setApiLoader(false);
+        const {Status, message} = result;
+        if (Status === true) {
+          setLoading(false);
+          props.navigation.navigate('Setting', {eMail: email});
+        }
+        ToastAndroid.showWithGravity(
+          message,
+          ToastAndroid.LONG,
+          ToastAndroid.BOTTOM,
+        );
       })
-      .catch(e => {
-        setLoading(false);
-        console.log('error', e);
+      .catch(er => {
+        ToastAndroid.showWithGravity(
+          'Something went wrong! Please try again.',
+          ToastAndroid.LONG,
+          ToastAndroid.BOTTOM,
+        );
+        setApiLoader(false);
       });
   };
 
@@ -534,6 +551,27 @@ const ChangeUser = props => {
           flex: 1,
         }}>
         <AuthHeader title="Business REGISTRATION" />
+
+        {apiLoader && (
+          <View
+            style={{
+              position: 'absolute',
+              height: hp(100),
+              width: wp(100),
+              justifyContent: 'center',
+              alignItems: 'center',
+              zIndex: 999,
+            }}>
+            <View
+              style={{
+                backgroundColor: '#000',
+                padding: wp(3),
+                borderRadius: 3,
+              }}>
+              <ActivityIndicator color="#fff" size="large" />
+            </View>
+          </View>
+        )}
         {/* <KeyboardAwareScrollView
           keyboardShouldPersistTaps="handled"
           style={{flex: 1}}
@@ -571,7 +609,7 @@ const ChangeUser = props => {
                 onPress={handleCombinedUpload}
                 style={{alignSelf: 'center', marginBottom: hp(2)}}>
                 <Image
-                  source={{uri: `file://${profilePicture}`}}
+                  source={{uri: profilePicture.uri}}
                   resizeMode="cover"
                   style={{
                     height: hp(20),
@@ -661,7 +699,7 @@ const ChangeUser = props => {
                   </TouchableOpacity>
                   <Image
                     key={index}
-                    source={image}
+                    source={{uri: image.uri}}
                     // source={image}
                     resizeMode="cover"
                     style={{
@@ -844,7 +882,6 @@ const ChangeUser = props => {
               style={[
                 styles.dropdown,
                 {
-                  marginHorizontal: wp(5),
                   borderWidth: 1,
                   borderColor: '#D0D0D0',
                   borderRadius: wp(100),
@@ -875,6 +912,7 @@ const ChangeUser = props => {
                 // setIsFocus(false);
               }}
             />
+
             {error.selectedCategory && (
               <Text
                 style={{
@@ -882,19 +920,16 @@ const ChangeUser = props => {
                   fontSize: wp(3),
                   fontWeight: '500',
                   top: 5,
-                  marginHorizontal: wp(5),
+                  marginHorizontal: wp(8),
                 }}>
-                {MessageProvider.state}
+                {MessageProvider.select_category}
               </Text>
             )}
 
-            {/* <View style={styles.inputContainer1}> */}
             <Dropdown
-              // mode="auto"
               style={[
                 styles.dropdown,
                 {
-                  marginHorizontal: wp(5),
                   borderWidth: 1,
                   borderColor: '#D0D0D0',
                   borderRadius: wp(100),
@@ -904,7 +939,6 @@ const ChangeUser = props => {
                   paddingVertical: hp(1),
                   color: '#000',
                 },
-                // isFocus && {borderColor: 'blue'},
               ]}
               itemTextStyle={{color: '#000'}}
               placeholderStyle={styles.placeholderStyle}
@@ -912,8 +946,6 @@ const ChangeUser = props => {
               inputSearchStyle={styles.inputSearchStyle}
               iconStyle={styles.iconStyle}
               data={country}
-              //   search
-              //   searchPlaceholder="Search..."
               maxHeight={300}
               labelField="name"
               valueField="name"
@@ -922,10 +954,8 @@ const ChangeUser = props => {
               onChange={item => {
                 handleInputs('selectedCountry', item.name);
                 setSelectedCountry(item.name);
-                // setIsFocus(false);
               }}
             />
-            {/* </View> */}
             {error.selectedCountry && (
               <Text
                 style={{
@@ -933,36 +963,11 @@ const ChangeUser = props => {
                   fontSize: wp(3),
                   fontWeight: '500',
                   top: 5,
-                  marginHorizontal: wp(5),
+                  marginHorizontal: wp(8),
                 }}>
-                {MessageProvider.city}
+                {MessageProvider.select_country}
               </Text>
             )}
-
-            {/* <View style={styles.inputContainer}>
-              <TextInput
-                placeholder="CREATE PASSWORD"
-                placeholderTextColor={'#706F6F'}
-                textColor="#000"
-                style={styles.formText}
-                value={password}
-                secureTextEntry={hidePassword}
-                onChangeText={text => {
-                  handleInputs('password', text);
-                  handlePasswordChange(text);
-                }}
-              />
-              <TouchableOpacity
-                activeOpacity={0.8}
-                style={styles.touchAbleButton}
-                onPress={setPasswordVisibility}>
-                <Image
-                  source={hidePassword ? ic_hide : ic_show}
-                  style={[styles.buttonImage, {tintColor: '#ABB3BB'}]}
-                />
-              </TouchableOpacity>
-            </View> */}
-            
 
             <TextInput
               placeholder="BUSINESS ADDRESS"
@@ -1101,23 +1106,6 @@ const ChangeUser = props => {
               style={{marginTop: hp(4)}}
               onPress={handleSubmit}
             />
-
-            {/* <View
-              style={{
-                alignSelf: 'center',
-                flexDirection: 'row',
-                marginTop: hp(3),
-                marginBottom: hp(5),
-              }}>
-              <Text style={{fontSize: wp(3), color: '#706F6F'}}>
-                Already have an account?
-              </Text>
-              <TouchableOpacity
-                style={{marginLeft: wp(2)}}
-                onPress={handleSignIn}>
-                <Text style={{color: '#D60B52', fontSize: wp(3)}}>SIGN IN</Text>
-              </TouchableOpacity>
-            </View> */}
           </View>
 
           <Modal
@@ -1582,4 +1570,4 @@ const modal = StyleSheet.create({
 });
 
 //make this component available to the app
-export default ChangeUser;
+export default BusinessRegistration;

@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 //import liraries
 import React, {useEffect, useState} from 'react';
 import {
@@ -34,11 +35,13 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import {makeRequest} from '../api/ApiInfo';
 import {useIsFocused} from '@react-navigation/native';
 import {async_keys, getData} from '../api/UserPreference';
+import ReactNativeModal from 'react-native-modal';
 // import {TextInput} from 'react-native-paper';
 
 // create a component
 const Directory = props => {
   const [search, setSearch] = useState('');
+  const [country, setCountry] = useState([]);
   const [profile, setProfile] = useState([]);
   const [loading, setLoading] = useState(true); // State to manage loading
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -68,11 +71,13 @@ const Directory = props => {
       setLoading(true);
       const response = await makeRequest('directory');
 
+      console.log(response.Data.filter(item => item?.Is_featured === 'on'));
+
       if (response) {
         const {Status, Data} = response;
 
         if (Status === true) {
-          setPopular(Data.filter(item => item.Is_featured === 'on'));
+          setPopular(Data.filter(item => item?.Is_featured === 'on'));
           setDirectory(Data);
         }
       }
@@ -128,7 +133,7 @@ const Directory = props => {
 
   // Filter directory data based on search query
   const filteredDirectory = directory.filter(item =>
-    item.title.toLowerCase().includes(search.toLowerCase()),
+    item?.title.toLowerCase().includes(search.toLowerCase()),
   );
 
   const toggleDropdown = () => {
@@ -137,9 +142,7 @@ const Directory = props => {
 
   const categoryItem = ({item}) => {
     return (
-      <TouchableOpacity
-        onPress={() => handleCategorySelection(item.title)}
-        style={{marginHorizontal: wp(2)}}>
+      <View style={{marginHorizontal: wp(2)}}>
         <LinearGradient
           start={{x: 0, y: 0}}
           end={{x: 1, y: 1}}
@@ -158,7 +161,7 @@ const Directory = props => {
                 // borderWidth: 1,
               }}>
               <Image
-                source={{uri: item.images}}
+                source={{uri: item?.images}}
                 style={[
                   styles.categoryIcon,
                   selectedCategory === item && {tintColor: '#fff'},
@@ -170,25 +173,25 @@ const Directory = props => {
                 styles.categoryName,
                 selectedCategory === item && {color: '#fff'},
               ]}>
-              {item.name}
+              {item?.name}
             </Text>
           </TouchableOpacity>
         </LinearGradient>
-      </TouchableOpacity>
+      </View>
     );
   };
 
   const popularItem = ({item}) => {
     return (
       <TouchableOpacity
-        onPress={handleDetails}
+        onPress={() => handleDetails(item?.id)}
         style={{
           marginHorizontal: wp(2),
           marginVertical: hp(2),
           // borderWidth: 1,
         }}>
         <Image
-          source={{uri: item.images}}
+          source={{uri: item?.image}}
           resizeMode="cover"
           style={{height: hp(20), aspectRatio: 1 / 0.6, borderRadius: wp(3)}}
         />
@@ -205,20 +208,20 @@ const Directory = props => {
           colors={['#F1E8ED', '#FBE7EE']}
           style={{borderRadius: wp(6), marginVertical: hp(1)}}>
           <TouchableOpacity
-            onPress={handleDetails}
+            onPress={() => handleDetails(item?.id)}
             style={{
               paddingVertical: hp(2),
               paddingHorizontal: wp(4),
               flexDirection: 'row',
             }}>
             <Image
-              source={{uri: item.images}}
+              source={{uri: item?.image}}
               resizeMode="cover"
               style={{width: wp(25), aspectRatio: 12 / 10}}
             />
             <View style={{marginLeft: wp(4), alignSelf: 'center'}}>
               <Text style={{color: '#D60B52', fontSize: wp(4.5)}}>
-                {item.title}
+                {item?.title}
               </Text>
               <Text
                 style={{
@@ -226,7 +229,7 @@ const Directory = props => {
                   fontSize: wp(4.5),
                   fontStyle: 'italic',
                 }}>
-                {item.posted_by}
+                {item?.posted_by}
               </Text>
             </View>
           </TouchableOpacity>
@@ -235,8 +238,8 @@ const Directory = props => {
     );
   };
 
-  const handleDetails = () => {
-    props.navigation.navigate('DirectoryDetails');
+  const handleDetails = id => {
+    props.navigation.navigate('DirectoryDetails', {id});
   };
 
   return loading ? (
@@ -363,17 +366,20 @@ const Directory = props => {
           </Text>
 
           <View style={{flexDirection: 'row'}}>
-            {profile.profile === null ? (
-              <Image
-                source={businessProfile}
-                style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
-              />
-            ) : (
-              <Image
-                source={{uri: profile.profile}}
-                style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
-              />
-            )}
+            <TouchableOpacity
+              onPress={() => props.navigation.navigate('Setting')}>
+              {profile?.profile === null ? (
+                <Image
+                  source={businessProfile}
+                  style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+                />
+              ) : (
+                <Image
+                  source={{uri: profile?.profile}}
+                  style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+                />
+              )}
+            </TouchableOpacity>
 
             <TouchableOpacity onPress={toggleDropdown}>
               <Image
@@ -381,6 +387,66 @@ const Directory = props => {
                 style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
               />
             </TouchableOpacity>
+
+            {/* Dropdown List Of Country */}
+            <ReactNativeModal
+              onBackButtonPress={() => setIsDropdownVisible(false)}
+              onBackdropPress={() => setIsDropdownVisible(false)}
+              isVisible={isDropdownVisible}>
+              <View
+                style={{
+                  position: 'absolute',
+                  top: hp(8), // Adjust this value to position the dropdown as needed
+                  right: wp(2), // Adjust this value to position the dropdown as needed
+                  backgroundColor: '#fff',
+                  padding: hp(2),
+                  borderRadius: wp(2),
+                  borderWidth: 1,
+                  borderColor: '#ccc',
+                  elevation: 5,
+                  zIndex: 999,
+                }}>
+                <Text
+                  style={{
+                    marginBottom: hp(1),
+                    color: '#555',
+                  }}>
+                  Select Country
+                </Text>
+
+                <Text
+                  style={{
+                    color: '#000',
+                    marginLeft: wp(2),
+                    marginVertical: hp(0.5),
+                  }}>
+                  All
+                </Text>
+
+                {country.map(item => (
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      marginVertical: hp(0.5),
+                    }}>
+                    <Image
+                      source={{
+                        uri: item?.image,
+                      }}
+                      style={{
+                        height: hp(3),
+                        width: hp(3),
+                      }}
+                      borderRadius={hp(3)}
+                    />
+                    <Text style={{color: '#000', marginLeft: wp(2)}}>
+                      {item?.name}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            </ReactNativeModal>
           </View>
         </View>
 
@@ -389,15 +455,6 @@ const Directory = props => {
           resizeMode="center"
           style={{width: '30%', alignSelf: 'center', marginTop: hp(-1)}}
         />
-
-        {isDropdownVisible && (
-          // Render your dropdown component here
-          <View style={styles.dropdown}>
-            {/* Dropdown content goes here */}
-            <Text>UAE</Text>
-            <Text>KSA</Text>
-          </View>
-        )}
 
         <View style={styles.SearchContainer}>
           <TouchableOpacity>
@@ -421,7 +478,7 @@ const Directory = props => {
               data={category}
               renderItem={categoryItem}
               horizontal={true}
-              keyExtractor={item => item.key}
+              keyExtractor={item => item?.key}
               style={{marginBottom: hp(2), marginLeft: wp(4)}}
             />
             <FlatList
@@ -429,14 +486,14 @@ const Directory = props => {
               data={popular}
               renderItem={popularItem}
               horizontal={true}
-              keyExtractor={item => item.key}
+              keyExtractor={item => item?.key}
               style={{marginBottom: hp(1), marginLeft: wp(4)}}
             />
             <FlatList
               showsVerticalScrollIndicator={false}
               data={directory}
               renderItem={postItem}
-              keyExtractor={item => item.key}
+              keyExtractor={item => item?.key}
               style={{marginBottom: hp(2)}}
             />
           </View>
@@ -444,8 +501,13 @@ const Directory = props => {
           <FlatList
             showsVerticalScrollIndicator={false}
             data={filteredDirectory}
+            ListEmptyComponent={() => (
+              <View style={{alignItems: 'center'}}>
+                <Text style={{color: '#000'}}>No data found!</Text>
+              </View>
+            )}
             renderItem={postItem}
-            keyExtractor={item => item.key}
+            keyExtractor={item => item?.key}
             style={{marginBottom: hp(2)}}
           />
         )}

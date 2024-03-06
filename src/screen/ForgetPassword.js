@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 //import liraries
 import React, {Component, useState} from 'react';
 import {
@@ -29,7 +30,7 @@ import BackgroundImage_1 from '../provider/local_Image_Provider/png/BackgroundIm
 import ic_show from '../provider/local_Image_Provider/png/ic_show.png';
 import ic_hide from '../provider/local_Image_Provider/png/ic_hide.png';
 import AppLoader from '../component/AppLoader';
-import { makeRequest } from '../api/ApiInfo';
+import {makeRequest} from '../api/ApiInfo';
 
 // create a component
 const SignInScreen = ({navigation}) => {
@@ -78,10 +79,21 @@ const SignInScreen = ({navigation}) => {
             ToastAndroid.BOTTOM,
           );
         })
-        .catch(e => setLoader(false));
+        .catch(e => {
+          ToastAndroid.showWithGravity(
+            'Something went wrong! Please try again.',
+            ToastAndroid.LONG,
+            ToastAndroid.BOTTOM,
+          );
+          setLoader(false);
+        });
     } catch (error) {
+      ToastAndroid.showWithGravity(
+        'Something went wrong! Please try again.',
+        ToastAndroid.LONG,
+        ToastAndroid.BOTTOM,
+      );
       setLoader(false);
-      console.log('verify-number', error);
     }
   };
 
@@ -95,8 +107,8 @@ const SignInScreen = ({navigation}) => {
           backgroundColor: 'rgba(255, 255, 255, 0.95 )',
           flex: 1,
         }}>
-            <AppLoader loading={loader} />
-        <AuthHeader title="FORGET YOUR PASSWORD" />
+        <AppLoader loading={loader} />
+        <AuthHeader title="FORGOT YOUR PASSWORD" />
         <KeyboardAwareScrollView
           keyboardShouldPersistTaps="handled"
           style={{flex: 1}}
@@ -146,13 +158,17 @@ const SignInScreen = ({navigation}) => {
                 alignSelf: 'center',
                 marginHorizontal: wp(8),
                 fontSize: wp(3.5),
-                color: '#828282'
+                color: '#828282',
               }}>
               Please check your Inbox, if you are not seeing {'\n'} the email,
               please check your Junk folder.
             </Text>
 
-            <SubmitButton title="SEND OTP" style={{marginTop: hp(20)}} onPress={handleSent} />
+            <SubmitButton
+              title="SEND OTP"
+              style={{marginTop: hp(20)}}
+              onPress={handleSent}
+            />
           </View>
         </KeyboardAwareScrollView>
       </View>
@@ -175,7 +191,7 @@ const styles = StyleSheet.create({
     marginVertical: hp(5),
     paddingHorizontal: wp(5),
     fontSize: wp(3.5),
-    color: '#000'
+    color: '#000',
   },
 });
 

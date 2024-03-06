@@ -1,5 +1,5 @@
 //import liraries
-import React, {Component, useState} from 'react';
+import React, {Component, useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -24,9 +24,15 @@ import Instagram from '../provider/local_Image_Provider/png/Instagram.png';
 import Linkedin from '../provider/local_Image_Provider/png/Linkedin.png';
 import TikTok from '../provider/local_Image_Provider/png/TikTok.png';
 import LinearGradient from 'react-native-linear-gradient';
+import {makeRequest} from '../api/ApiInfo';
+import ShimmerPlaceholder from 'react-native-shimmer-placeholder';
 
 // create a component
 const DirectoryDetails = props => {
+  const [loading, setLoading] = useState(true);
+
+  const id = props.route?.params?.id;
+
   const [image, setImage] = useState([
     {
       image: PostImage,
@@ -41,7 +47,7 @@ const DirectoryDetails = props => {
       image: PostImage,
     },
   ]);
-  const [category, setCategory] = useState([
+  const [directory, setDirectory] = useState([
     {
       posted_by: 'Arbaz',
       title: 'shree ram',
@@ -63,6 +69,30 @@ const DirectoryDetails = props => {
     },
   ]);
 
+  useEffect(() => {
+    getDirectory();
+  }, []);
+
+  const getDirectory = async () => {
+    try {
+      setLoading(true);
+      const response = await makeRequest(`directory_detail/${id}`);
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setDirectory(Data?.buisness_details);
+        }
+      }
+
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      console.log(error.message);
+    }
+  };
+
   // const handleRedeem = () => {
   //   props.navigation.navigate('Redeem');
   // };
@@ -75,7 +105,7 @@ const DirectoryDetails = props => {
           marginRight: wp(4),
         }}>
         <Image
-          source={item.image}
+          source={{uri: item?.image}}
           style={{
             height: hp(20),
             width: hp(30),
@@ -87,14 +117,95 @@ const DirectoryDetails = props => {
     );
   };
 
-  return (
+  return loading ? (
+    <View style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>
+      {/* Shimmer effect for WE ARE WeUNITE */}
+      <ShimmerPlaceholder
+        LinearGradient={LinearGradient}
+        style={{width: '100%', height: hp(5), marginVertical: hp(2)}}
+        autoRun={true}
+        visible={false}
+      />
+      {/* Shimmer effect for other text */}
+      <ShimmerPlaceholder
+        LinearGradient={LinearGradient}
+        style={{width: '80%', height: hp(8), marginVertical: hp(2)}}
+        autoRun={true}
+        visible={false}
+      />
+      {/* Shimmer effect for category */}
+      <FlatList
+        data={[1, 2, 3, 4, 5]} // Placeholder data
+        renderItem={() => (
+          <ShimmerPlaceholder
+            LinearGradient={LinearGradient}
+            style={{
+              height: hp(10),
+              width: hp(10),
+              marginBottom: hp(2),
+              marginHorizontal: wp(2),
+              marginVertical: wp(2),
+            }}
+            autoRun={true}
+            visible={false}
+          />
+        )}
+        keyExtractor={(_, index) => index.toString()}
+        horizontal={true}
+        showsHorizontalScrollIndicator={false}
+      />
+      {/* Shimmer effect for popular */}
+      <FlatList
+        showsHorizontalScrollIndicator={false}
+        data={[1, 2, 3]} // Placeholder data
+        horizontal={true}
+        renderItem={() => (
+          <View style={{marginVertical: hp(2)}}>
+            <ShimmerPlaceholder
+              LinearGradient={LinearGradient}
+              style={{
+                height: hp(20),
+                aspectRatio: 1 / 0.6,
+                marginVertical: hp(2),
+                marginHorizontal: wp(2),
+                borderRadius: wp(4),
+              }}
+              autoRun={true}
+              visible={false}
+            />
+          </View>
+        )}
+        keyExtractor={(_, index) => index.toString()}
+      />
+      {/* Shimmer effect for popular */}
+      <FlatList
+        data={[1, 2, 3]} // Placeholder data
+        renderItem={() => (
+          <View style={{marginVertical: hp(2)}}>
+            <ShimmerPlaceholder
+              LinearGradient={LinearGradient}
+              style={{
+                height: hp(15),
+                width: '90%',
+                // marginBottom: hp(2),
+                borderRadius: wp(4),
+              }}
+              autoRun={true}
+              visible={false}
+            />
+          </View>
+        )}
+        keyExtractor={(_, index) => index.toString()}
+      />
+    </View>
+  ) : (
     <View style={styles.container}>
-      <AuthHeader title="Google" />
+      <AuthHeader title={directory?.title} />
 
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={{marginHorizontal: wp(6)}}>
           <FlatList
-            data={image}
+            data={directory?.images}
             horizontal={true}
             showsHorizontalScrollIndicator={false}
             renderItem={renderImage}
@@ -174,7 +285,7 @@ const DirectoryDetails = props => {
               fontFamily: 'Lobster-Regular',
             }}>
             {/* Eliana */}
-            {category.posted_by}
+            {directory?.posted_by}
           </Text>
 
           <View>
@@ -184,7 +295,7 @@ const DirectoryDetails = props => {
                 fontSize: wp(8),
                 fontWeight: '500',
               }}>
-              Google {category.title}
+              {directory?.title}
             </Text>
             <Image
               source={Design}
@@ -209,11 +320,7 @@ const DirectoryDetails = props => {
           </Text>
           <Text
             style={{color: '#706F6F', marginVertical: hp(1), fontSize: wp(4)}}>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit ut aliquam,
-            purus sit amet luctus venenatis, lectus magna fringilla urna,
-            porttitor rhoncus dolor purus non enim praesent elementum facilisis
-            leo, vel Lorem ipsum dolor sit amet, consectetur adipiscing elit ut
-            aliquam.
+            {directory?.description}
           </Text>
 
           <View
@@ -251,7 +358,7 @@ const DirectoryDetails = props => {
             }}>
             <View>
               <Text style={{color: '#6C3082'}}>WE OFFER YOU:</Text>
-              <Text>20% OFF ON FESTIVE</Text>
+              <Text>{directory?.Offer}</Text>
             </View>
             <LinearGradient
               start={{x: 0, y: 0}}

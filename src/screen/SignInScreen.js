@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 //import liraries
 import React, {Component, useContext, useState} from 'react';
 import {
@@ -120,24 +121,13 @@ const SignInScreen = props => {
           await storeData(async_keys.auth_token, Token);
           await storeData(async_keys.user_detail, Data);
 
-          ToastAndroid.showWithGravityAndOffset(
-            message,
-            ToastAndroid.LONG,
-            ToastAndroid.BOTTOM,
-            25,
-            50,
-          );
-
           setMainRoute('LoginStack');
-        } else {
-          ToastAndroid.showWithGravity(
-            message,
-            ToastAndroid.LONG,
-            ToastAndroid.TOP,
-          );
-          // setPasswordError(true);
-          alert(message);
         }
+        ToastAndroid.showWithGravity(
+          message,
+          ToastAndroid.LONG,
+          ToastAndroid.TOP,
+        );
       }
       setLoading(false);
     } catch (error) {
@@ -207,34 +197,38 @@ const SignInScreen = props => {
           backgroundColor: 'rgba(255, 255, 255, 0.95)',
           flex: 1,
         }}>
+        <View
+          style={{
+            paddingHorizontal: wp(7),
+            marginTop: hp(4),
+          }}>
+          <View style={styles.homeContainer}>
+            <TouchableOpacity onPress={handleBack}>
+              <Image
+                source={back_button}
+                style={[
+                  styles.backIconContainer,
+                  {height: hp(2.7), aspectRatio: 1 / 1},
+                ]}
+              />
+            </TouchableOpacity>
+            <Text
+              style={{
+                fontWeight: '500',
+                color: '#6C3082',
+                fontSize: wp(4.5),
+                textTransform: 'uppercase',
+                marginLeft: wp(30),
+              }}>
+              Sign In
+            </Text>
+          </View>
+        </View>
         <KeyboardAwareScrollView
           keyboardShouldPersistTaps="handled"
           style={{flex: 1}}
-          contentContainerStyle={{flex: 1}}>
-          <View style={{paddingHorizontal: wp(7), marginTop: hp(4)}}>
-            <View style={styles.homeContainer}>
-              <TouchableOpacity onPress={handleBack}>
-                <Image
-                  source={back_button}
-                  style={[
-                    styles.backIconContainer,
-                    {height: hp(2.7), aspectRatio: 1 / 1},
-                  ]}
-                />
-              </TouchableOpacity>
-              <Text
-                style={{
-                  fontWeight: '500',
-                  color: '#6C3082',
-                  fontSize: wp(4.5),
-                  textTransform: 'uppercase',
-                  marginLeft: wp(30)
-                }}>
-                Sign In
-              </Text>
-            </View>
-          </View>
-          <View style={{flex: 1, justifyContent: 'center'}}>
+          contentContainerStyle={{flexGrow: 1, paddingBottom: hp(2)}}>
+          <View style={{flex: 1}}>
             <Text
               style={{
                 color: '#6C3082',
@@ -330,7 +324,7 @@ const SignInScreen = props => {
                     alignSelf: 'flex-end',
                     marginTop: hp(2),
                   }}>
-                  Forget Password?
+                  Forgot Password?
                 </Text>
               </TouchableOpacity>
             </View>
@@ -400,7 +394,6 @@ const SignInScreen = props => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    height: '100%',
   },
   inputContainer: {
     flexDirection: 'row',
@@ -436,6 +429,7 @@ const styles = StyleSheet.create({
     // borderWidth: 1,
     flexDirection: 'row',
     alignItems: 'center',
+    marginBottom: hp(8),
   },
 });
 

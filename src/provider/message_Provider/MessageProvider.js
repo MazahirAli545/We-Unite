@@ -8,6 +8,8 @@ class Message {
   empty_businessName = 'Please Enter Your Business Name';
   empty_businessImage = 'Please Enter Your Business Image';
   empty_profile = 'Please Enter Your Profile Image';
+  select_category = 'Please select business category';
+  select_country = 'Please select country';
 }
 
 export const MessageProvider = new Message();

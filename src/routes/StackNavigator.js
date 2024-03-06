@@ -7,7 +7,7 @@ import SignUPScreen from '../screen/SignUp_Option_Screen';
 import UserRegistration from '../screen/UserRegistration';
 import ForgetPassword from '../screen/ForgetPassword';
 import OtpScreen from '../screen/OtpScreen';
-import ForgetOTP from "../screen/ForgetOTP";
+import ForgetOTP from '../screen/ForgetOTP';
 import CreatePassword from '../screen/CreatePassword';
 import PasswordSet from '../screen/PasswordSet';
 import HomeScreen from '../screen/HomeScreen';
@@ -22,8 +22,8 @@ import BusinessRegistration from '../screen/BusinessRegistration';
 import SettingScreen from '../screen/SettingScreen';
 import DirectoryDetails from '../screen/DirectoryDetails';
 import ChangeToBusinessProfile from '../screen/ChangeToBusinessProfile';
-import Redeem from "../screen/Redeem";
-import eeee from "../screen/eeee";
+import Redeem from '../screen/Redeem';
+import eeee from '../screen/eeee';
 
 const LogoutNavigator = () => {
   const Stack = createNativeStackNavigator();
@@ -66,7 +66,10 @@ const LoginNavigator = () => {
       <Stack.Screen name="EditUserProfile" component={EditUserProfile} />
       <Stack.Screen name="DirectoryDetails" component={DirectoryDetails} />
       <Stack.Screen name="Redeem" component={Redeem} />
-      <Stack.Screen name="ChangeToBusinessProfile" component={ChangeToBusinessProfile} />
+      <Stack.Screen
+        name="ChangeToBusinessProfile"
+        component={ChangeToBusinessProfile}
+      />
       <Stack.Screen name="eeee" component={eeee} />
     </Stack.Navigator>
   );

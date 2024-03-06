@@ -1,3 +1,6 @@
+/* eslint-disable react/self-closing-comp */
+/* eslint-disable react/no-unstable-nested-components */
+/* eslint-disable react-native/no-inline-styles */
 //import liraries
 import React, {Component, useEffect, useState} from 'react';
 import {
@@ -8,6 +11,7 @@ import {
   TouchableOpacity,
   FlatList,
   ScrollView,
+  ImageBackground,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -32,11 +36,13 @@ import {Dropdown} from 'react-native-element-dropdown';
 
 import {useIsFocused} from '@react-navigation/native';
 import {async_keys, getData} from '../api/UserPreference';
+import ReactNativeModal from 'react-native-modal';
 
 // create a component
 const HomeScreen = props => {
   const [category, setCategory] = useState([]);
   const [post, setpost] = useState([]);
+  const [country, setCountry] = useState([]);
   const [profile, setProfile] = useState([]);
   const [globeDrop, setglobeDrop] = useState([]);
   const [selectedglobeDrop, setSelectedglobeDrop] = useState('');
@@ -54,8 +60,8 @@ const HomeScreen = props => {
   }, [focus]);
 
   useEffect(() => {
-    getBusinessCategory();
-    getHome();
+    // getBusinessCategory();
+    // getHome();
     getCountry();
   }, []);
 
@@ -82,6 +88,8 @@ const HomeScreen = props => {
     try {
       setLoading(true);
       const response = await makeRequest('home');
+
+      console.log(response);
 
       if (response) {
         const {Status, Data} = response;
@@ -159,28 +167,23 @@ const HomeScreen = props => {
 
   const postItem = ({item}) => {
     return (
-      <View style={{alignSelf: 'center', marginHorizontal: hp(2)}}>
-        <Image
-          source={homePostCard}
-          style={{
-            height: hp(65),
-            width: wp(90),
-            // aspectRatio: 1 / 1,
-            marginVertical: hp(1),
-            borderRadius: wp(4),
-          }}
-        />
+      <ImageBackground
+        borderRadius={wp(3)}
+        source={homePostCard}
+        style={{
+          marginHorizontal: hp(2),
+          marginVertical: hp(1),
+          paddingBottom: hp(2),
+        }}>
         <View
           style={{
-            position: 'absolute',
             marginTop: hp(4),
-            marginHorizontal: wp(2),
-            // borderWidth: 1,
             alignSelf: 'center',
           }}>
           <Text style={{color: '#fff', fontSize: wp(4.5), fontWeight: '500'}}>
             {item.date}
           </Text>
+
           <Image
             source={{uri: item.images}}
             style={{
@@ -191,16 +194,20 @@ const HomeScreen = props => {
               borderRadius: wp(3),
             }}
           />
-          <Text
-            style={{
-              color: '#fff',
-              alignSelf: 'center',
-              textAlign: 'center',
-            }}>
-            {item.description}
-          </Text>
+
+          <View style={{alignSelf: 'center'}}>
+            <Text
+              numberOfLines={3}
+              style={{
+                color: '#fff',
+                alignSelf: 'center',
+                textAlign: 'justify',
+              }}>
+              {item.description}
+            </Text>
+          </View>
         </View>
-      </View>
+      </ImageBackground>
     );
   };
 
@@ -211,7 +218,6 @@ const HomeScreen = props => {
         style={[
           styles.dropdown,
           {
-            marginHorizontal: wp(5),
             borderWidth: 1,
             borderColor: '#D0D0D0',
             borderRadius: wp(100),
@@ -238,7 +244,6 @@ const HomeScreen = props => {
     </View>;
   };
 
- 
   const toggleDropdown = () => {
     setIsDropdownVisible(!isDropdownVisible);
   };
@@ -352,28 +357,90 @@ const HomeScreen = props => {
               // fontStyle: 'italic',
               fontFamily: 'Lobster-Regular',
             }}>
-            Hey {profile.first_name}, how are you?
+            Hey {profile?.first_name}, how are you?
           </Text>
 
           <View style={{flexDirection: 'row'}}>
-            {profile.profile === null ? (
-              <Image
-                source={businessProfile}
-                style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
-              />
-            ) : (
-              <Image
-                source={{uri: profile.profile}}
-                style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
-              />
-            )}
-
+            <TouchableOpacity
+              onPress={() => props.navigation.navigate('Setting')}>
+              {profile?.profile === null ? (
+                <Image
+                  source={businessProfile}
+                  style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+                />
+              ) : (
+                <Image
+                  source={{uri: profile?.profile}}
+                  style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+                />
+              )}
+            </TouchableOpacity>
             <TouchableOpacity onPress={toggleDropdown}>
               <Image
                 source={globe}
                 style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
               />
             </TouchableOpacity>
+
+            {/* Dropdown List Of Country */}
+            <ReactNativeModal
+              onBackButtonPress={() => setIsDropdownVisible(false)}
+              onBackdropPress={() => setIsDropdownVisible(false)}
+              isVisible={isDropdownVisible}>
+              <View
+                style={{
+                  position: 'absolute',
+                  top: hp(8), // Adjust this value to position the dropdown as needed
+                  right: wp(2), // Adjust this value to position the dropdown as needed
+                  backgroundColor: '#fff',
+                  padding: hp(2),
+                  borderRadius: wp(2),
+                  borderWidth: 1,
+                  borderColor: '#ccc',
+                  elevation: 5,
+                  zIndex: 999,
+                }}>
+                <Text
+                  style={{
+                    marginBottom: hp(1),
+                    color: '#555',
+                  }}>
+                  Select Country
+                </Text>
+
+                <Text
+                  style={{
+                    color: '#000',
+                    marginLeft: wp(2),
+                    marginVertical: hp(0.5),
+                  }}>
+                  All
+                </Text>
+
+                {country.map(item => (
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      marginVertical: hp(0.5),
+                    }}>
+                    <Image
+                      source={{
+                        uri: item?.image,
+                      }}
+                      style={{
+                        height: hp(3),
+                        width: hp(3),
+                      }}
+                      borderRadius={hp(3)}
+                    />
+                    <Text style={{color: '#000', marginLeft: wp(2)}}>
+                      {item?.name}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            </ReactNativeModal>
           </View>
         </View>
 
@@ -384,22 +451,12 @@ const HomeScreen = props => {
         />
       </View>
 
-      {isDropdownVisible && (
-        // Render your dropdown component here
-        <View style={styles.dropdown}>
-          {/* Dropdown content goes here */}
-          <Text>UAE</Text>
-          <Text>KSA</Text>
-        </View>
-      )}
-
       <ScrollView style={{marginTop: hp(-12)}}>
         <View
           style={{
             marginHorizontal: wp(4),
           }}>
           <Text
-        
             style={{
               color: 'rgba(214, 11, 82, 1)',
               fontSize: wp(5),
@@ -440,6 +497,58 @@ const HomeScreen = props => {
           <FlatList
             data={post}
             renderItem={postItem}
+            ListEmptyComponent={() => (
+              <ImageBackground
+                borderRadius={wp(3)}
+                source={homePostCard}
+                style={{
+                  marginHorizontal: hp(2),
+                  marginVertical: hp(1),
+                  paddingBottom: hp(2),
+                }}>
+                <View
+                  style={{
+                    marginTop: hp(4),
+                    alignSelf: 'center',
+                  }}>
+                  <Text
+                    style={{
+                      color: '#fff',
+                      fontSize: wp(4.5),
+                      fontWeight: '500',
+                    }}></Text>
+
+                  <View
+                    style={{
+                      height: hp(28),
+                      aspectRatio: 1 / 1,
+                      alignSelf: 'center',
+                      marginVertical: hp(2),
+                      borderRadius: wp(3),
+                    }}>
+                    <Text
+                      numberOfLines={3}
+                      style={{
+                        color: '#fff',
+                        alignSelf: 'center',
+                        textAlign: 'justify',
+                      }}>
+                      No posts to display
+                    </Text>
+                  </View>
+
+                  <View style={{alignSelf: 'center'}}>
+                    <Text
+                      numberOfLines={3}
+                      style={{
+                        color: '#fff',
+                        alignSelf: 'center',
+                        textAlign: 'justify',
+                      }}></Text>
+                  </View>
+                </View>
+              </ImageBackground>
+            )}
             keyExtractor={item => item.key}
             style={{marginVertical: hp(2)}}
           />
@@ -474,17 +583,7 @@ const styles = StyleSheet.create({
   categoryName: {
     color: '#706F6F',
   },
-  dropdown: {
-    position: 'absolute',
-    top: hp(10), // Adjust this value to position the dropdown as needed
-    right: wp(2), // Adjust this value to position the dropdown as needed
-    backgroundColor: '#fff',
-    padding: hp(2),
-    borderRadius: wp(2),
-    borderWidth: 1,
-    borderColor: '#ccc',
-    elevation: 5,
-  },
+  dropdown: {},
 });
 
 //make this component available to the app

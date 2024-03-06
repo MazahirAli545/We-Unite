@@ -24,14 +24,13 @@ import logo from '../provider/local_Image_Provider/png/logo.png';
 import SubmitButton from '../component/SubmitButton';
 import AuthHeader from '../component/AuthHeader';
 import {makeRequest} from '../api/ApiInfo';
-import { storeData } from '../api/UserPreference';
+import {async_keys, storeData} from '../api/UserPreference';
 
 // create a component
 const Onboarding = props => {
   const [profile, setProfile] = useState([]);
 
-  const handleInputs = (key, value) =>
-  setProfile({...profile, [key]: value});
+  const handleInputs = (key, value) => setProfile({...profile, [key]: value});
 
   useEffect(() => {
     getDetail();
@@ -59,22 +58,23 @@ const Onboarding = props => {
       .then(result => {
         const {Status, message} = result;
         if (Status === true) {
-          ToastAndroid.showWithGravity(
-            message,
-            ToastAndroid.LONG,
-            ToastAndroid.BOTTOM,
-          );
           storeData(async_keys.user_detail, profile);
-        } else {
-          ToastAndroid.showWithGravity(
-            message,
-            ToastAndroid.LONG,
-            ToastAndroid.BOTTOM,
-          );
         }
+
+        ToastAndroid.showWithGravity(
+          message,
+          ToastAndroid.LONG,
+          ToastAndroid.BOTTOM,
+        );
+
         // setLoader(false);
       })
       .catch(e => {
+        ToastAndroid.showWithGravity(
+          'Something went wrong! Please try again.',
+          ToastAndroid.LONG,
+          ToastAndroid.BOTTOM,
+        );
         // setLoader(false);
         console.log(e);
       });
@@ -141,9 +141,9 @@ const Onboarding = props => {
             placeholderTextColor="#706F6F"
             textColor="#000"
             value={profile.first_name || ''}
-              onChangeText={text => {
-                handleInputs('first_name', text);
-              }}
+            onChangeText={text => {
+              handleInputs('first_name', text);
+            }}
             style={styles.inputContainer}
           />
         </View>
@@ -161,9 +161,9 @@ const Onboarding = props => {
             placeholderTextColor="#706F6F"
             textColor="#000"
             value={profile?.email || ''}
-              onChangeText={text => {
-                handleInputs('email', text);
-              }}
+            onChangeText={text => {
+              handleInputs('email', text);
+            }}
             style={styles.inputContainer}
           />
         </View>
@@ -182,9 +182,9 @@ const Onboarding = props => {
             keyboardType="number-pad"
             maxLength={11}
             value={profile.mobile || ''}
-              onChangeText={text => {
-                handleInputs('mobile', text);
-              }}
+            onChangeText={text => {
+              handleInputs('mobile', text);
+            }}
             style={styles.inputContainer}
           />
         </View>

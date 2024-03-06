@@ -1,3 +1,5 @@
+/* eslint-disable react/self-closing-comp */
+/* eslint-disable react-native/no-inline-styles */
 //import liraries
 import React, {useEffect, useState} from 'react';
 import {
@@ -72,15 +74,17 @@ const Events = props => {
           setEvents(Data);
           setPopularEvents(
             Data.filter(
-              item => item.status === 'on' && item.event_status === 'Upcoming',
+              item =>
+                item?.status === 'on' && item?.event_status === 'Upcoming',
             ),
           );
           setUpcomingEvents(
             Data.filter(
-              item => item.event_status === 'Upcoming' && item.status === 'off',
+              item =>
+                item?.event_status === 'Upcoming' && item?.status === 'off',
             ),
           );
-          setPastEvents(Data.filter(item => item.event_status === 'Past'));
+          setPastEvents(Data.filter(item => item?.event_status === 'Past'));
         }
       }
 
@@ -113,7 +117,7 @@ const Events = props => {
 
   // Filter events data based on search query
   const filteredEvents = events.filter(item =>
-    item.name.toLowerCase().includes(search.toLowerCase()),
+    item?.name.toLowerCase().includes(search.toLowerCase()),
   );
 
   const toggleDropdown = () => {
@@ -142,7 +146,7 @@ const Events = props => {
             marginHorizontal: wp(3),
           }}>
           <Image
-            source={{uri: item.image}}
+            source={{uri: item?.images}}
             style={{
               height: hp(25),
               aspectRatio: 1 / 1,
@@ -167,8 +171,8 @@ const Events = props => {
                   color: '#6C3082',
                   textTransform: 'uppercase',
                 }}>
-                {item.month} {'\n'}
-                <Text>{item.new_date}</Text>
+                {item?.month} {'\n'}
+                <Text>{item?.new_date}</Text>
               </Text>
             </View>
           </View>
@@ -191,7 +195,7 @@ const Events = props => {
                 textTransform: 'uppercase',
                 fontSize: wp(3.5),
               }}>
-              {item.name}
+              {item?.name}
             </Text>
             <Text
               style={{
@@ -199,7 +203,7 @@ const Events = props => {
                 fontSize: wp(3.5),
                 fontStyle: 'italic',
               }}>
-              {item.location}
+              {item?.location}
             </Text>
           </View>
         </View>
@@ -223,7 +227,7 @@ const Events = props => {
             flex: 1,
           }}>
           <Image
-            source={{uri: item.image}}
+            source={{uri: item?.images}}
             resizeMode="cover"
             style={{
               width: wp(20),
@@ -250,7 +254,7 @@ const Events = props => {
                     fontSize: wp(4.5),
                     textTransform: 'uppercase',
                   }}>
-                  {item.name}
+                  {item?.name}
                 </Text>
                 <Text
                   style={{
@@ -259,7 +263,7 @@ const Events = props => {
                     marginTop: hp(0.5),
                     fontStyle: 'italic',
                   }}>
-                  {item.location}
+                  {item?.location}
                 </Text>
               </View>
               <View
@@ -277,8 +281,8 @@ const Events = props => {
                     textTransform: 'uppercase',
                   }}>
                   {/* 12{'\n'} */}
-                  {item.month} {'\n'}
-                  <Text>{item.new_date}</Text>
+                  {item?.month} {'\n'}
+                  <Text>{item?.new_date}</Text>
                 </Text>
               </View>
             </View>
@@ -454,21 +458,20 @@ const Events = props => {
             </Text>
 
             <View style={{flexDirection: 'row'}}>
-              {profile.profile === null ? (
-                <Image
-                  source={businessProfile}
-                  style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
-                />
-              ) : (
-                <Image
-                  source={{uri: profile.profile}}
-                  style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
-                />
-              )}
-              <Image
-                source={globe}
-                style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
-              />
+              <TouchableOpacity
+                onPress={() => props.navigation.navigate('Setting')}>
+                {profile?.profile === null ? (
+                  <Image
+                    source={businessProfile}
+                    style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+                  />
+                ) : (
+                  <Image
+                    source={{uri: profile?.profile}}
+                    style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+                  />
+                )}
+              </TouchableOpacity>
             </View>
           </View>
 
@@ -480,13 +483,13 @@ const Events = props => {
         </View>
 
         {isDropdownVisible && (
-        // Render your dropdown component here
-        <View style={styles.dropdown}>
-          {/* Dropdown content goes here */}
-          <Text>UAE</Text>
-          <Text>KSA</Text>
-        </View>
-      )}
+          // Render your dropdown component here
+          <View style={styles.dropdown}>
+            {/* Dropdown content goes here */}
+            <Text>UAE</Text>
+            <Text>KSA</Text>
+          </View>
+        )}
 
         <View style={styles.SearchContainer}>
           <TouchableOpacity>
@@ -554,7 +557,7 @@ const Events = props => {
               showsHorizontalScrollIndicator={false}
               renderItem={popularItem}
               horizontal={true}
-              keyExtractor={item => item.key}
+              keyExtractor={item => item?.key}
               style={{marginBottom: hp(2)}}
             />
 
@@ -651,7 +654,7 @@ const Events = props => {
                   data={upcomingEvents}
                   showsVerticalScrollIndicator={false}
                   renderItem={postItem}
-                  keyExtractor={item => item.key}
+                  keyExtractor={item => item?.key}
                   style={{marginBottom: hp(2)}}
                 />
               </View>
@@ -660,7 +663,7 @@ const Events = props => {
                 data={pastEvents}
                 showsVerticalScrollIndicator={false}
                 renderItem={postItem}
-                keyExtractor={item => item.key}
+                keyExtractor={item => item?.key}
                 style={{marginBottom: hp(2)}}
               />
             ) : null}
@@ -669,8 +672,13 @@ const Events = props => {
           <FlatList
             data={filteredEvents}
             showsVerticalScrollIndicator={false}
+            ListEmptyComponent={() => (
+              <View style={{alignItems: 'center'}}>
+                <Text style={{color: '#000'}}>No data found!</Text>
+              </View>
+            )}
             renderItem={postItem}
-            keyExtractor={item => item.key}
+            keyExtractor={item => item?.key}
             style={{marginBottom: hp(2)}}
           />
         )}

@@ -11,13 +11,13 @@ import AuthHeader from '../component/AuthHeader';
 import PostImage from '../provider/local_Image_Provider/png/Image.png';
 import homePostCard from '../provider/local_Image_Provider/png/homePostCard.png';
 import Design from '../provider/local_Image_Provider/png/Design.png';
-import { makeRequest } from '../api/ApiInfo';
+import {makeRequest} from '../api/ApiInfo';
 
 // create a component
 const EventsDetails = props => {
   // const eId = props.navigation.state.item.id;
 
-  const [category, setCategory] = useState([
+  const [Events, setEvents] = useState([
     {
       id: 1,
       name: 'Festival Chinatown',
@@ -74,13 +74,13 @@ const EventsDetails = props => {
 
   const getEvent = async () => {
     try {
-      const response = await makeRequest('event_listing');
+      const response = await makeRequest('event_detail');
 
       if (response) {
         const {Status, Data} = response;
 
         if (Status === true) {
-          setCategory(Data);
+          setEvents(Data);
         }
       }
     } catch (error) {
@@ -156,7 +156,7 @@ const EventsDetails = props => {
             color: '#6C3082',
             textTransform: 'uppercase',
             fontSize: wp(5),
-            letterSpacing: 1
+            letterSpacing: 1,
           }}>
           Timings: 19:00 HRS
         </Text>
@@ -184,7 +184,14 @@ const EventsDetails = props => {
           />
         </View>
 
-        <Text style={{color: '#706F6F', textTransform: 'uppercase', fontSize: wp(4)}}>Description</Text>
+        <Text
+          style={{
+            color: '#706F6F',
+            textTransform: 'uppercase',
+            fontSize: wp(4),
+          }}>
+          Description
+        </Text>
         <Text style={{color: '#706F6F', marginTop: hp(1), fontSize: wp(4)}}>
           sdfgbmcbnfgcbnfdsfbg sv sbjfszbsmvbszkdujcv wsfc sfebskzfweasifewsfbv
           uskfsfkbwesifbcvdfbc usifkcssfvsk ukfvskvc

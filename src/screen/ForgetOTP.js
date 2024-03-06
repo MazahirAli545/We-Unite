@@ -22,7 +22,7 @@ import OTPInput from '../component/OTPInput';
 import BackgroundImage_1 from '../provider/local_Image_Provider/png/BackgroundImage_1.png';
 import {AuthContext} from '../provider/Context';
 import {makeRequest} from '../api/ApiInfo';
-import { NavigationContainer } from '@react-navigation/native';
+import {NavigationContainer} from '@react-navigation/native';
 
 // create a component
 const ForgetOTP = ({route, navigation}) => {
@@ -79,7 +79,11 @@ const ForgetOTP = ({route, navigation}) => {
       })
       .catch(e => {
         setLoader(false);
-        console.log('match-otp', e);
+        ToastAndroid.showWithGravity(
+          'Something went wrong! Please try again.',
+          ToastAndroid.LONG,
+          ToastAndroid.BOTTOM,
+        );
       });
   };
 
@@ -98,7 +102,6 @@ const ForgetOTP = ({route, navigation}) => {
         <KeyboardAwareScrollView
           style={{flex: 1}}
           keyboardShouldPersistTaps="handled">
-
           <Text
             style={{
               fontWeight: '500',

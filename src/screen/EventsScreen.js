@@ -29,13 +29,8 @@ import Search from '../provider/local_Image_Provider/png/search.png';
 
 import FooterComponent from '../component/FooterComponent';
 import {SafeAreaView} from 'react-native-safe-area-context';
-
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated';
 import {BASE_URL, makeRequest} from '../api/ApiInfo';
+import ShimmerPlaceholder from 'react-native-shimmer-placeholder';
 
 // import {TextInput} from 'react-native-paper';
 
@@ -44,157 +39,12 @@ const Events = props => {
   const [search, setSearch] = useState('');
   const [selectedTab, setSelectedTab] = useState(1);
   const [profile, setProfile] = useState([]);
-
-  const [popularEvents, setPopularEvents] = useState([
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-  ]);
-  const [upcomingEvents, setUpcomingEvents] = useState([
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-  ]);
-  const [pastEvents, setPastEvents] = useState([
-    {
-      id: 1,
-      name: 'Arbaz',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Arpit',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Deepak',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Jay',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Keshav',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Hariom',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-  ]);
+  const [events, setEvents] = useState([]);
+  const [popularEvents, setPopularEvents] = useState([]);
+  const [upcomingEvents, setUpcomingEvents] = useState([]);
+  const [pastEvents, setPastEvents] = useState([]);
+  const [loading, setLoading] = useState(false); // State to manage loading
+  const [isDropdownVisible, setIsDropdownVisible] = useState(false);
 
   //   Tab Functionality
   const handleChangeTab = () => {
@@ -210,7 +60,36 @@ const Events = props => {
     getDetail();
   }, []);
 
-   
+  const getEvent = async () => {
+    try {
+      setLoading(true);
+      const response = await makeRequest('event_listing');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setEvents(Data);
+          setPopularEvents(
+            Data.filter(
+              item => item.status === 'on' && item.event_status === 'Upcoming',
+            ),
+          );
+          setUpcomingEvents(
+            Data.filter(
+              item => item.event_status === 'Upcoming' && item.status === 'off',
+            ),
+          );
+          setPastEvents(Data.filter(item => item.event_status === 'Past'));
+        }
+      }
+
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      console.log(error.message);
+    }
+  };
 
   const getDetail = async () => {
     try {
@@ -226,6 +105,19 @@ const Events = props => {
     } catch (error) {
       console.log(error.message);
     }
+  };
+
+  const updateSearch = search => {
+    setSearch(search);
+  };
+
+  // Filter events data based on search query
+  const filteredEvents = events.filter(item =>
+    item.name.toLowerCase().includes(search.toLowerCase()),
+  );
+
+  const toggleDropdown = () => {
+    setIsDropdownVisible(!isDropdownVisible);
   };
 
   const popularItem = ({item}) => {
@@ -275,11 +167,8 @@ const Events = props => {
                   color: '#6C3082',
                   textTransform: 'uppercase',
                 }}>
-                {item.month}{' '}
-                {'\n'}
-                <Text>
-                  {item.new_date}
-                </Text>
+                {item.month} {'\n'}
+                <Text>{item.new_date}</Text>
               </Text>
             </View>
           </View>
@@ -443,7 +332,88 @@ const Events = props => {
     props.navigation.navigate('Popular');
   };
 
-  return (
+  return loading ? (
+    <View style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>
+      {/* Shimmer effect for WE ARE WeUNITE */}
+      <ShimmerPlaceholder
+        LinearGradient={LinearGradient}
+        style={{width: '100%', height: hp(5), marginVertical: hp(2)}}
+        autoRun={true}
+        visible={false}
+      />
+      {/* Shimmer effect for other text */}
+      <ShimmerPlaceholder
+        LinearGradient={LinearGradient}
+        style={{width: '80%', height: hp(8), marginVertical: hp(2)}}
+        autoRun={true}
+        visible={false}
+      />
+      {/* Shimmer effect for category */}
+      <FlatList
+        data={[1, 2, 3, 4, 5]} // Placeholder data
+        renderItem={() => (
+          <ShimmerPlaceholder
+            LinearGradient={LinearGradient}
+            style={{
+              height: hp(10),
+              width: hp(10),
+              marginBottom: hp(2),
+              marginHorizontal: wp(2),
+              marginVertical: wp(2),
+            }}
+            autoRun={true}
+            visible={false}
+          />
+        )}
+        keyExtractor={(_, index) => index.toString()}
+        horizontal={true}
+        showsHorizontalScrollIndicator={false}
+      />
+      {/* Shimmer effect for popular */}
+      <FlatList
+        showsHorizontalScrollIndicator={false}
+        data={[1, 2, 3]} // Placeholder data
+        horizontal={true}
+        renderItem={() => (
+          <View style={{marginVertical: hp(2)}}>
+            <ShimmerPlaceholder
+              LinearGradient={LinearGradient}
+              style={{
+                height: hp(20),
+                aspectRatio: 1 / 0.6,
+                marginVertical: hp(2),
+                marginHorizontal: wp(2),
+                borderRadius: wp(4),
+              }}
+              autoRun={true}
+              visible={false}
+            />
+          </View>
+        )}
+        keyExtractor={(_, index) => index.toString()}
+      />
+      {/* Shimmer effect for popular */}
+      <FlatList
+        data={[1, 2, 3]} // Placeholder data
+        renderItem={() => (
+          <View style={{marginVertical: hp(2)}}>
+            <ShimmerPlaceholder
+              LinearGradient={LinearGradient}
+              style={{
+                height: hp(15),
+                width: '90%',
+                // marginBottom: hp(2),
+                borderRadius: wp(4),
+              }}
+              autoRun={true}
+              visible={false}
+            />
+          </View>
+        )}
+        keyExtractor={(_, index) => index.toString()}
+      />
+    </View>
+  ) : (
     <SafeAreaView style={styles.container}>
       <Image
         source={backgroundDesign_2}
@@ -464,48 +434,59 @@ const Events = props => {
           width: '100%',
           paddingVertical: hp(2),
         }}>
-        <View
-          style={{
-            paddingHorizontal: hp(3),
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}>
-          <Text
+        <View>
+          <View
             style={{
-              color: '#D60B52',
-              fontSize: wp(4.5),
-              fontWeight: '500',
-              fontFamily: 'Lobster-Regular',
+              paddingHorizontal: hp(3),
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
             }}>
-            Hey {profile.first_name}, what are you {'\n'}exploring today,
-            Lovely?
-          </Text>
+            <Text
+              style={{
+                color: '#D60B52',
+                fontSize: wp(4.5),
+                fontWeight: '500',
+                fontFamily: 'Lobster-Regular',
+              }}>
+              Hey {profile.first_name}, what are you {'\n'}exploring today,
+              Lovely?
+            </Text>
 
-          <View style={{flexDirection: 'row'}}>
-            {profile.profile === null ? (
+            <View style={{flexDirection: 'row'}}>
+              {profile.profile === null ? (
+                <Image
+                  source={businessProfile}
+                  style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+                />
+              ) : (
+                <Image
+                  source={{uri: profile.profile}}
+                  style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+                />
+              )}
               <Image
-                source={businessProfile}
-                style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+                source={globe}
+                style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
               />
-            ) : (
-              <Image
-                source={{uri: profile.profile}}
-                style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
-              />
-            )}
-            <Image
-              source={globe}
-              style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
-            />
+            </View>
           </View>
+
+          <Image
+            source={Design_3}
+            resizeMode="center"
+            style={{width: '30%', alignSelf: 'center', marginTop: hp(-1)}}
+          />
         </View>
 
-        <Image
-          source={Design_3}
-          resizeMode="center"
-          style={{width: '30%', alignSelf: 'center', marginTop: hp(-1)}}
-        />
+        {isDropdownVisible && (
+        // Render your dropdown component here
+        <View style={styles.dropdown}>
+          {/* Dropdown content goes here */}
+          <Text>UAE</Text>
+          <Text>KSA</Text>
+        </View>
+      )}
 
         <View style={styles.SearchContainer}>
           <TouchableOpacity>
@@ -515,6 +496,8 @@ const Events = props => {
             placeholder="SEARCH DIRECTORY..."
             placeholderTextColor={'rgba(177, 177, 177, 1)'}
             style={styles.searchText}
+            onChangeText={updateSearch} // Call updateSearch when text changes
+            value={search} // Pass the search state as value to the input field
           />
         </View>
       </View>
@@ -522,142 +505,12 @@ const Events = props => {
       <ScrollView
         showsVerticalScrollIndicator={false}
         style={{marginTop: hp(-8), flex: 1}}>
-        {/* Popular... */}
-        <View
-          style={{
-            // marginTop: hp(-8),
-            marginHorizontal: wp(6),
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}>
+        {search === '' ? (
           <View>
-            <Text
-              style={{
-                textTransform: 'uppercase',
-                color: '#6C3082',
-                fontSize: wp(4.5),
-                letterSpacing: wp(0.5),
-              }}>
-              Popular Events
-            </Text>
-            <Image
-              source={Design}
-              resizeMode="center"
-              style={{
-                //   marginTop: hp(1),
-                height: hp(3),
-                aspectRatio: 4 / 1,
-                //   alignSelf: 'center',
-              }}
-            />
-          </View>
-          <TouchableOpacity onPress={handlePopular}>
-            <Text
-              style={{color: '#8F959D', fontSize: wp(4), fontWeight: '500'}}>
-              View All
-            </Text>
-          </TouchableOpacity>
-        </View>
-
-        <FlatList
-          data={popularEvents}
-          showsHorizontalScrollIndicator={false}
-          renderItem={popularItem}
-          horizontal={true}
-          keyExtractor={item => item.key}
-          style={{marginBottom: hp(2)}}
-        />
-
-        {/* Upcoming... */}
-        {/* <View
-          style={{
-            marginHorizontal: wp(6),
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}>
-          <View>
-            <Text
-              style={{
-                textTransform: 'uppercase',
-                color: '#6C3082',
-                fontSize: wp(4.5),
-                letterSpacing: wp(0.5),
-              }}>
-              Upcoming Events
-            </Text>
-            <Image
-              source={Design}
-              resizeMode="center"
-              style={{
-                //   marginTop: hp(1),
-                height: hp(3),
-                aspectRatio: 4 / 1,
-                //   alignSelf: 'center',
-              }}
-            />
-          </View>
-          <TouchableOpacity onPress={handleUpcoming}>
-            <Text
-              style={{color: '#8F959D', fontSize: wp(4), fontWeight: '500'}}>
-              View All
-            </Text>
-          </TouchableOpacity>
-        </View> */}
-
-        <View style={styles.tabSection}>
-          <TouchableOpacity
-            style={{
-              backgroundColor: selectedTab === 1 ? '#F1E8ED' : '#fff',
-              flex: 1,
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: wp(100),
-            }}
-            onPress={handleChangeTab}>
-            <Text
-              style={[
-                styles.tabText,
-                {
-                  textAlign: 'justify',
-                  fontWeight: selectedTab === 1 ? '900' : '400',
-                  color: selectedTab === 1 ? '#6C3082' : '#D90E55',
-                },
-                // selectedTab === 1 && {fontWeight: '900'},
-              ]}>
-              Current Events
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={{
-              backgroundColor: selectedTab === 2 ? '#F1E8ED' : '#fff',
-              flex: 1,
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: wp(100),
-            }}
-            onPress={handleChangeTab2}>
-            <Text
-              style={[
-                styles.tabText,
-                {
-                  textAlign: 'justify',
-                  fontWeight: selectedTab === 2 ? '900' : '400',
-                  color: selectedTab === 2 ? '#6C3082' : '#D90E55',
-                },
-                // selectedTab === 2 && {fontWeight: '900'},
-              ]}>
-              Past Events
-            </Text>
-          </TouchableOpacity>
-        </View>
-
-        {selectedTab === 1 ? (
-          <View style={{marginTop: hp(2)}}>
+            {/* Popular... */}
             <View
               style={{
+                // marginTop: hp(-8),
                 marginHorizontal: wp(6),
                 flexDirection: 'row',
                 alignItems: 'center',
@@ -671,7 +524,7 @@ const Events = props => {
                     fontSize: wp(4.5),
                     letterSpacing: wp(0.5),
                   }}>
-                  Upcoming Events
+                  Popular Events
                 </Text>
                 <Image
                   source={Design}
@@ -684,7 +537,7 @@ const Events = props => {
                   }}
                 />
               </View>
-              <TouchableOpacity onPress={handleUpcoming}>
+              <TouchableOpacity onPress={handlePopular}>
                 <Text
                   style={{
                     color: '#8F959D',
@@ -695,23 +548,132 @@ const Events = props => {
                 </Text>
               </TouchableOpacity>
             </View>
+
             <FlatList
-              data={upcomingEvents}
-              showsVerticalScrollIndicator={false}
-              renderItem={postItem}
+              data={popularEvents}
+              showsHorizontalScrollIndicator={false}
+              renderItem={popularItem}
+              horizontal={true}
               keyExtractor={item => item.key}
               style={{marginBottom: hp(2)}}
             />
+
+            <View style={styles.tabSection}>
+              <TouchableOpacity
+                style={{
+                  backgroundColor: selectedTab === 1 ? '#F1E8ED' : '#fff',
+                  flex: 1,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  borderRadius: wp(100),
+                }}
+                onPress={handleChangeTab}>
+                <Text
+                  style={[
+                    styles.tabText,
+                    {
+                      textAlign: 'justify',
+                      fontWeight: selectedTab === 1 ? '900' : '400',
+                      color: selectedTab === 1 ? '#6C3082' : '#D90E55',
+                    },
+                    // selectedTab === 1 && {fontWeight: '900'},
+                  ]}>
+                  Current Events
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={{
+                  backgroundColor: selectedTab === 2 ? '#F1E8ED' : '#fff',
+                  flex: 1,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  borderRadius: wp(100),
+                }}
+                onPress={handleChangeTab2}>
+                <Text
+                  style={[
+                    styles.tabText,
+                    {
+                      textAlign: 'justify',
+                      fontWeight: selectedTab === 2 ? '900' : '400',
+                      color: selectedTab === 2 ? '#6C3082' : '#D90E55',
+                    },
+                    // selectedTab === 2 && {fontWeight: '900'},
+                  ]}>
+                  Past Events
+                </Text>
+              </TouchableOpacity>
+            </View>
+
+            {selectedTab === 1 ? (
+              <View style={{marginTop: hp(2)}}>
+                <View
+                  style={{
+                    marginHorizontal: wp(6),
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                  }}>
+                  <View>
+                    <Text
+                      style={{
+                        textTransform: 'uppercase',
+                        color: '#6C3082',
+                        fontSize: wp(4.5),
+                        letterSpacing: wp(0.5),
+                      }}>
+                      Upcoming Events
+                    </Text>
+                    <Image
+                      source={Design}
+                      resizeMode="center"
+                      style={{
+                        //   marginTop: hp(1),
+                        height: hp(3),
+                        aspectRatio: 4 / 1,
+                        //   alignSelf: 'center',
+                      }}
+                    />
+                  </View>
+                  <TouchableOpacity onPress={handleUpcoming}>
+                    <Text
+                      style={{
+                        color: '#8F959D',
+                        fontSize: wp(4),
+                        fontWeight: '500',
+                      }}>
+                      View All
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+                <FlatList
+                  data={upcomingEvents}
+                  showsVerticalScrollIndicator={false}
+                  renderItem={postItem}
+                  keyExtractor={item => item.key}
+                  style={{marginBottom: hp(2)}}
+                />
+              </View>
+            ) : selectedTab === 2 ? (
+              <FlatList
+                data={pastEvents}
+                showsVerticalScrollIndicator={false}
+                renderItem={postItem}
+                keyExtractor={item => item.key}
+                style={{marginBottom: hp(2)}}
+              />
+            ) : null}
           </View>
-        ) : selectedTab === 2 ? (
+        ) : (
           <FlatList
-            data={pastEvents}
+            data={filteredEvents}
             showsVerticalScrollIndicator={false}
             renderItem={postItem}
             keyExtractor={item => item.key}
             style={{marginBottom: hp(2)}}
           />
-        ) : null}
+        )}
       </ScrollView>
 
       <FooterComponent title="Events" />

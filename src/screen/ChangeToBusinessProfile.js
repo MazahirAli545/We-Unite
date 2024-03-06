@@ -104,7 +104,7 @@ const ChangeUser = props => {
 
   const handleBusinessNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
+    const sanitizedText = text.replace(/[^a-zA-Z]/g + /[' ']/g, '');
     setError({...error, businessName: false});
     setBusinessName(sanitizedText);
   };
@@ -135,16 +135,15 @@ const ChangeUser = props => {
 
   const handleAddressChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
     setError({...error, address: false});
-    setAddress(sanitizedText);
+    setAddress(text);
   };
 
   const handleDescriptionChange = text => {
-    //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
+    //  Remove non-alphabetic characters using a regular expressio
     setError({...error, description: false});
-    setDescription(sanitizedText);
+    setDescription(text
+      );
   };
 
   const handleOfferChange = text => {

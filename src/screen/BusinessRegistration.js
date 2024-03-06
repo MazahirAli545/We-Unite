@@ -143,9 +143,8 @@ const BusinessRegistration = props => {
 
   const handleDescriptionChange = text => {
     //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z]/g, '');
     setError({...error, description: false});
-    setDescription(sanitizedText);
+    setDescription(text);
   };
 
   const handleOfferChange = text => {
@@ -460,28 +459,57 @@ const BusinessRegistration = props => {
       address: inputs.address,
       business_description: inputs.description,
       offer: inputs.offer,
-      profile: 'data:image/jpeg;base64,' + profilePicture,
-      facebook: facebook,
-      instagram: instagram,
-      tiktok: tiktok,
-      linkedIn: linkedin,
-      website: website,
-      'business_image[]': businessImage.map(
+      profile: `'data:image/jpeg;base64,' + profilePicture`,
+      facebook: facebook || '',
+      instagram: instagram || '',
+      tiktok: tiktok || '',
+      linkedIn: linkedin || '',
+      website: website || '',
+      'business_image[]': `businessImage.map(
         item => 'data:image/jpeg;base64,' + item.uri,
-      ),
+      )`,
+    };
+
+    var myHeaders = new Headers();
+    myHeaders.append('Content-Type', 'text/plain');
+
+    const raw = JSON.stringify(params);
+
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: raw,
     };
 
     setLoading(true);
-    makeRequest('business_register', params, true)
-      .then(async result => {
-        // await storeData(async_keys.user_detail);
-        setLoading(false);
-        props.navigation.navigate('OtpScreen', {eMail: email});
+    fetch('business_register', requestOptions)
+      .then(response => response.json())
+      .then(result => {
+        console.log(result);
+        const {Status} = result;
+        if (Status === true) {
+          setLoading(false);
+          props.navigation.navigate('OtpScreen', {eMail: email});
+        }
       })
-      .catch(e => {
+      .catch(error => {
         setLoading(false);
-        console.log('error', e);
+        console.error('Error:', error);
       });
+
+    // setLoading(true);
+    // makeRequest('business_register', params, true)
+    //   .then(async result => {
+    //     // await storeData(async_keys.user_detail);
+    //     setLoading(false);
+    //     props.navigation.navigate('OtpScreen', {eMail: email});
+    //   })
+    //   .catch(e => {
+    //     setLoading(false);
+    //     console.log('error', e);
+    //   });
   };
 
   // const handleSubmit = () => {
@@ -1300,6 +1328,7 @@ const BusinessRegistration = props => {
                       backgroundColor: '#fff',
                     }}
                   />
+                  
 
                   <View
                     style={{

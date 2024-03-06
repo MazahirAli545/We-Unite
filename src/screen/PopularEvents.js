@@ -19,11 +19,11 @@ import PostImage from '../provider/local_Image_Provider/png/Image.png';
 import homePostCard from '../provider/local_Image_Provider/png/homePostCard.png';
 import Design from '../provider/local_Image_Provider/png/Design.png';
 import popularDirectory from '../provider/local_Image_Provider/png/popularDirectory.png';
-import { makeRequest } from '../api/ApiInfo';
+import {makeRequest} from '../api/ApiInfo';
 
 // create a component
 const PopularEvents = () => {
-  const [category, setCategory] = useState([
+  const [popular, setPopular] = useState([
     {
       id: 1,
       name: 'Festival Chinatown',
@@ -80,13 +80,17 @@ const PopularEvents = () => {
 
   const getEvent = async () => {
     try {
-      const response = await makeRequest('all_popular_event');
+      const response = await makeRequest('event_listing');
 
       if (response) {
         const {Status, Data} = response;
 
         if (Status === true) {
-          setCategory(Data);
+          setPopular(
+            Data.filter(
+              item => item.status === 'on' && item.event_status === 'Upcoming',
+            ),
+          );
         }
       }
     } catch (error) {
@@ -231,7 +235,7 @@ const PopularEvents = () => {
       </View>
 
       <FlatList
-        data={category}
+        data={popular}
         renderItem={postItem}
         keyExtractor={item => item.key}
         style={{marginBottom: hp(2)}}

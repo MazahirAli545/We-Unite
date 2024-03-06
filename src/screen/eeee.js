@@ -1126,11 +1126,6 @@
 //   );
 // };
 
-
-
-
-
-
 // import React, { useState } from 'react';
 // import { View, Image, TouchableOpacity, Text } from 'react-native';
 
@@ -1159,12 +1154,6 @@
 // };
 
 // export default DropdownComponent;
-
-
-
-
-
-
 
 //                                               Image in 64
 
@@ -1228,3 +1217,292 @@
 //       console.log('error', e);
 //     });
 // };
+
+//import liraries
+// import React, {Component, useEffect, useState} from 'react';
+// import {
+//   View,
+//   Text,
+//   StyleSheet,
+//   Image,
+//   TouchableOpacity,
+// } from 'react-native';
+// import {
+//   widthPercentageToDP as wp,
+//   heightPercentageToDP as hp,
+// } from 'react-native-responsive-screen';
+// import {SafeAreaView} from 'react-native-safe-area-context';
+
+// //images
+// import backgroundDesign_1 from '../provider/local_Image_Provider/png/backgroundDesign_1.png';
+// import businessProfile from '../provider/local_Image_Provider/png/businessProfile.png';
+// import Design_3 from '../provider/local_Image_Provider/png/Design_3.png';
+// import globe from '../provider/local_Image_Provider/png/globe.png';
+// import {useIsFocused} from '@react-navigation/native';
+// import { async_keys, getData } from '../api/UserPreference';
+
+// // create a component
+// const HomeScreen = props => {
+//   const [profile, setProfile] = useState([]);
+
+//   const focus = useIsFocused();
+//   useEffect(() => {
+//     if (focus) {
+//       getData(async_keys.user_detail)
+//         .then(detail => setProfile(detail))
+//         .catch(e => console.log(e));
+//     }
+//   }, [focus]);
+
+//   return (
+//     <SafeAreaView style={styles.container}>
+//       <Image
+//         source={backgroundDesign_1}
+//         style={{height: hp(25), aspectRatio: 1 / 1, alignSelf: 'flex-end'}}
+//       />
+
+//       {/* Header.... */}
+//       <View
+//         style={{
+//           position: 'absolute',
+//           flex: 1,
+//           width: '100%',
+//           paddingVertical: hp(2),
+//         }}>
+//         <View
+//           style={{
+//             paddingHorizontal: hp(3),
+//             flexDirection: 'row',
+//             justifyContent: 'space-between',
+//             alignItems: 'center',
+//           }}>
+//           <Text
+//             style={{
+//               color: '#D60B52',
+//               fontSize: wp(4.5),
+//               fontWeight: '500',
+//               // fontStyle: 'italic',
+//               fontFamily: 'Lobster-Regular',
+//             }}>
+//             Hey {profile.first_name}, how are you?
+//           </Text>
+
+//           <View style={{flexDirection: 'row'}}>
+//             {profile.profile === null ? (
+//               <Image
+//                 source={businessProfile}
+//                 style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+//               />
+//             ) : (
+//               <Image
+//                 source={{uri: profile.profile}}
+//                 style={{height: hp(6), width: hp(6), borderRadius: wp(100)}}
+//               />
+//             )}
+
+//             <TouchableOpacity
+//             // onPress={toggleDropdown}
+//             >
+//               <Image
+//                 source={globe}
+//                 style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
+//               />
+//             </TouchableOpacity>
+//           </View>
+//         </View>
+
+//         <Image
+//           source={Design_3}
+//           resizeMode="center"
+//           style={{width: '30%', alignSelf: 'center', marginTop: hp(-1)}}
+//         />
+//       </View>
+//     </SafeAreaView>
+//   );
+// };
+
+// // define your styles
+// const styles = StyleSheet.create({
+//   container: {
+//     flex: 1,
+//     backgroundColor: '#fff',
+//   },
+//   categoryContainer: {
+//     paddingVertical: hp(2),
+//     height: hp(11),
+//     width: hp(11),
+//     alignItems: 'center',
+//     justifyContent: 'center',
+//     borderRadius: wp(6),
+//   },
+//   categoryIcon: {
+//     height: hp(4),
+//     width: hp(4),
+//     alignSelf: 'center',
+//     tintColor: '#706F6F',
+//     marginBottom: hp(4),
+//   },
+//   categoryName: {
+//     color: '#706F6F',
+//   },
+// });
+
+// //make this component available to the app
+// export default HomeScreen;
+
+//import liraries
+import React, {Component, useEffect, useState} from 'react';
+import {View, Text, StyleSheet, Image, TouchableOpacity} from 'react-native';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import {SafeAreaView} from 'react-native-safe-area-context';
+
+//images
+import backgroundDesign_1 from '../provider/local_Image_Provider/png/backgroundDesign_1.png';
+import businessProfile from '../provider/local_Image_Provider/png/businessProfile.png';
+import Design_3 from '../provider/local_Image_Provider/png/Design_3.png';
+import globe from '../provider/local_Image_Provider/png/globe.png';
+import {useIsFocused} from '@react-navigation/native';
+import {async_keys, getData} from '../api/UserPreference';
+
+// create a component
+const HomeScreen = props => {
+  const [profile, setProfile] = useState([]);
+  const [isDropdownVisible, setIsDropdownVisible] = useState(false);
+
+  const focus = useIsFocused();
+  useEffect(() => {
+    if (focus) {
+      getData(async_keys.user_detail)
+        .then(detail => setProfile(detail))
+        .catch(e => console.log(e));
+    }
+  }, [focus]);
+
+  const toggleDropdown = () => {
+    setIsDropdownVisible(!isDropdownVisible);
+  };
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <Image
+        source={backgroundDesign_1}
+        style={{height: hp(25), aspectRatio: 1 / 1, alignSelf: 'flex-end'}}
+      />
+
+      {/* Header.... */}
+      <View
+        style={{
+          position: 'absolute',
+          flex: 1,
+          width: '100%',
+          paddingVertical: hp(2),
+        }}>
+        <View
+          style={{
+            paddingHorizontal: hp(3),
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}>
+          <Text
+            style={{
+              color: '#D60B52',
+              fontSize: wp(4.5),
+              fontWeight: '500',
+              // fontStyle: 'italic',
+              fontFamily: 'Lobster-Regular',
+            }}>
+            Hey {profile.first_name}, how are you?
+          </Text>
+
+          <View style={{flexDirection: 'row'}}>
+            {profile.profile === null ? (
+              <Image
+                source={businessProfile}
+                style={{
+                  height: hp(6),
+                  width: hp(6),
+                  borderRadius: wp(100),
+                }}
+              />
+            ) : (
+              <Image
+                source={{uri: profile.profile}}
+                style={{
+                  height: hp(6),
+                  width: hp(6),
+                  borderRadius: wp(100),
+                }}
+              />
+            )}
+
+            <TouchableOpacity onPress={toggleDropdown}>
+              <Image
+                source={globe}
+                style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
+              />
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        <Image
+          source={Design_3}
+          resizeMode="center"
+          style={{width: '30%', alignSelf: 'center', marginTop: hp(-1)}}
+        />
+      </View>
+
+      {isDropdownVisible && (
+        // Render your dropdown component here
+        <View style={styles.dropdown}>
+          {/* Dropdown content goes here */}
+          <Text>Dropdown Content</Text>
+          <Text>Dropdown </Text>
+        </View>
+      )}
+    </SafeAreaView>
+  );
+};
+
+// define your styles
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
+  categoryContainer: {
+    paddingVertical: hp(2),
+    height: hp(11),
+    width: hp(11),
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: wp(6),
+  },
+  categoryIcon: {
+    height: hp(4),
+    width: hp(4),
+    alignSelf: 'center',
+    tintColor: '#706F6F',
+    marginBottom: hp(4),
+  },
+  categoryName: {
+    color: '#706F6F',
+  },
+  dropdown: {
+    position: 'absolute',
+    top: hp(10), // Adjust this value to position the dropdown as needed
+    right: wp(2), // Adjust this value to position the dropdown as needed
+    backgroundColor: '#fff',
+    padding: hp(2),
+    borderRadius: wp(2),
+    borderWidth: 1,
+    borderColor: '#ccc',
+    elevation: 5,
+  },
+});
+
+//make this component available to the app
+export default HomeScreen;

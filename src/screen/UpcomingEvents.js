@@ -23,56 +23,7 @@ import { makeRequest } from '../api/ApiInfo';
 
 // create a component
 const UpcomingEvents = () => {
-  const [category, setCategory] = useState([
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-  ]);
+  const [upcoming, setUpcoming] = useState([]);
 
   useEffect(() => {
     getEvent();
@@ -80,13 +31,15 @@ const UpcomingEvents = () => {
 
   const getEvent = async () => {
     try {
-      const response = await makeRequest('upcoming_popular_event');
+      const response = await makeRequest('event_listing');
 
       if (response) {
         const {Status, Data} = response;
 
         if (Status === true) {
-          setCategory(Data);
+          setUpcoming(
+            Data.filter(item => item.event_status === 'Upcoming'),
+          );
         }
       }
     } catch (error) {
@@ -231,7 +184,7 @@ const UpcomingEvents = () => {
       </View>
 
       <FlatList
-        data={category}
+        data={upcoming}
         renderItem={postItem}
         keyExtractor={item => item.key}
         style={{marginBottom: hp(2)}}

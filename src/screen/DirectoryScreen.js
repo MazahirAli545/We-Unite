@@ -32,6 +32,8 @@ import Search from '../provider/local_Image_Provider/png/search.png';
 import FooterComponent from '../component/FooterComponent';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {makeRequest} from '../api/ApiInfo';
+import {useIsFocused} from '@react-navigation/native';
+import {async_keys, getData} from '../api/UserPreference';
 // import {TextInput} from 'react-native-paper';
 
 // create a component
@@ -44,11 +46,21 @@ const Directory = props => {
   const [category, setCategory] = useState([]);
   const [popular, setPopular] = useState([]);
   const [directory, setDirectory] = useState([]);
+  const [isDropdownVisible, setIsDropdownVisible] = useState(false);
+
+  const focus = useIsFocused();
+  useEffect(() => {
+    if (focus) {
+      getData(async_keys.user_detail)
+        .then(detail => setProfile(detail))
+        .catch(e => console.log(e));
+    }
+  }, [focus]);
 
   useEffect(() => {
     getDirectory();
-    getDetail();
     getBusinessCategory();
+    getCountry();
   }, []);
 
   const getDirectory = async () => {
@@ -65,25 +77,6 @@ const Directory = props => {
         }
       }
 
-      setLoading(false);
-    } catch (error) {
-      setLoading(false);
-      console.log(error.message);
-    }
-  };
-
-  const getDetail = async () => {
-    try {
-      setLoading(true);
-      const response = await makeRequest('get_profile');
-
-      if (response) {
-        const {Status, Data} = response;
-
-        if (Status === true) {
-          setProfile(Data);
-        }
-      }
       setLoading(false);
     } catch (error) {
       setLoading(false);
@@ -110,6 +103,25 @@ const Directory = props => {
     }
   };
 
+  const getCountry = async () => {
+    try {
+      setLoading(true);
+      const response = await makeRequest('country');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setCountry(Data);
+        }
+      }
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      console.log(error.message);
+    }
+  };
+
   const updateSearch = search => {
     setSearch(search);
   };
@@ -118,6 +130,10 @@ const Directory = props => {
   const filteredDirectory = directory.filter(item =>
     item.title.toLowerCase().includes(search.toLowerCase()),
   );
+
+  const toggleDropdown = () => {
+    setIsDropdownVisible(!isDropdownVisible);
+  };
 
   const categoryItem = ({item}) => {
     return (
@@ -196,7 +212,7 @@ const Directory = props => {
               flexDirection: 'row',
             }}>
             <Image
-              source={{uri: item.banner_url}}
+              source={{uri: item.images}}
               resizeMode="cover"
               style={{width: wp(25), aspectRatio: 12 / 10}}
             />
@@ -359,9 +375,7 @@ const Directory = props => {
               />
             )}
 
-            <TouchableOpacity
-            // onPress={handleDetails}
-            >
+            <TouchableOpacity onPress={toggleDropdown}>
               <Image
                 source={globe}
                 style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
@@ -375,6 +389,15 @@ const Directory = props => {
           resizeMode="center"
           style={{width: '30%', alignSelf: 'center', marginTop: hp(-1)}}
         />
+
+        {isDropdownVisible && (
+          // Render your dropdown component here
+          <View style={styles.dropdown}>
+            {/* Dropdown content goes here */}
+            <Text>UAE</Text>
+            <Text>KSA</Text>
+          </View>
+        )}
 
         <View style={styles.SearchContainer}>
           <TouchableOpacity>
@@ -391,17 +414,16 @@ const Directory = props => {
       </View>
 
       <ScrollView style={{marginTop: hp(-8)}}>
-        <FlatList
-          showsHorizontalScrollIndicator={false}
-          data={category}
-          renderItem={categoryItem}
-          horizontal={true}
-          keyExtractor={item => item.key}
-          style={{marginBottom: hp(2), marginLeft: wp(4)}}
-        />
-
         {search === '' ? (
           <View>
+            <FlatList
+              showsHorizontalScrollIndicator={false}
+              data={category}
+              renderItem={categoryItem}
+              horizontal={true}
+              keyExtractor={item => item.key}
+              style={{marginBottom: hp(2), marginLeft: wp(4)}}
+            />
             <FlatList
               showsHorizontalScrollIndicator={false}
               data={popular}
@@ -483,6 +505,17 @@ const styles = StyleSheet.create({
   },
   categoryName: {
     color: '#706F6F',
+  },
+  dropdown: {
+    position: 'absolute',
+    top: hp(10), // Adjust this value to position the dropdown as needed
+    right: wp(2), // Adjust this value to position the dropdown as needed
+    backgroundColor: '#fff',
+    padding: hp(2),
+    borderRadius: wp(2),
+    borderWidth: 1,
+    borderColor: '#ccc',
+    elevation: 5,
   },
 });
 

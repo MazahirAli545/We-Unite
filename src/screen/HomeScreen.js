@@ -30,47 +30,34 @@ import globe from '../provider/local_Image_Provider/png/globe.png';
 import {makeRequest} from '../api/ApiInfo';
 import {Dropdown} from 'react-native-element-dropdown';
 
+import {useIsFocused} from '@react-navigation/native';
+import {async_keys, getData} from '../api/UserPreference';
+
 // create a component
 const HomeScreen = props => {
   const [category, setCategory] = useState([]);
   const [post, setpost] = useState([]);
   const [profile, setProfile] = useState([]);
-  const [globeDrop, setglobeDrop] = useState([
-    {
-      name: 'qwe',
-    },
-    {
-      name: 'qe',
-    },
-    {
-      name: 'qw',
-    },
-  ]);
+  const [globeDrop, setglobeDrop] = useState([]);
   const [selectedglobeDrop, setSelectedglobeDrop] = useState('');
   const [loading, setLoading] = useState(true); // State to manage loading
   const [selectedCategory, setSelectedCategory] = useState(null);
+  const [isDropdownVisible, setIsDropdownVisible] = useState(false);
+
+  const focus = useIsFocused();
+  useEffect(() => {
+    if (focus) {
+      getData(async_keys.user_detail)
+        .then(detail => setProfile(detail))
+        .catch(e => console.log(e));
+    }
+  }, [focus]);
 
   useEffect(() => {
-    getDetail();
     getBusinessCategory();
     getHome();
+    getCountry();
   }, []);
-
-  const getDetail = async () => {
-    try {
-      const response = await makeRequest('get_profile');
-
-      if (response) {
-        const {Status, Data} = response;
-
-        if (Status === true) {
-          setProfile(Data);
-        }
-      }
-    } catch (error) {
-      console.log(error.message);
-    }
-  };
 
   const getBusinessCategory = async () => {
     try {
@@ -110,6 +97,25 @@ const HomeScreen = props => {
     }
   };
 
+  const getCountry = async () => {
+    try {
+      setLoading(true);
+      const response = await makeRequest('country');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setCountry(Data);
+        }
+      }
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      console.log(error.message);
+    }
+  };
+
   const categoryItem = ({item}) => {
     return (
       <View style={{marginHorizontal: wp(2)}}>
@@ -132,10 +138,19 @@ const HomeScreen = props => {
               }}>
               <Image
                 source={{uri: item.images}}
-                style={[styles.categoryIcon, selectedCategory === item && {tintColor: '#fff'}]}
+                style={[
+                  styles.categoryIcon,
+                  selectedCategory === item && {tintColor: '#fff'},
+                ]}
               />
             </View>
-            <Text style={[styles.categoryName, selectedCategory === item && {color: '#fff'}]}>{item.name}</Text>
+            <Text
+              style={[
+                styles.categoryName,
+                selectedCategory === item && {color: '#fff'},
+              ]}>
+              {item.name}
+            </Text>
           </TouchableOpacity>
         </LinearGradient>
       </View>
@@ -221,6 +236,11 @@ const HomeScreen = props => {
         value={selectedglobeDrop}
       />
     </View>;
+  };
+
+ 
+  const toggleDropdown = () => {
+    setIsDropdownVisible(!isDropdownVisible);
   };
 
   return loading ? (
@@ -348,7 +368,7 @@ const HomeScreen = props => {
               />
             )}
 
-            <TouchableOpacity onPress={dropdown}>
+            <TouchableOpacity onPress={toggleDropdown}>
               <Image
                 source={globe}
                 style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
@@ -364,12 +384,22 @@ const HomeScreen = props => {
         />
       </View>
 
+      {isDropdownVisible && (
+        // Render your dropdown component here
+        <View style={styles.dropdown}>
+          {/* Dropdown content goes here */}
+          <Text>UAE</Text>
+          <Text>KSA</Text>
+        </View>
+      )}
+
       <ScrollView style={{marginTop: hp(-12)}}>
         <View
           style={{
             marginHorizontal: wp(4),
           }}>
           <Text
+        
             style={{
               color: 'rgba(214, 11, 82, 1)',
               fontSize: wp(5),
@@ -443,7 +473,17 @@ const styles = StyleSheet.create({
   },
   categoryName: {
     color: '#706F6F',
-    
+  },
+  dropdown: {
+    position: 'absolute',
+    top: hp(10), // Adjust this value to position the dropdown as needed
+    right: wp(2), // Adjust this value to position the dropdown as needed
+    backgroundColor: '#fff',
+    padding: hp(2),
+    borderRadius: wp(2),
+    borderWidth: 1,
+    borderColor: '#ccc',
+    elevation: 5,
   },
 });
 

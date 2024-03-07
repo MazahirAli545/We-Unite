@@ -1,21 +1,31 @@
 //import liraries
-import React, {Component, useState} from 'react';
+import React, {Component, useEffect, useState} from 'react';
 import {View, Text, StyleSheet} from 'react-native';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import RenderHTML from "react-native-render-html";
 import AuthHeader from '../component/AuthHeader';
+import { makeRequest } from '../api/ApiInfo';
 
 // create a component
 const Terms = () => {
-  const [detail, setDetail] = useState([])
+  const [detail, setDetail] = useState([]);
 
-  const getCountry = async () => {
+  useEffect(() => {
+    getTerm();
+  }, []);
+
+  const getTerm = async () => {
     try {
-      const response = await makeRequest('country');
+      const response = await makeRequest('app_details');
 
       if (response) {
         const {Status, Data} = response;
 
         if (Status === true) {
-            setDetail(Data);
+          setDetail(Data);
         }
       }
     } catch (error) {
@@ -25,12 +35,10 @@ const Terms = () => {
 
   return (
     <View style={styles.container}>
-      <AuthHeader title="Terms & Condition" />
+      <AuthHeader title="TERMS & CONDITIONS" />
 
-      <View style={{marginHorizontal: widthPercentageToDP(6)}}>
-        <Text style={{color: '#000'}}>
-          {detail.terms_and_condetions}
-        </Text>
+      <View style={{marginHorizontal: wp(6), flex: 1}}>
+        <RenderHTML source={{html : detail?.terms_and_condetions}} />
       </View>
     </View>
   );

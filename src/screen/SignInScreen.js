@@ -241,13 +241,14 @@ const SignInScreen = props => {
 
             <Text
               style={{
-                fontSize: wp(3.5),
+                fontSize: wp(3.7),
                 fontWeight: '400',
                 color: '#706F6F',
                 marginTop: hp(2),
                 alignSelf: 'center',
                 textAlign: 'center',
                 fontStyle: 'italic',
+                fontFamily: 'Poppins-Italic', 
               }}>
               Enhance your search experience by remaining {'\n'} signed in to
               your account
@@ -323,17 +324,20 @@ const SignInScreen = props => {
                     fontWeight: '500',
                     alignSelf: 'flex-end',
                     marginTop: hp(2),
+                    fontFamily: 'Poppins-Regular',
                   }}>
                   Forgot Password?
                 </Text>
               </TouchableOpacity>
             </View>
 
-            <SubmitButton
-              title="SIGN IN"
-              style={{marginTop: hp(4)}}
-              onPress={handleHome}
-            />
+            
+              <SubmitButton
+                title="SIGN IN"
+                style={{marginTop: hp(4)}}
+                onPress={handleHome}
+              />
+            
 
             <View
               style={{

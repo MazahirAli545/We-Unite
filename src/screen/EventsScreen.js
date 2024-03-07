@@ -311,7 +311,7 @@ const Events = props => {
               </View>
             </View>
 
-            <View
+            {/* <View
               style={{
                 flexDirection: 'row',
                 justifyContent: 'space-between',
@@ -341,7 +341,7 @@ const Events = props => {
                   Add to Calender
                 </Text>
               </TouchableOpacity>
-            </View>
+            </View> */}
           </View>
         </TouchableOpacity>
       </View>

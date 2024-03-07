@@ -35,7 +35,7 @@ const AuthHeader = ({title, backDisable}) => {
 
           <Image
             source={back_button}
-            style={[styles.backIconContainer, {height: hp(2), aspectRatio: 1 / 1}]}
+            style={[styles.backIconContainer, {height: hp(3), aspectRatio: 1 / 1}]}
           />
         </TouchableOpacity>
         {/* <Icon
@@ -58,7 +58,7 @@ const AuthHeader = ({title, backDisable}) => {
         resizeMode="center"
         style={{
           marginTop: hp(1),
-          height: hp(3),
+          height: hp(2.5),
           aspectRatio: 7.5 / 1,
           alignSelf: 'center',
           tintColor: title === 'Profile' ? '#fff' : null

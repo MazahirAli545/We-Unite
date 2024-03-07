@@ -22,7 +22,7 @@ import popularDirectory from '../provider/local_Image_Provider/png/popularDirect
 import {makeRequest} from '../api/ApiInfo';
 
 // create a component
-const PopularEvents = () => {
+const PopularEvents = props => {
   const [popular, setPopular] = useState([
     {
       id: 1,
@@ -98,11 +98,15 @@ const PopularEvents = () => {
     }
   };
 
+  const handleDetails = id => {
+    props.navigation.navigate('EventsDetails', {id});
+  };
+
   const postItem = ({item}) => {
     return (
       <View style={{}}>
         <TouchableOpacity
-          // onPress={handleDetails}
+         onPress={() => handleDetails(item?.id)}
           style={{
             paddingVertical: hp(2.5),
             paddingHorizontal: wp(4),
@@ -181,7 +185,7 @@ const PopularEvents = () => {
               </View>
             </View>
 
-            <View
+            {/* <View
               style={{
                 flexDirection: 'row',
                 justifyContent: 'space-between',
@@ -211,7 +215,7 @@ const PopularEvents = () => {
                   Add to Calender
                 </Text>
               </TouchableOpacity>
-            </View>
+            </View> */}
           </View>
         </TouchableOpacity>
       </View>

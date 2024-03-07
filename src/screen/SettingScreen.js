@@ -87,6 +87,16 @@ const Setting = props => {
     props.navigation.navigate('Profile');
   };
 
+  const handleTerm = () => {
+    props.navigation.navigate('Terms');
+  };
+  const handlePrivacy = () => {
+    props.navigation.navigate('PrivacyPolicy');
+  };
+  const handleAbout = () => {
+    props.navigation.navigate('About');
+  };
+
   // if (profile?.role === '2') {
   //   setIsEnabled(true);
   // }
@@ -278,7 +288,8 @@ const Setting = props => {
               />
             </View>
           </View>
-          <View
+          <TouchableOpacity
+          onPress={handleAbout}
             style={{
               marginHorizontal: wp(3),
               marginBottom: hp(4),
@@ -307,7 +318,7 @@ const Setting = props => {
                 }}
               />
             </View>
-          </View>
+          </TouchableOpacity>
           <View
             style={{
               marginHorizontal: wp(3),
@@ -339,7 +350,8 @@ const Setting = props => {
               />
             </View>
           </View>
-          <View
+          <TouchableOpacity 
+          onPress={handleTerm}
             style={{
               marginHorizontal: wp(3),
               marginBottom: hp(4),
@@ -370,8 +382,9 @@ const Setting = props => {
                 }}
               />
             </View>
-          </View>
-          <View
+          </TouchableOpacity>
+          <TouchableOpacity
+          onPress={handlePrivacy}
             style={{
               marginHorizontal: wp(3),
               marginBottom: hp(2),
@@ -401,7 +414,7 @@ const Setting = props => {
                 }}
               />
             </View>
-          </View>
+          </TouchableOpacity>
 
           <SubmitButton title="Logout" onPress={onLogout} />
         </View>

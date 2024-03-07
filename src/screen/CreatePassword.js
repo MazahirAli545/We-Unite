@@ -107,7 +107,7 @@ const CreatePassword = ({route, navigation}) => {
           flex: 1,
         }}>
         <AppLoader loading={loader} />
-        <AuthHeader title="SET PASSWORD" />
+        <AuthHeader title="SET NEW PASSWORD" />
         <KeyboardAwareScrollView
           keyboardShouldPersistTaps="handled"
           style={{flex: 1}}

@@ -349,12 +349,12 @@ const DirectoryDetails = props => {
           <View
             style={{
               borderWidth: 1,
-              paddingHorizontal: wp(5),
+              paddingHorizontal: wp(3),
               paddingVertical: hp(1),
               marginTop: hp(2),
               borderRadius: wp(100),
               flexDirection: 'row',
-              justifyContent: 'space-around',
+              justifyContent: 'space-between',
               marginVertical: hp(2),
             }}>
             <View>

@@ -123,7 +123,7 @@ const SignInScreen = ({navigation}) => {
                 alignSelf: 'center',
                 textAlign: 'center',
                 letterSpacing: 2,
-                fontFamily: 'Poppins-Regular',
+                fontFamily: 'Poppins-Medium',
               }}>
               ENTER YOUR EMAIL
             </Text>
@@ -159,6 +159,7 @@ const SignInScreen = ({navigation}) => {
                 marginHorizontal: wp(8),
                 fontSize: wp(3.5),
                 color: '#828282',
+                fontFamily: 'Poppins-Regular',
               }}>
               Please check your Inbox, if you are not seeing {'\n'} the email,
               please check your Junk folder.

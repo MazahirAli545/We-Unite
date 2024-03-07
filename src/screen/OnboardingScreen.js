@@ -113,7 +113,6 @@ const Onboarding = props => {
                 color: '#706F6F',
                 fontFamily: 'Poppins-Light',
                 fontWeight: '400',
-                letterSpacing: 1,
               }}>
               Already have an account?
             </Text>

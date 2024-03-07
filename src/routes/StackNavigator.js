@@ -23,7 +23,9 @@ import SettingScreen from '../screen/SettingScreen';
 import DirectoryDetails from '../screen/DirectoryDetails';
 import ChangeToBusinessProfile from '../screen/ChangeToBusinessProfile';
 import Redeem from '../screen/Redeem';
-import eeee from '../screen/eeee';
+import About from "../screen/About";
+import PrivacyPolicy from "../screen/PrivacyPolicy";
+import Terms from "../screen/Terms&Condition";
 
 const LogoutNavigator = () => {
   const Stack = createNativeStackNavigator();
@@ -70,7 +72,9 @@ const LoginNavigator = () => {
         name="ChangeToBusinessProfile"
         component={ChangeToBusinessProfile}
       />
-      <Stack.Screen name="eeee" component={eeee} />
+      <Stack.Screen name="Terms" component={Terms} />
+      <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
+      <Stack.Screen name="About" component={About} />
     </Stack.Navigator>
   );
 };

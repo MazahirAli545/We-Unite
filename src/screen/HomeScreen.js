@@ -181,7 +181,7 @@ const HomeScreen = props => {
             alignSelf: 'center',
           }}>
           <Text style={{color: '#fff', fontSize: wp(4.5), fontWeight: '500'}}>
-            {item.date}
+            {item.new_date}{' '}{item.month}{' '}{item.year}
           </Text>
 
           <Image

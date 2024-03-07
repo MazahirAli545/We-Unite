@@ -94,9 +94,9 @@ const DirectoryDetails = props => {
     }
   };
 
-  // const handleRedeem = () => {
-  //   props.navigation.navigate('Redeem');
-  // };
+  const handleRedeem = () => {
+    props.navigation.navigate('Redeem');
+  };
 
   const renderImage = ({item}) => {
     return (
@@ -369,7 +369,7 @@ const DirectoryDetails = props => {
                 borderRadius: wp(100),
               }}>
               <TouchableOpacity
-                // onPress={handleRedeem}
+                onPress={handleRedeem}
                 style={{
                   alignItems: 'center',
                   flex: 1,

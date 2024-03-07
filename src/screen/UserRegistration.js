@@ -34,7 +34,7 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
 
 //images
-import BackgroundImage_1 from '../provider/local_Image_Provider/png/BackgroundImage_1.png';
+import BackgroundImage_2 from '../provider/local_Image_Provider/png/BackgroundImage_2.png';
 import profilePhoto from '../provider/local_Image_Provider/png/profilePhoto.png';
 import ic_show from '../provider/local_Image_Provider/png/ic_show.png';
 import ic_hide from '../provider/local_Image_Provider/png/ic_hide.png';
@@ -346,12 +346,11 @@ const UserRegistration = props => {
     </View>
   ) : (
     <ImageBackground
-      source={BackgroundImage_1}
+      source={BackgroundImage_2}
       resizeMode="cover"
       style={styles.container}>
       <View
         style={{
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
           flex: 1,
         }}>
         {/* <AppLoader loading={loader} /> */}
@@ -643,11 +642,13 @@ const UserRegistration = props => {
                 marginHorizontal: wp(8),
                 fontSize: wp(3),
                 marginTop: hp(6),
+                letterSpacing: 1,
                 color: '#828282',
+                fontFamily: 'Poppins-Regular',
               }}>
               By Registering, you acknowledge & agree to abide by our{' '}
-              <Text style={{color: '#D60B52'}}>TERMS & CONDITIONS</Text> and{' '}
-              <Text style={{color: '#D60B52'}}>PRIVACY POLICY</Text>
+              <Text style={{color: '#D60B52', fontWeight: '500'}}>TERMS & CONDITIONS</Text> and{' '}
+              <Text style={{color: '#D60B52', fontWeight: '500'}}>PRIVACY POLICY</Text>
             </Text>
 
             <SubmitButton

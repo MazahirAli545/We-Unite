@@ -46,10 +46,10 @@ const SignUpScreen = props => {
           'rgba(255, 255, 255, 0)',
           'rgba(255, 255, 255, 0)',
           'rgba(255, 255, 255, 0.5)',
-          'rgba(255, 255, 255, 1)',
-          'rgba(255, 255, 255, 1)',
-          'rgba(255, 255, 255, 1)',
-          'rgba(255, 255, 255, 1)',
+          'rgba(255, 255, 255, 0.9)',
+          'rgba(255, 255, 255, 0.9)',
+          'rgba(255, 255, 255, 0.9)',
+          'rgba(255, 255, 255, 0.9)',
         ]}
         style={{
           height: '90%',
@@ -67,8 +67,9 @@ const SignUpScreen = props => {
               fontSize: wp(5),
               color: '#6C3082',
               fontWeight: '700',
-              //   marginVertical: hp(2),
+              fontFamily: 'Poppins-Medium',
               alignSelf: 'center',
+              letterSpacing: 1,
             }}>
             WHAT TYPE OF USER ARE YOU?
           </Text>
@@ -91,6 +92,7 @@ const SignUpScreen = props => {
               alignSelf: 'center',
               textAlign: 'center',
               fontStyle: 'italic',
+              fontFamily: 'Poppins-LightItalic',
             }}>
             If you own a business, kindly sign in {'\n'} as the business owner.
           </Text>
@@ -114,11 +116,11 @@ const SignUpScreen = props => {
             style={{
               alignSelf: 'center',
               flexDirection: 'row',
-              marginVertical: hp(4),
+              marginVertical: hp(1),
             }}>
-            <Text style={{fontSize: wp(3), color: '#706F6F'}}>Already have an account?</Text>
+            <Text style={{fontSize: wp(3), color: '#706F6F', fontFamily: 'Poppins-Light'}}>Already have an account?</Text>
             <TouchableOpacity style={{marginLeft: wp(1)}} onPress={handleSignIn}>
-              <Text style={{color: '#D60B52', fontSize: wp(3)}}>SIGN IN</Text>
+              <Text style={{color: '#D60B52', fontSize: wp(3), fontWeight: '700', fontFamily: 'Poppins-Medium'}}>SIGN IN</Text>
             </TouchableOpacity>
           </View>
         </View>

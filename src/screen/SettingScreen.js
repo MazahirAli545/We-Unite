@@ -41,6 +41,7 @@ const Setting = props => {
   const focus = useIsFocused();
 
   const toggleSwitch = () => {
+    handlerole();
     setIsEnabled(previousState => !previousState);
   };
 
@@ -212,6 +213,7 @@ const Setting = props => {
 
           {!isEnabled && (
             <TouchableOpacity
+              onPress={toggleSwitch}
               style={{
                 marginHorizontal: wp(3),
                 marginBottom: hp(4),
@@ -233,23 +235,13 @@ const Setting = props => {
                 </Text>
               </View>
 
-              <TouchableOpacity
-                onPress={handlerole}
-                style={[
-                  styles.switchButton,
-                  {
-                    backgroundColor:
-                      isEnabled === false ? '#D90E55' : '#48BA68',
-                  },
-                ]}>
-                <Switch
-                  trackColor={{false: '#D90E55', true: '#48BA68'}}
-                  thumbColor={isEnabled ? '#f4f3f4' : '#f4f3f4'}
-                  ios_backgroundColor="#3e3e3e"
-                  onValueChange={toggleSwitch}
-                  value={isEnabled}
-                />
-              </TouchableOpacity>
+              <Switch
+                trackColor={{false: '#D90E55', true: '#48BA68'}}
+                thumbColor={isEnabled ? '#f4f3f4' : '#f4f3f4'}
+                ios_backgroundColor="#3e3e3e"
+                onValueChange={toggleSwitch}
+                value={isEnabled}
+              />
             </TouchableOpacity>
           )}
 

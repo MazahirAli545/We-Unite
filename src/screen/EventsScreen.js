@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unstable-nested-components */
 /* eslint-disable react/self-closing-comp */
 /* eslint-disable react-native/no-inline-styles */
 //import liraries
@@ -33,6 +34,7 @@ import FooterComponent from '../component/FooterComponent';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {BASE_URL, makeRequest} from '../api/ApiInfo';
 import ShimmerPlaceholder from 'react-native-shimmer-placeholder';
+import ReactNativeModal from 'react-native-modal';
 
 // import {TextInput} from 'react-native-paper';
 
@@ -44,6 +46,7 @@ const Events = props => {
   const [events, setEvents] = useState([]);
   const [popularEvents, setPopularEvents] = useState([]);
   const [upcomingEvents, setUpcomingEvents] = useState([]);
+  const [country, setCountry] = useState([]);
   const [pastEvents, setPastEvents] = useState([]);
   const [loading, setLoading] = useState(false); // State to manage loading
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
@@ -60,7 +63,27 @@ const Events = props => {
   useEffect(() => {
     getEvent();
     getDetail();
+    getCountry();
   }, []);
+
+  const getCountry = async () => {
+    try {
+      setLoading(true);
+      const response = await makeRequest('country');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setCountry(Data);
+        }
+      }
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      console.log(error.message);
+    }
+  };
 
   const getEvent = async () => {
     try {
@@ -472,6 +495,73 @@ const Events = props => {
                   />
                 )}
               </TouchableOpacity>
+
+              <TouchableOpacity onPress={toggleDropdown}>
+                <Image
+                  source={globe}
+                  style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
+                />
+              </TouchableOpacity>
+
+              {/* Dropdown List Of Country */}
+              <ReactNativeModal
+                onBackButtonPress={() => setIsDropdownVisible(false)}
+                onBackdropPress={() => setIsDropdownVisible(false)}
+                isVisible={isDropdownVisible}>
+                <View
+                  style={{
+                    position: 'absolute',
+                    top: hp(8), // Adjust this value to position the dropdown as needed
+                    right: wp(2), // Adjust this value to position the dropdown as needed
+                    backgroundColor: '#fff',
+                    padding: hp(2),
+                    borderRadius: wp(2),
+                    borderWidth: 1,
+                    borderColor: '#ccc',
+                    elevation: 5,
+                    zIndex: 999,
+                  }}>
+                  <Text
+                    style={{
+                      marginBottom: hp(1),
+                      color: '#555',
+                    }}>
+                    Select Country
+                  </Text>
+
+                  <Text
+                    style={{
+                      color: '#000',
+                      marginLeft: wp(2),
+                      marginVertical: hp(0.5),
+                    }}>
+                    All
+                  </Text>
+
+                  {country.map(item => (
+                    <View
+                      style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        marginVertical: hp(0.5),
+                      }}>
+                      <Image
+                        source={{
+                          uri: item?.image,
+                        }}
+                        style={{
+                          height: hp(3),
+                          width: hp(3),
+                        }}
+                        borderRadius={hp(3)}
+                      />
+                      <Text style={{color: '#000', marginLeft: wp(2)}}>
+                        {item?.name}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+              </ReactNativeModal>
             </View>
           </View>
 
@@ -555,6 +645,17 @@ const Events = props => {
             <FlatList
               data={popularEvents}
               showsHorizontalScrollIndicator={false}
+              ListEmptyComponent={() => (
+                <Text
+                  style={{
+                    color: '#000',
+                    textAlign: 'center',
+                    marginVertical: hp(2),
+                    marginLeft: wp(10),
+                  }}>
+                  No popular events found!
+                </Text>
+              )}
               renderItem={popularItem}
               horizontal={true}
               keyExtractor={item => item?.key}
@@ -653,6 +754,16 @@ const Events = props => {
                 <FlatList
                   data={upcomingEvents}
                   showsVerticalScrollIndicator={false}
+                  ListEmptyComponent={() => (
+                    <Text
+                      style={{
+                        color: '#000',
+                        textAlign: 'center',
+                        marginVertical: hp(2),
+                      }}>
+                      No upcoming events found!
+                    </Text>
+                  )}
                   renderItem={postItem}
                   keyExtractor={item => item?.key}
                   style={{marginBottom: hp(2)}}
@@ -662,6 +773,16 @@ const Events = props => {
               <FlatList
                 data={pastEvents}
                 showsVerticalScrollIndicator={false}
+                ListEmptyComponent={() => (
+                  <Text
+                    style={{
+                      color: '#000',
+                      textAlign: 'center',
+                      marginVertical: hp(2),
+                    }}>
+                    No past events found!
+                  </Text>
+                )}
                 renderItem={postItem}
                 keyExtractor={item => item?.key}
                 style={{marginBottom: hp(2)}}

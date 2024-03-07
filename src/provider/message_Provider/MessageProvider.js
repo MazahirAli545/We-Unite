@@ -6,10 +6,14 @@ class Message {
   password = 'Please Enter Password Minium Character is 6';
   upload_image = 'Please Upload Profile Image';
   empty_businessName = 'Please Enter Your Business Name';
+  empty_business_add = 'Please Enter Your Business Address';
+  empty_business_desc = 'Please Enter Your Business Description';
+  empty_offer = 'Please Enter Your Offer';
   empty_businessImage = 'Please Enter Your Business Image';
   empty_profile = 'Please Enter Your Profile Image';
   select_category = 'Please select business category';
   select_country = 'Please select country';
+  valid_url = 'Please enter a valid URL';
 }
 
 export const MessageProvider = new Message();

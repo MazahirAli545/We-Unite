@@ -60,8 +60,8 @@ const HomeScreen = props => {
   }, [focus]);
 
   useEffect(() => {
-    // getBusinessCategory();
-    // getHome();
+    getBusinessCategory();
+    getHome();
     getCountry();
   }, []);
 

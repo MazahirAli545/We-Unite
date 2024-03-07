@@ -25,6 +25,8 @@ import {useCamera} from 'react-native-camera-hooks';
 import ImageResizer from 'react-native-image-resizer';
 import Modal from 'react-native-modal';
 
+import isUrl from 'is-url';
+
 import {MessageProvider} from '..//provider/message_Provider/MessageProvider';
 import SubmitButton from '../component/SubmitButton';
 import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
@@ -59,6 +61,11 @@ const BusinessRegistration = props => {
     address: false,
     description: false,
     offer: false,
+    facebook: false,
+    instagram: false,
+    tiktok: false,
+    linkedin: false,
+    website: false,
   });
 
   const [inputs, setInputs] = useState({
@@ -73,6 +80,11 @@ const BusinessRegistration = props => {
     address: '',
     description: '',
     offer: '',
+    facebook: '',
+    instagram: '',
+    tiktok: '',
+    linkedin: '',
+    website: '',
   });
 
   const [businessName, setBusinessName] = useState('');
@@ -162,35 +174,35 @@ const BusinessRegistration = props => {
   const handleFacebookChange = text => {
     //  Remove non-alphabetic characters using a regular expression
     // const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
-    // setError({...error, facebook: false});
+    setError({...error, facebook: false});
     setFacebook(text);
   };
 
   const handleInstagramChange = text => {
     //  Remove non-alphabetic characters using a regular expression
     // const text = text.replace(/[^a-zA-Z]/g, ' ');
-    // setError({...error, instagram: false});
+    setError({...error, instagram: false});
     setInstagram(text);
   };
 
   const handleTiktokChange = text => {
     //  Remove non-alphabetic characters using a regular expression
     // const text = text.replace(/[^a-zA-Z]/g, ' ');
-    // setError({...error, tiktok: false});
+    setError({...error, tiktok: false});
     setTiktok(text);
   };
 
   const handleLinkedinChange = text => {
     //  Remove non-alphabetic characters using a regular expression
     // const text = text.replace(/[^a-zA-Z]/g, ' ');
-    // setError({...error, linkedin: false});
+    setError({...error, linkedin: false});
     setLinkedin(text);
   };
 
   const handleWebsiteChange = text => {
     //  Remove non-alphabetic characters using a regular expression
     // const text = text.replace(/[^a-zA-Z]/g, ' ');
-    // setError({...error, website: false});
+    setError({...error, website: false});
     setWebsite(text);
   };
 
@@ -421,7 +433,18 @@ const BusinessRegistration = props => {
     let foundError = false;
 
     for (let key in inputs) {
-      if (!inputs[key]?.toString()?.trim()) {
+      if (
+        key === 'facebook' ||
+        key === 'instagram' ||
+        key === 'linkedin' ||
+        key === 'website' ||
+        key === 'tiktok'
+      ) {
+        if (inputs[key]?.toString()?.trim() && !isUrl(inputs[key])) {
+          newErrors[key] = true;
+          foundError = true;
+        }
+      } else if (!inputs[key]?.toString()?.trim()) {
         newErrors[key] = true;
         foundError = true;
       } else if (key === 'password') {
@@ -837,7 +860,7 @@ const BusinessRegistration = props => {
                   top: 5,
                   marginHorizontal: wp(8),
                 }}>
-                {MessageProvider.empty_name}
+                {MessageProvider.empty_last}
               </Text>
             )}
 
@@ -1039,7 +1062,7 @@ const BusinessRegistration = props => {
                   top: 5,
                   marginHorizontal: wp(8),
                 }}>
-                {MessageProvider.empty_businessName}
+                {MessageProvider.empty_business_add}
               </Text>
             )}
 
@@ -1063,7 +1086,7 @@ const BusinessRegistration = props => {
                   top: 5,
                   marginHorizontal: wp(8),
                 }}>
-                {MessageProvider.empty_businessName}
+                {MessageProvider.empty_business_desc}
               </Text>
             )}
 
@@ -1087,7 +1110,7 @@ const BusinessRegistration = props => {
                   top: 5,
                   marginHorizontal: wp(8),
                 }}>
-                {MessageProvider.empty_businessName}
+                {MessageProvider.empty_offer}
               </Text>
             )}
 
@@ -1103,6 +1126,19 @@ const BusinessRegistration = props => {
               style={styles.inputContainer}
             />
 
+            {error.facebook && (
+              <Text
+                style={{
+                  color: '#D70000',
+                  fontSize: wp(3),
+                  fontWeight: '500',
+                  top: 5,
+                  marginHorizontal: wp(8),
+                }}>
+                {MessageProvider.valid_url}
+              </Text>
+            )}
+
             <TextInput
               placeholder="INSTAGRAM"
               placeholderTextColor="#706F6F"
@@ -1114,6 +1150,18 @@ const BusinessRegistration = props => {
               }}
               style={styles.inputContainer}
             />
+            {error.instagram && (
+              <Text
+                style={{
+                  color: '#D70000',
+                  fontSize: wp(3),
+                  fontWeight: '500',
+                  top: 5,
+                  marginHorizontal: wp(8),
+                }}>
+                {MessageProvider.valid_url}
+              </Text>
+            )}
 
             <TextInput
               placeholder="TIKTOK"
@@ -1126,6 +1174,18 @@ const BusinessRegistration = props => {
               }}
               style={styles.inputContainer}
             />
+            {error.tiktok && (
+              <Text
+                style={{
+                  color: '#D70000',
+                  fontSize: wp(3),
+                  fontWeight: '500',
+                  top: 5,
+                  marginHorizontal: wp(8),
+                }}>
+                {MessageProvider.valid_url}
+              </Text>
+            )}
 
             <TextInput
               placeholder="LINKEDIN"
@@ -1138,6 +1198,18 @@ const BusinessRegistration = props => {
               }}
               style={styles.inputContainer}
             />
+            {error.linkedin && (
+              <Text
+                style={{
+                  color: '#D70000',
+                  fontSize: wp(3),
+                  fontWeight: '500',
+                  top: 5,
+                  marginHorizontal: wp(8),
+                }}>
+                {MessageProvider.valid_url}
+              </Text>
+            )}
 
             <TextInput
               placeholder="WEBSITE URL"
@@ -1150,6 +1222,18 @@ const BusinessRegistration = props => {
               }}
               style={styles.inputContainer}
             />
+            {error.website && (
+              <Text
+                style={{
+                  color: '#D70000',
+                  fontSize: wp(3),
+                  fontWeight: '500',
+                  top: 5,
+                  marginHorizontal: wp(8),
+                }}>
+                {MessageProvider.valid_url}
+              </Text>
+            )}
 
             <SubmitButton
               title="Get Verified"

@@ -47,15 +47,29 @@ const Setting = props => {
 
   useEffect(() => {
     if (focus) {
-      getData(async_keys.user_detail).then(detail => {
-        setProfile(detail);
-        console.log(detail);
-        if (detail?.role === '2') {
-          setIsEnabled(true);
-        }
-      });
+      getDetail();
     }
   }, [focus]);
+
+  const getDetail = async () => {
+    try {
+      const response = await makeRequest('get_profile');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setProfile(Data);
+          console.log(Data);
+          if (Data?.role === '2') {
+            setIsEnabled(true);
+          }
+        }
+      }
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
 
   const onLogout = async () => {
     try {
@@ -84,7 +98,7 @@ const Setting = props => {
   };
 
   const handleProfile = () => {
-    props.navigation.navigate('Profile');
+    props.navigation.navigate('BusinessProfile');
   };
 
   const handleTerm = () => {

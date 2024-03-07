@@ -1,6 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
 //import liraries
-import React, {useEffect, useState} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -36,6 +36,7 @@ import {makeRequest} from '../api/ApiInfo';
 import {useIsFocused} from '@react-navigation/native';
 import {async_keys, getData} from '../api/UserPreference';
 import ReactNativeModal from 'react-native-modal';
+import {CountryContext} from '../provider/Context';
 // import {TextInput} from 'react-native-paper';
 
 // create a component
@@ -51,6 +52,8 @@ const Directory = props => {
   const [directory, setDirectory] = useState([]);
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
 
+  const {selectedCountry, setSelectedCountry} = useContext(CountryContext);
+
   const focus = useIsFocused();
   useEffect(() => {
     if (focus) {
@@ -61,7 +64,12 @@ const Directory = props => {
   }, [focus]);
 
   useEffect(() => {
-    getDirectory();
+    if (focus) {
+      getDirectory();
+    }
+  }, [selectedCountry?.id]);
+
+  useEffect(() => {
     getBusinessCategory();
     getCountry();
   }, []);
@@ -71,14 +79,18 @@ const Directory = props => {
       setLoading(true);
       const response = await makeRequest('directory');
 
-      console.log(response.Data.filter(item => item?.Is_featured === 'on'));
-
       if (response) {
         const {Status, Data} = response;
 
         if (Status === true) {
           setPopular(Data.filter(item => item?.Is_featured === 'on'));
-          setDirectory(Data);
+          setDirectory(
+            selectedCountry?.id
+              ? Data.filter(
+                  item => item.country === selectedCountry.id?.toString(),
+                )
+              : Data,
+          );
         }
       }
 
@@ -383,7 +395,10 @@ const Directory = props => {
 
             <TouchableOpacity onPress={toggleDropdown}>
               <Image
-                source={globe}
+                borderRadius={wp(100)}
+                source={
+                  selectedCountry?.image ? {uri: selectedCountry?.image} : globe
+                }
                 style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
               />
             </TouchableOpacity>
@@ -415,6 +430,10 @@ const Directory = props => {
                 </Text>
 
                 <Text
+                  onPress={() => {
+                    setSelectedCountry({});
+                    setIsDropdownVisible(false);
+                  }}
                   style={{
                     color: '#000',
                     marginLeft: wp(2),
@@ -424,7 +443,11 @@ const Directory = props => {
                 </Text>
 
                 {country.map(item => (
-                  <View
+                  <TouchableOpacity
+                    onPress={() => {
+                      setSelectedCountry(item);
+                      setIsDropdownVisible(false);
+                    }}
                     style={{
                       flexDirection: 'row',
                       alignItems: 'center',
@@ -443,7 +466,7 @@ const Directory = props => {
                     <Text style={{color: '#000', marginLeft: wp(2)}}>
                       {item?.name}
                     </Text>
-                  </View>
+                  </TouchableOpacity>
                 ))}
               </View>
             </ReactNativeModal>

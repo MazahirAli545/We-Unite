@@ -2,7 +2,7 @@
 /* eslint-disable react/self-closing-comp */
 /* eslint-disable react-native/no-inline-styles */
 //import liraries
-import React, {useEffect, useState} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -35,6 +35,8 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import {BASE_URL, makeRequest} from '../api/ApiInfo';
 import ShimmerPlaceholder from 'react-native-shimmer-placeholder';
 import ReactNativeModal from 'react-native-modal';
+import {CountryContext} from '../provider/Context';
+import {useIsFocused} from '@react-navigation/native';
 
 // import {TextInput} from 'react-native-paper';
 
@@ -51,6 +53,10 @@ const Events = props => {
   const [loading, setLoading] = useState(false); // State to manage loading
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
 
+  const {selectedCountry, setSelectedCountry} = useContext(CountryContext);
+
+  const focus = useIsFocused();
+
   //   Tab Functionality
   const handleChangeTab = () => {
     setSelectedTab(1);
@@ -61,7 +67,12 @@ const Events = props => {
   };
 
   useEffect(() => {
-    getEvent();
+    if (focus) {
+      getEvent();
+    }
+  }, [selectedCountry?.id]);
+
+  useEffect(() => {
     getDetail();
     getCountry();
   }, []);
@@ -94,20 +105,26 @@ const Events = props => {
         const {Status, Data} = response;
 
         if (Status === true) {
-          setEvents(Data);
+          const data = selectedCountry?.id
+            ? Data.filter(
+                item => item.country === selectedCountry.id?.toString(),
+              )
+            : Data;
+
+          setEvents(data);
           setPopularEvents(
-            Data.filter(
+            data.filter(
               item =>
                 item?.status === 'on' && item?.event_status === 'Upcoming',
             ),
           );
           setUpcomingEvents(
-            Data.filter(
+            data.filter(
               item =>
                 item?.event_status === 'Upcoming' && item?.status === 'off',
             ),
           );
-          setPastEvents(Data.filter(item => item?.event_status === 'Past'));
+          setPastEvents(data.filter(item => item?.event_status === 'Past'));
         }
       }
 
@@ -499,7 +516,12 @@ const Events = props => {
 
               <TouchableOpacity onPress={toggleDropdown}>
                 <Image
-                  source={globe}
+                  borderRadius={wp(100)}
+                  source={
+                    selectedCountry?.image
+                      ? {uri: selectedCountry?.image}
+                      : globe
+                  }
                   style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
                 />
               </TouchableOpacity>
@@ -531,6 +553,10 @@ const Events = props => {
                   </Text>
 
                   <Text
+                    onPress={() => {
+                      setSelectedCountry({});
+                      setIsDropdownVisible(false);
+                    }}
                     style={{
                       color: '#000',
                       marginLeft: wp(2),
@@ -540,7 +566,11 @@ const Events = props => {
                   </Text>
 
                   {country.map(item => (
-                    <View
+                    <TouchableOpacity
+                      onPress={() => {
+                        setSelectedCountry(item);
+                        setIsDropdownVisible(false);
+                      }}
                       style={{
                         flexDirection: 'row',
                         alignItems: 'center',
@@ -559,7 +589,7 @@ const Events = props => {
                       <Text style={{color: '#000', marginLeft: wp(2)}}>
                         {item?.name}
                       </Text>
-                    </View>
+                    </TouchableOpacity>
                   ))}
                 </View>
               </ReactNativeModal>

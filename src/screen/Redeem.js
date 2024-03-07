@@ -17,7 +17,7 @@ import LinearGradient from 'react-native-linear-gradient';
 //images
 import profileBackground from '../provider/local_Image_Provider/png/profileBackground.png';
 import businessProfile from '../provider/local_Image_Provider/png/businessProfile.png';
-import logo from '../provider/local_Image_Provider/png/logo.png';
+import redeem from '../provider/local_Image_Provider/png/redeem.png';
 
 import SubmitButton from '../component/SubmitButton';
 import AuthHeader from '../component/AuthHeader';
@@ -48,7 +48,56 @@ const RedeemScreen = props => {
         }}>
         Redeem
       </Text>
-      
+      <View style={{justifyContent: 'center', flex: 1}}>
+        <View
+          style={{
+            justifyContent: 'center',
+            backgroundColor: '#F9F9F9',
+            marginHorizontal: wp(15),
+            // borderWidth: 1,
+            elevation: 5,
+            padding: hp(3),
+            borderRadius: wp(4)
+          }}>
+          <View style={{alignItems: 'center'}}>
+            <Image
+              source={redeem}
+              style={{height: hp(25), width: hp(35), alignSelf: 'center'}}
+            />
+            <Text
+            style={{
+              color: '#D90E55',
+              fontSize: wp(6),
+              marginTop: wp(12),
+              fontWeight: '500',
+              fontFamily: 'Lobster-Regular'
+            }}>
+              Business Name
+              {/* {Events?.name} */}
+          </Text>
+            <Text
+            style={{
+              color: '#D90E55',
+              fontSize: wp(4),
+              marginTop: wp(2),
+            
+            }}>
+              20% Off Clothing in store
+              {/* {Events?.name} */}
+          </Text>
+            <Text
+            style={{
+              color: '#6C3082',
+              fontSize: wp(4),
+              marginTop: wp(2),
+              fontWeight: '500',
+            }}>
+              ABCD1111111020DFE
+              {/* {Events?.name} */}
+          </Text>
+          </View>
+        </View>
+      </View>
     </ImageBackground>
   );
 };

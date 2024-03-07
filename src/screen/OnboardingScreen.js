@@ -28,7 +28,7 @@ const Onboarding = props => {
 
   const handleSignIn = () => {
     props.navigation.navigate('SignIn');
-  }
+  };
 
   return (
     <ImageBackground
@@ -40,11 +40,11 @@ const Onboarding = props => {
           'rgba(255, 255, 255, 0)',
           'rgba(255, 255, 255, 0)',
           'rgba(255, 255, 255, 0.5)',
-          'rgba(255, 255, 255, 1)',
-          'rgba(255, 255, 255, 1)',
-          'rgba(255, 255, 255, 1)',
-          'rgba(255, 255, 255, 1)',
-          'rgba(255, 255, 255, 1)',
+          'rgba(255, 255, 255, 0.9)',
+          'rgba(255, 255, 255, 0.9)',
+          'rgba(255, 255, 255, 0.9)',
+          'rgba(255, 255, 255, 0.9)',
+          'rgba(255, 255, 255, 0.9)',
         ]}
         style={{
           height: '90%',
@@ -73,8 +73,10 @@ const Onboarding = props => {
               letterSpacing: wp(3),
               color: '#6C3082',
               fontWeight: '700',
-              marginVertical: hp(2),
+              // marginVertical: hp(2),
               alignSelf: 'center',
+              marginBottom: hp(6),
+              fontFamily: 'Poppins-Medium',
             }}>
             WELCOME
           </Text>
@@ -86,14 +88,14 @@ const Onboarding = props => {
               marginVertical: hp(1),
               alignSelf: 'center',
               fontStyle: 'italic',
+              fontFamily: 'Poppins-LightItalic',
             }}>
             Where Networking Starts For Women.
           </Text>
 
           <SubmitButton
             title="GET STARTED"
-              onPress={handleStarted
-          }
+            onPress={handleStarted}
             style={{
               marginTop: hp(3),
             }}
@@ -103,11 +105,30 @@ const Onboarding = props => {
             style={{
               alignSelf: 'center',
               flexDirection: 'row',
-              marginVertical: hp(4),
+              marginVertical: hp(1),
             }}>
-            <Text style={{fontSize: wp(3), color: '#706F6F'}}>Already have an account?</Text>
-            <TouchableOpacity style={{marginLeft: wp(1)}} onPress={handleSignIn}>
-              <Text style={{color: '#D60B52', fontSize: wp(3)}}>SIGN IN</Text>
+            <Text
+              style={{
+                fontSize: wp(3),
+                color: '#706F6F',
+                fontFamily: 'Poppins-Light',
+                fontWeight: '400',
+                letterSpacing: 1,
+              }}>
+              Already have an account?
+            </Text>
+            <TouchableOpacity
+              style={{marginLeft: wp(1)}}
+              onPress={handleSignIn}>
+              <Text
+                style={{
+                  color: '#D60B52',
+                  fontSize: wp(3),
+                  fontWeight: '700',
+                  fontFamily: 'Poppins-Medium',
+                }}>
+                SIGN IN
+              </Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -121,7 +142,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     height: '100%',
-    flexDirection: 'column-reverse'
+    flexDirection: 'column-reverse',
   },
 });
 

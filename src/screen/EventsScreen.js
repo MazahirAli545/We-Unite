@@ -150,7 +150,7 @@ const Events = props => {
   const popularItem = ({item}) => {
     return (
       <TouchableOpacity
-        onPress={handleDetails}
+        onPress={() => handleDetails(item?.id)}
         activeOpacity={0.5}
         style={{marginHorizontal: hp(2), marginBottom: hp(9)}}>
         <Image
@@ -238,7 +238,8 @@ const Events = props => {
     return (
       <View style={{marginHorizontal: hp(2)}}>
         <TouchableOpacity
-          onPress={handleDetails}
+          onPress={() => handleDetails(item?.id)}
+          // onPress={() => alert('coming')}
           style={{
             paddingVertical: hp(2.5),
             paddingHorizontal: wp(4),
@@ -347,8 +348,8 @@ const Events = props => {
     );
   };
 
-  const handleDetails = ({item}) => {
-    props.navigation.navigate('EventsDetails', item);
+  const handleDetails = id => {
+    props.navigation.navigate('EventsDetails', {id});
   };
 
   const handleUpcoming = () => {

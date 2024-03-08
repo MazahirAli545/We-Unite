@@ -31,12 +31,16 @@ import changeRoleIcon from '../provider/local_Image_Provider/png/changeRoleIcon.
 import notificationIcon from '../provider/local_Image_Provider/png/notificationIcon.png';
 
 import {useIsFocused} from '@react-navigation/native';
+import ShimmerPlaceholder from 'react-native-shimmer-placeholder';
+import {FlatList} from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
 
 // create a component
 const Setting = props => {
   const {setMainRoute} = useContext(AuthContext);
   const [profile, setProfile] = useState([]);
   const [isEnabled, setIsEnabled] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const focus = useIsFocused();
 
@@ -53,6 +57,7 @@ const Setting = props => {
 
   const getDetail = async () => {
     try {
+      setLoading(true);
       const response = await makeRequest('get_profile');
 
       if (response) {
@@ -64,8 +69,10 @@ const Setting = props => {
           if (Data?.role === '2') {
             setIsEnabled(true);
           }
+          setLoading(false);
         }
       }
+      setLoading(false);
     } catch (error) {
       console.log(error.message);
     }
@@ -125,7 +132,91 @@ const Setting = props => {
   //     null
   //   }
 
-  return (
+  return loading ? (
+    <View style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>
+      <ShimmerPlaceholder
+        LinearGradient={LinearGradient}
+        style={{
+          width: '100%',
+          height: hp(5),
+          marginBottom: hp(5),
+          alignSelf: 'center',
+        }}
+        autoRun={true}
+        visible={false}
+      />
+      <View style={{flexDirection: 'row'}}>
+        <View>
+          <ShimmerPlaceholder
+            LinearGradient={LinearGradient}
+            style={{
+              aspectRatio: 1 / 1,
+              height: hp(15),
+              borderRadius: wp(100),
+              marginBottom: hp(2),
+            }}
+            autoRun={true}
+            visible={false}
+          />
+        </View>
+        <View style={{justifyContent: 'center', marginLeft: wp(2)}}>
+          <ShimmerPlaceholder
+            LinearGradient={LinearGradient}
+            style={{
+              width: '40%',
+              height: hp(5),
+            }}
+            autoRun={true}
+            visible={false}
+          />
+          <ShimmerPlaceholder
+            LinearGradient={LinearGradient}
+            style={{
+              width: '40%',
+              height: hp(5),
+              marginTop: hp(2),
+            }}
+            autoRun={true}
+            visible={false}
+          />
+        </View>
+      </View>
+
+      <FlatList
+        data={[1, 2, 3, 4]}
+        showsVerticalScrollIndicator={false}
+        renderItem={() => (
+          <View style={{marginVertical: hp(2)}}>
+            <ShimmerPlaceholder
+              LinearGradient={LinearGradient}
+              style={{
+                height: hp(7),
+                width: wp(90),
+                marginBottom: hp(1),
+                borderRadius: wp(4),
+              }}
+              autoRun={true}
+              visible={false}
+            />
+          </View>
+        )}
+        keyExtractor={(_, index) => index.toString()}
+      />
+
+      <ShimmerPlaceholder
+        LinearGradient={LinearGradient}
+        style={{
+          width: '50%',
+          height: hp(10),
+          marginVertical: hp(3),
+          alignSelf: 'center',
+          borderRadius: wp(100),
+        }}
+        autoRun={true}
+        visible={false}
+      />
+    </View>
+  ) : (
     <View style={styles.container}>
       <AuthHeader title="Settings" />
       <ScrollView
@@ -166,8 +257,9 @@ const Setting = props => {
                 fontSize: wp(4),
                 marginTop: hp(0.5),
                 fontStyle: 'italic',
+                fontFamily: 'Poppins-Italic',
               }}>
-              {profile?.address}
+              {profile?.role === '3' ? profile.email : profile.business_name}
             </Text>
           </View>
         </View>
@@ -303,7 +395,7 @@ const Setting = props => {
             </View>
           </View>
           <TouchableOpacity
-          onPress={handleAbout}
+            onPress={handleAbout}
             style={{
               marginHorizontal: wp(3),
               marginBottom: hp(4),
@@ -364,8 +456,8 @@ const Setting = props => {
               />
             </View>
           </View>
-          <TouchableOpacity 
-          onPress={handleTerm}
+          <TouchableOpacity
+            onPress={handleTerm}
             style={{
               marginHorizontal: wp(3),
               marginBottom: hp(4),
@@ -398,7 +490,7 @@ const Setting = props => {
             </View>
           </TouchableOpacity>
           <TouchableOpacity
-          onPress={handlePrivacy}
+            onPress={handlePrivacy}
             style={{
               marginHorizontal: wp(3),
               marginBottom: hp(2),

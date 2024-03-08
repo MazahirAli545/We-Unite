@@ -7,6 +7,7 @@ import {
 } from 'react-native-responsive-screen';
 import AuthHeader from '../component/AuthHeader';
 import RenderHTML from 'react-native-render-html';
+import { makeRequest } from '../api/ApiInfo';
 
 // create a component
 const Privacy = () => {

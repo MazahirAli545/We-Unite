@@ -37,7 +37,7 @@ import {Dropdown} from 'react-native-element-dropdown';
 import {useIsFocused} from '@react-navigation/native';
 import {async_keys, getData} from '../api/UserPreference';
 import ReactNativeModal from 'react-native-modal';
-import {CountryContext} from '../provider/Context';
+import {CategoryContext, CountryContext} from '../provider/Context';
 
 // create a component
 const HomeScreen = props => {
@@ -45,13 +45,11 @@ const HomeScreen = props => {
   const [post, setpost] = useState([]);
   const [country, setCountry] = useState([]);
   const [profile, setProfile] = useState([]);
-  const [globeDrop, setglobeDrop] = useState([]);
-  const [selectedglobeDrop, setSelectedglobeDrop] = useState('');
   const [loading, setLoading] = useState(true); // State to manage loading
-  const [selectedCategory, setSelectedCategory] = useState(null);
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
 
   const {selectedCountry, setSelectedCountry} = useContext(CountryContext);
+  const {selectedCategory, setSelectedCategory} = useContext(CategoryContext);
 
   const focus = useIsFocused();
   useEffect(() => {
@@ -136,7 +134,10 @@ const HomeScreen = props => {
           colors={['#F1E8ED', '#FBE7EE']}
           style={{borderRadius: wp(6)}}>
           <TouchableOpacity
-            onPress={() => setSelectedCategory(item)}
+            onPress={() => {
+              setSelectedCategory(item);
+              handleDirectory();
+            }}
             style={[
               styles.categoryContainer,
               selectedCategory === item && {backgroundColor: 'purple'},
@@ -184,7 +185,7 @@ const HomeScreen = props => {
             alignSelf: 'center',
           }}>
           <Text style={{color: '#fff', fontSize: wp(4.5), fontWeight: '500'}}>
-            {item.new_date}{' '}{item.month}{' '}{item.year}
+            {item.new_date} {item.month} {item.year}
           </Text>
 
           <Image
@@ -214,41 +215,12 @@ const HomeScreen = props => {
     );
   };
 
-  const dropdown = () => {
-    <View>
-      <Dropdown
-        // mode="auto"
-        style={[
-          styles.dropdown,
-          {
-            borderWidth: 1,
-            borderColor: '#D0D0D0',
-            borderRadius: wp(100),
-            marginHorizontal: wp(8),
-            marginTop: hp(2),
-            paddingHorizontal: wp(5),
-            paddingVertical: hp(1),
-            color: '#000',
-          },
-          // isFocus && {borderColor: 'blue'},
-        ]}
-        itemTextStyle={{color: '#000'}}
-        placeholderStyle={styles.placeholderStyle}
-        selectedTextStyle={styles.selectedTextStyle}
-        inputSearchStyle={styles.inputSearchStyle}
-        iconStyle={styles.iconStyle}
-        data={globeDrop}
-        maxHeight={300}
-        labelField="name"
-        valueField="name"
-        placeholder="BUSINESS CATEGORY"
-        value={selectedglobeDrop}
-      />
-    </View>;
-  };
-
   const toggleDropdown = () => {
     setIsDropdownVisible(!isDropdownVisible);
+  };
+
+  const handleDirectory = () => {
+    props.navigation.navigate('Directory');
   };
 
   return loading ? (
@@ -591,7 +563,6 @@ const styles = StyleSheet.create({
     height: hp(4),
     width: hp(4),
     alignSelf: 'center',
-    tintColor: '#706F6F',
     marginBottom: hp(4),
   },
   categoryName: {

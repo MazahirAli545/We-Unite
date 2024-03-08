@@ -172,7 +172,13 @@ const Directory = props => {
           colors={['#F1E8ED', '#FBE7EE']}
           style={{borderRadius: wp(6)}}>
           <TouchableOpacity
-            onPress={() => setSelectedCategory(item)}
+            onPress={() => {
+              if (selectedCategory?.id === item.id) {
+                setSelectedCategory({});
+              } else {
+                setSelectedCategory(item);
+              }
+            }}
             style={[
               styles.categoryContainer,
               selectedCategory?.id === item.id && {backgroundColor: 'purple'},

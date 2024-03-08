@@ -962,8 +962,8 @@ const BusinessRegistration = props => {
               // onFocus={() => setIsFocus(true)}
               // onBlur={() => setIsFocus(false)}
               onChange={item => {
-                handleInputs('selectedCategory', item.name);
-                setSelectedCategory(item.name);
+                handleInputs('selectedCategory', item.id);
+                setSelectedCategory(item.id);
                 // setIsFocus(false);
               }}
             />

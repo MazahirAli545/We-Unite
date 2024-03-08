@@ -1,8 +1,10 @@
 import {async_keys, getData} from '../api/UserPreference';
 
-// Base URL
 // export const BASE_URL = 'https://selgatek.com/weunite/weunite/api/';
-export const BASE_URL = 'https://staging.premad.in/weunite/api/';
+
+// Base URL
+export const BASE_URL = 'https://13198102.com/api/';
+// export const BASE_URL = 'https://staging.premad.in/weunite/api/';
 
 // Methods
 export const makeRequest = async (api, params = null, post = false) => {

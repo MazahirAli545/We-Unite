@@ -213,40 +213,7 @@ const HomeScreen = props => {
       </ImageBackground>
     );
   };
-
-  const dropdown = () => {
-    <View>
-      <Dropdown
-        // mode="auto"
-        style={[
-          styles.dropdown,
-          {
-            borderWidth: 1,
-            borderColor: '#D0D0D0',
-            borderRadius: wp(100),
-            marginHorizontal: wp(8),
-            marginTop: hp(2),
-            paddingHorizontal: wp(5),
-            paddingVertical: hp(1),
-            color: '#000',
-          },
-          // isFocus && {borderColor: 'blue'},
-        ]}
-        itemTextStyle={{color: '#000'}}
-        placeholderStyle={styles.placeholderStyle}
-        selectedTextStyle={styles.selectedTextStyle}
-        inputSearchStyle={styles.inputSearchStyle}
-        iconStyle={styles.iconStyle}
-        data={globeDrop}
-        maxHeight={300}
-        labelField="name"
-        valueField="name"
-        placeholder="BUSINESS CATEGORY"
-        value={selectedglobeDrop}
-      />
-    </View>;
-  };
-
+  
   const toggleDropdown = () => {
     setIsDropdownVisible(!isDropdownVisible);
   };

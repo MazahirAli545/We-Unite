@@ -9,6 +9,7 @@ import {
   Image,
   FlatList,
   ScrollView,
+  Linking,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -69,6 +70,7 @@ const DirectoryDetails = props => {
       ],
     },
   ]);
+  console.log('detail', directory);
 
   useEffect(() => {
     getDirectory();
@@ -94,8 +96,8 @@ const DirectoryDetails = props => {
     }
   };
 
-  const handleRedeem = () => {
-    props.navigation.navigate('Redeem');
+  const handleRedeem = directory => {
+    props.navigation.navigate('Redeem', {directory});
   };
 
   const renderImage = ({item}) => {
@@ -116,6 +118,66 @@ const DirectoryDetails = props => {
         />
       </View>
     );
+  };
+
+  
+  const handleWebsite = () => {
+    const websiteURL = directory?.website;
+    if (websiteURL) {
+      Linking.openURL(websiteURL);
+    } else {
+      alert('Website URL is not provided.');
+      console.log('Website URL is not provided.');
+    }
+  };
+
+  const handleEmail = () => {
+    const recipientEmail = directory?.email;
+    if (recipientEmail) {
+      Linking.openURL(`mailto:${recipientEmail}`);
+    } else {
+      alert('Email is not Provided.')
+    }
+  };
+
+  const handleFacebook = () => {
+    const facebookURL = directory?.facebook;
+    if (facebookURL) {
+      Linking.openURL(facebookURL);
+    } else {
+      alert('Facebook is not provided.');
+      console.log('Facebook is not provided.');
+    }
+  };
+
+  const handleInsta = () => {
+    const instagramURL = directory?.instagram;
+    if (instagramURL) {
+      Linking.openURL(instagramURL);
+    } else {
+      alert('Instagram is not provided.');
+      console.log('Instagram is not provided.');
+    }
+  };
+
+  const handleLinkedin = () => {
+    const linkedInURL = directory?.linkedIn;
+    if (linkedInURL) {
+      Linking.openURL(linkedInURL);
+    } else {
+      alert('LinkedIn is not provided.');
+      console.log('LinkedIn is not provided.');
+    }
+  };
+
+  const handleTiktok = () => {
+    const tiktokURL = directory?.tiktok;
+    if (tiktokURL) {
+      Linking.openURL(tiktokURL);
+    } else {
+      alert('Tiktok is not provided.');
+      console.log('Tiktok is not provided.');
+    }
   };
 
   return loading ? (
@@ -215,9 +277,9 @@ const DirectoryDetails = props => {
             style={{
               paddingVertical: hp(3),
               flexDirection: 'row',
-              marginHorizontal: wp(6),
             }}>
             <TouchableOpacity
+              onPress={handleWebsite}
               style={{
                 paddingVertical: hp(2),
                 backgroundColor: '#fff',
@@ -228,9 +290,7 @@ const DirectoryDetails = props => {
                 borderColor: '#6C3082',
                 borderWidth: 1,
                 marginRight: hp(2),
-              }}
-              // onPress={handleChangeTab}
-            >
+              }}>
               <Text
                 style={[
                   styles.tabText,
@@ -241,13 +301,13 @@ const DirectoryDetails = props => {
                     textTransform: 'uppercase',
                     fontSize: wp(3.5),
                   },
-                  // selectedTab === 1 && {fontWeight: '900'},
                 ]}>
                 website
               </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
+              onPress={handleEmail}
               style={{
                 backgroundColor: '#fff',
                 flex: 1,
@@ -257,9 +317,7 @@ const DirectoryDetails = props => {
                 borderRadius: wp(100),
                 borderColor: '#6C3082',
                 borderWidth: 1,
-              }}
-              // onPress={handleChangeTab2}
-            >
+              }}>
               <Text
                 style={[
                   styles.tabText,
@@ -270,7 +328,6 @@ const DirectoryDetails = props => {
                     textTransform: 'uppercase',
                     fontSize: wp(3.5),
                   },
-                  // selectedTab === 2 && {fontWeight: '900'},
                 ]}>
                 Email
               </Text>
@@ -285,7 +342,6 @@ const DirectoryDetails = props => {
               letterSpacing: 1,
               fontFamily: 'Lobster-Regular',
             }}>
-            {/* Eliana */}
             {directory?.posted_by}
           </Text>
 
@@ -332,16 +388,16 @@ const DirectoryDetails = props => {
               justifyContent: 'space-around',
               width: '70%',
             }}>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={handleFacebook}>
               <Image source={Facebook} style={{height: hp(6), width: hp(6)}} />
             </TouchableOpacity>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={handleInsta}>
               <Image source={Instagram} style={{height: hp(6), width: hp(6)}} />
             </TouchableOpacity>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={handleLinkedin}>
               <Image source={Linkedin} style={{height: hp(6), width: hp(6)}} />
             </TouchableOpacity>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={handleTiktok}>
               <Image source={TikTok} style={{height: hp(6), width: hp(6)}} />
             </TouchableOpacity>
           </View>
@@ -359,7 +415,9 @@ const DirectoryDetails = props => {
             }}>
             <View>
               <Text style={{color: '#6C3082'}}>WE OFFER YOU:</Text>
-              <Text>{directory?.Offer}</Text>
+              <Text>
+                {/* {directory?.Offer}  */}
+              {directory?.Offer.length > 20 ? directory?.Offer.slice(0, 20) + '...' : directory?.Offer}</Text>
             </View>
             <LinearGradient
               start={{x: 0, y: 0}}
@@ -369,7 +427,7 @@ const DirectoryDetails = props => {
                 borderRadius: wp(100),
               }}>
               <TouchableOpacity
-                onPress={handleRedeem}
+                onPress={() => handleRedeem(directory)}
                 style={{
                   alignItems: 'center',
                   flex: 1,

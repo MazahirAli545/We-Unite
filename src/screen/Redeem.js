@@ -6,7 +6,6 @@ import {
   StyleSheet,
   ImageBackground,
   Image,
-  TouchableOpacity,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -16,22 +15,63 @@ import LinearGradient from 'react-native-linear-gradient';
 
 //images
 import profileBackground from '../provider/local_Image_Provider/png/profileBackground.png';
-import businessProfile from '../provider/local_Image_Provider/png/businessProfile.png';
 import redeem from '../provider/local_Image_Provider/png/redeem.png';
 
-import SubmitButton from '../component/SubmitButton';
 import AuthHeader from '../component/AuthHeader';
 import {makeRequest} from '../api/ApiInfo';
+import ShimmerPlaceholder from 'react-native-shimmer-placeholder';
 
 // create a component
 const RedeemScreen = props => {
-  const [profile, setProfile] = useState([]);
+  const [code, setode] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  // const handleEdit = () => {
-  //   props.navigation.navigate('EditUserProfile');
-  // };
+  const directory = props.route?.params?.directory;
+  console.log('name', directory);
 
-  return (
+  useEffect(() => {
+    getCode();
+  }, []);
+
+  const getCode = async() => {
+    try {
+      setLoading(true);
+      const response = await makeRequest('genrate_code');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setode(Data);
+        }
+      }
+
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      console.log(error.message);
+    }
+  }
+
+  return loading ? (
+    <View style={{marginHorizontal: wp(4), marginVertical: hp(2), flex: 1}}>
+      <ShimmerPlaceholder
+        LinearGradient={LinearGradient}
+        style={{width: '100%', height: hp(5), marginVertical: hp(2)}}
+        autoRun={true}
+        visible={false}
+      />
+      
+      <View style={{justifyContent: 'center', flex: 1, alignItems: 'center'}}>
+      <ShimmerPlaceholder
+        LinearGradient={LinearGradient}
+        style={{width: '80%', height: hp(50), marginVertical: hp(2), borderRadius: wp(4)}}
+        autoRun={true}
+        visible={false}
+      /> 
+      </View>
+    </View>
+  ) : (
     <ImageBackground
       source={profileBackground}
       resizeMode="cover"
@@ -54,10 +94,9 @@ const RedeemScreen = props => {
             justifyContent: 'center',
             backgroundColor: '#F9F9F9',
             marginHorizontal: wp(15),
-            // borderWidth: 1,
             elevation: 5,
             padding: hp(3),
-            borderRadius: wp(4)
+            borderRadius: wp(4),
           }}>
           <View style={{alignItems: 'center'}}>
             <Image
@@ -65,36 +104,34 @@ const RedeemScreen = props => {
               style={{height: hp(25), width: hp(35), alignSelf: 'center'}}
             />
             <Text
-            style={{
-              color: '#D90E55',
-              fontSize: wp(6),
-              marginTop: wp(12),
-              fontWeight: '500',
-              fontFamily: 'Lobster-Regular'
-            }}>
-              Business Name
-              {/* {Events?.name} */}
-          </Text>
+              style={{
+                color: '#D90E55',
+                fontSize: wp(6),
+                marginTop: wp(12),
+                fontWeight: '500',
+                fontFamily: 'Lobster-Regular',
+                textAlign: 'center'
+              }}>
+              {directory?.title}
+            </Text>
             <Text
-            style={{
-              color: '#D90E55',
-              fontSize: wp(4),
-              marginTop: wp(2),
-            
-            }}>
-              20% Off Clothing in store
-              {/* {Events?.name} */}
-          </Text>
+              style={{
+                color: '#D90E55',
+                fontSize: wp(4),
+                marginTop: wp(2),
+                textAlign: 'center'
+              }}>
+              {directory?.Offer}
+            </Text>
             <Text
-            style={{
-              color: '#6C3082',
-              fontSize: wp(4),
-              marginTop: wp(2),
-              fontWeight: '500',
-            }}>
-              ABCD1111111020DFE
-              {/* {Events?.name} */}
-          </Text>
+              style={{
+                color: '#6C3082',
+                fontSize: wp(4),
+                marginTop: wp(3),
+                fontWeight: '500',
+              }}>
+              {code}
+            </Text>
           </View>
         </View>
       </View>

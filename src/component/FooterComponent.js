@@ -154,8 +154,8 @@ const styles = StyleSheet.create({
   },
   iconStyle: {
     height: hp(3),
-    aspectRatio: 1 / 1,
-    
+    // aspectRatio: 1 / 1,
+    width: hp(2.5)
   },
   footerText: {
     fontSize: wp(3.5),

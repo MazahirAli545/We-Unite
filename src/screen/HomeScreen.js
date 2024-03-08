@@ -135,7 +135,11 @@ const HomeScreen = props => {
           style={{borderRadius: wp(6)}}>
           <TouchableOpacity
             onPress={() => {
-              setSelectedCategory(item);
+              if (selectedCategory?.id === item.id) {
+                setSelectedCategory({});
+              } else {
+                setSelectedCategory(item);
+              }
               handleDirectory();
             }}
             style={[

@@ -67,7 +67,7 @@ const Directory = props => {
     if (focus) {
       getDirectory();
     }
-  }, [selectedCountry?.id ,  selectedCategory?.id]);
+  }, [selectedCountry?.id, selectedCategory?.id]);
 
   useEffect(() => {
     getBusinessCategory();
@@ -82,32 +82,28 @@ const Directory = props => {
       if (response) {
         const {Status, Data} = response;
 
-        
         if (Status === true) {
           let data = [...Data];
           setPopular(Data.filter(item => item?.Is_featured === 'on'));
-          if(selectedCountry?.id && selectedCategory?.id) {
-           data = Data.filter(
-              item => {
-                item.country === selectedCountry.id?.toString() &&
-                item.cetogry === selectedCategory.id?.toString()}
-            )
-          } else if (selectedCountry?.id)  {
-            data = Data.filter(item => item.country === selectedCountry.id?.toString())
-          } else if(selectedCategory?.id){
-             data = Data.filter(item => item.cetogry === selectedCategory.id?.toString());
+          if (selectedCountry?.id && selectedCategory?.id) {
+            data = Data.filter(item => {
+              item.country === selectedCountry.id?.toString() &&
+                item.cetogry === selectedCategory.id?.toString();
+            });
+          } else if (selectedCountry?.id) {
+            data = Data.filter(
+              item => item.country === selectedCountry.id?.toString(),
+            );
+          } else if (selectedCategory?.id) {
+            data = Data.filter(
+              item => item.cetogry === selectedCategory.id?.toString(),
+            );
           } else {
-            data = Data
+            data = Data;
           }
+          setDirectory(data);
         }
-          setDirectory(
-            selectedCountry?.id && selectedCategory?.id 
-              ? Data.filter(
-                  item => {item.country === selectedCountry.id?.toString(); item.cetogry === selectedCategory.id?.toString()}
-                )
-              : Data,
-          );
-        }
+      }
 
       setLoading(false);
     } catch (error) {
@@ -179,7 +175,7 @@ const Directory = props => {
             onPress={() => setSelectedCategory(item)}
             style={[
               styles.categoryContainer,
-              selectedCategory === item && {backgroundColor: 'purple'},
+              selectedCategory?.id === item.id && {backgroundColor: 'purple'},
             ]}>
             <View
               style={{
@@ -191,14 +187,14 @@ const Directory = props => {
                 source={{uri: item?.images}}
                 style={[
                   styles.categoryIcon,
-                  selectedCategory === item && {tintColor: '#fff'},
+                  selectedCategory?.id === item.id && {tintColor: '#fff'},
                 ]}
               />
             </View>
             <Text
               style={[
                 styles.categoryName,
-                selectedCategory === item && {color: '#fff'},
+                selectedCategory?.id === item.id && {color: '#fff'},
               ]}>
               {item?.name}
             </Text>

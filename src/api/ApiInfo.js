@@ -46,7 +46,6 @@ export const makeRequest = async (api, params = null, post = false) => {
         requestOptions.headers.Authorization = `Bearer ${token}`;
       }
     }
-    console.log('API-INFO---requestOptions', requestOptions);
     const response = await fetch(url, requestOptions);
     const result = await response.json();
 

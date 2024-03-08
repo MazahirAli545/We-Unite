@@ -23,9 +23,10 @@ import SettingScreen from '../screen/SettingScreen';
 import DirectoryDetails from '../screen/DirectoryDetails';
 import ChangeToBusinessProfile from '../screen/ChangeToBusinessProfile';
 import Redeem from '../screen/Redeem';
-import About from "../screen/About";
-import PrivacyPolicy from "../screen/PrivacyPolicy";
-import Terms from "../screen/Terms&Condition";
+import About from '../screen/About';
+import PrivacyPolicy from '../screen/PrivacyPolicy';
+import Terms from '../screen/Terms&Condition';
+import BusinessProfile from '../screen/BusinessProfile';
 
 const LogoutNavigator = () => {
   const Stack = createNativeStackNavigator();
@@ -65,6 +66,7 @@ const LoginNavigator = () => {
       <Stack.Screen name="Upcoming" component={UpcomingEvents} />
       <Stack.Screen name="Setting" component={SettingScreen} />
       <Stack.Screen name="Profile" component={ProfileScreen} />
+      <Stack.Screen name="BusinessProfile" component={BusinessProfile} />
       <Stack.Screen name="EditUserProfile" component={EditUserProfile} />
       <Stack.Screen name="DirectoryDetails" component={DirectoryDetails} />
       <Stack.Screen name="Redeem" component={Redeem} />

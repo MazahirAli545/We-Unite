@@ -2,7 +2,7 @@
 /* eslint-disable react/no-unstable-nested-components */
 /* eslint-disable react-native/no-inline-styles */
 //import liraries
-import React, {Component, useEffect, useState} from 'react';
+import React, {Component, useContext, useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -37,6 +37,7 @@ import {Dropdown} from 'react-native-element-dropdown';
 import {useIsFocused} from '@react-navigation/native';
 import {async_keys, getData} from '../api/UserPreference';
 import ReactNativeModal from 'react-native-modal';
+import {CountryContext} from '../provider/Context';
 
 // create a component
 const HomeScreen = props => {
@@ -49,6 +50,8 @@ const HomeScreen = props => {
   const [loading, setLoading] = useState(true); // State to manage loading
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
+
+  const {selectedCountry, setSelectedCountry} = useContext(CountryContext);
 
   const focus = useIsFocused();
   useEffect(() => {
@@ -377,7 +380,10 @@ const HomeScreen = props => {
             </TouchableOpacity>
             <TouchableOpacity onPress={toggleDropdown}>
               <Image
-                source={globe}
+                borderRadius={wp(100)}
+                source={
+                  selectedCountry?.image ? {uri: selectedCountry?.image} : globe
+                }
                 style={{height: hp(6), width: hp(6), marginLeft: wp(2)}}
               />
             </TouchableOpacity>
@@ -409,6 +415,10 @@ const HomeScreen = props => {
                 </Text>
 
                 <Text
+                  onPress={() => {
+                    setSelectedCountry({});
+                    setIsDropdownVisible(false);
+                  }}
                   style={{
                     color: '#000',
                     marginLeft: wp(2),
@@ -418,7 +428,11 @@ const HomeScreen = props => {
                 </Text>
 
                 {country.map(item => (
-                  <View
+                  <TouchableOpacity
+                    onPress={() => {
+                      setSelectedCountry(item);
+                      setIsDropdownVisible(false);
+                    }}
                     style={{
                       flexDirection: 'row',
                       alignItems: 'center',
@@ -437,7 +451,7 @@ const HomeScreen = props => {
                     <Text style={{color: '#000', marginLeft: wp(2)}}>
                       {item?.name}
                     </Text>
-                  </View>
+                  </TouchableOpacity>
                 ))}
               </View>
             </ReactNativeModal>

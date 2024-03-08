@@ -387,41 +387,59 @@ const BusinessRegistration = props => {
   }, []);
 
   const getBusinessCategory = async () => {
-    try {
-      setLoading(true);
-      const response = await makeRequest('category');
+    setLoading(true);
+    console.log(`${BASE_URL}category`);
+    fetch(`${BASE_URL}category`, {method: 'GET', redirect: 'follow'})
+      .then(res => {
+        console.log('jhjd', res);
+        return res.json();
+      })
+      .then(response => {
+        if (response) {
+          const {Status, Data} = response;
 
-      if (response) {
-        const {Status, Data} = response;
-
-        if (Status === true) {
-          setCategory(Data);
+          if (Status === true) {
+            setCategory(Data);
+          }
         }
-      }
-      setLoading(false);
-    } catch (error) {
-      setLoading(false);
-      console.log(error.message);
-    }
+        setLoading(false);
+      })
+      .catch(e => {
+        ToastAndroid.showWithGravity(
+          'Something went wrong! Please try again',
+          ToastAndroid.LONG,
+          ToastAndroid.BOTTOM,
+        );
+        setLoading(false);
+      });
   };
 
   const getCountry = async () => {
-    try {
-      setLoading(true);
-      const response = await makeRequest('country');
+    setLoading(true);
+    console.log(`${BASE_URL}country`);
+    fetch(`${BASE_URL}country`, {method: 'GET', redirect: 'follow'})
+      .then(res => {
+        console.log('jhjd', res);
+        return res.json();
+      })
+      .then(response => {
+        if (response) {
+          const {Status, Data} = response;
 
-      if (response) {
-        const {Status, Data} = response;
-
-        if (Status === true) {
-          setCountry(Data);
+          if (Status === true) {
+            setCountry(Data);
+          }
         }
-      }
-      setLoading(false);
-    } catch (error) {
-      setLoading(false);
-      console.log(error.message);
-    }
+        setLoading(false);
+      })
+      .catch(e => {
+        ToastAndroid.showWithGravity(
+          'Something went wrong! Please try again',
+          ToastAndroid.LONG,
+          ToastAndroid.BOTTOM,
+        );
+        setLoading(false);
+      });
   };
 
   const handleSignIn = () => {
@@ -985,12 +1003,12 @@ const BusinessRegistration = props => {
               data={country}
               maxHeight={300}
               labelField="name"
-              valueField="name"
+              valueField="id"
               placeholder="SELECT COUNTRY"
               value={selectedCountry}
               onChange={item => {
-                handleInputs('selectedCountry', item.name);
-                setSelectedCountry(item.name);
+                handleInputs('selectedCountry', item.id);
+                setSelectedCountry(item.id);
               }}
             />
             {error.selectedCountry && (

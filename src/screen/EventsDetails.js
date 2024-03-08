@@ -26,7 +26,6 @@ import {makeRequest} from '../api/ApiInfo';
 // create a component
 const EventsDetails = props => {
   const id = props.route?.params?.id;
-  const { width } = wp(10);
   const [Events, setEvents] = useState([]);
 
   useEffect(() => {
@@ -157,7 +156,10 @@ const EventsDetails = props => {
             }}>
             Description
           </Text>
-          <RenderHtml  contentWidth={width} source={{html:  Events?.description}} />
+          <RenderHtml
+            contentWidth={wp(100)}
+            source={{html: Events?.discription}}
+          />
         </View>
       </ScrollView>
     </View>

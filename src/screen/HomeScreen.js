@@ -140,7 +140,7 @@ const HomeScreen = props => {
             }}
             style={[
               styles.categoryContainer,
-              selectedCategory === item && {backgroundColor: 'purple'},
+              selectedCategory?.id === item.id && {backgroundColor: 'purple'},
             ]}>
             <View
               style={{
@@ -152,14 +152,14 @@ const HomeScreen = props => {
                 source={{uri: item.images}}
                 style={[
                   styles.categoryIcon,
-                  selectedCategory === item && {tintColor: '#fff'},
+                  selectedCategory?.id === item.id && {tintColor: '#fff'},
                 ]}
               />
             </View>
             <Text
               style={[
                 styles.categoryName,
-                selectedCategory === item && {color: '#fff'},
+                selectedCategory?.id === item.id && {color: '#fff'},
               ]}>
               {item.name}
             </Text>

@@ -39,8 +39,7 @@ const TabView = props => {
 
       <TouchableOpacity
         style={{alignItems: 'center'}}
-        onPress={() => navigation.navigate('Home')}
-        >
+        onPress={() => navigation.navigate('Home')}>
         <Image
           source={Home}
           resizeMode="cover"
@@ -64,8 +63,7 @@ const TabView = props => {
 
       <TouchableOpacity
         style={{alignItems: 'center'}}
-        onPress={() => navigation.navigate('Directory')}
-        >
+        onPress={() => navigation.navigate('Directory')}>
         <Image
           source={Directory}
           resizeMode="cover"
@@ -89,9 +87,8 @@ const TabView = props => {
       </TouchableOpacity>
 
       <TouchableOpacity
-        style={{alignItems: 'center',}}
-        onPress={() => navigation.navigate('Events')}
-        >
+        style={{alignItems: 'center'}}
+        onPress={() => navigation.navigate('Events')}>
         <Image
           source={Events}
           resizeMode="cover"
@@ -115,8 +112,7 @@ const TabView = props => {
 
       <TouchableOpacity
         style={{alignItems: 'center'}}
-        onPress={() => navigation.navigate('Setting')}
-        >
+        onPress={() => navigation.navigate('Setting')}>
         <Image
           source={Profile}
           resizeMode="cover"
@@ -155,11 +151,11 @@ const styles = StyleSheet.create({
   iconStyle: {
     height: hp(3),
     // aspectRatio: 1 / 1,
-    width: hp(2.5)
+    width: hp(2.3),
   },
   footerText: {
     fontSize: wp(3.5),
-    marginVertical: hp(1)
+    marginVertical: hp(1),
   },
   footerContainer: {
     position: 'absolute',

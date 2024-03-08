@@ -36,7 +36,7 @@ import {makeRequest} from '../api/ApiInfo';
 import {useIsFocused} from '@react-navigation/native';
 import {async_keys, getData} from '../api/UserPreference';
 import ReactNativeModal from 'react-native-modal';
-import {CountryContext} from '../provider/Context';
+import {CategoryContext, CountryContext} from '../provider/Context';
 // import {TextInput} from 'react-native-paper';
 
 // create a component
@@ -45,7 +45,6 @@ const Directory = props => {
   const [country, setCountry] = useState([]);
   const [profile, setProfile] = useState([]);
   const [loading, setLoading] = useState(true); // State to manage loading
-  const [selectedCategory, setSelectedCategory] = useState(null);
 
   const [category, setCategory] = useState([]);
   const [popular, setPopular] = useState([]);
@@ -53,6 +52,7 @@ const Directory = props => {
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
 
   const {selectedCountry, setSelectedCountry} = useContext(CountryContext);
+  const {selectedCategory, setSelectedCategory} = useContext(CategoryContext);
 
   const focus = useIsFocused();
   useEffect(() => {
@@ -67,7 +67,7 @@ const Directory = props => {
     if (focus) {
       getDirectory();
     }
-  }, [selectedCountry?.id]);
+  }, [selectedCountry?.id ,  selectedCategory?.id]);
 
   useEffect(() => {
     getBusinessCategory();
@@ -82,17 +82,32 @@ const Directory = props => {
       if (response) {
         const {Status, Data} = response;
 
+        
         if (Status === true) {
+          let data = [...Data];
           setPopular(Data.filter(item => item?.Is_featured === 'on'));
+          if(selectedCountry?.id && selectedCategory?.id) {
+           data = Data.filter(
+              item => {
+                item.country === selectedCountry.id?.toString() &&
+                item.cetogry === selectedCategory.id?.toString()}
+            )
+          } else if (selectedCountry?.id)  {
+            data = Data.filter(item => item.country === selectedCountry.id?.toString())
+          } else if(selectedCategory?.id){
+             data = Data.filter(item => item.cetogry === selectedCategory.id?.toString());
+          } else {
+            data = Data
+          }
+        }
           setDirectory(
-            selectedCountry?.id
+            selectedCountry?.id && selectedCategory?.id 
               ? Data.filter(
-                  item => item.country === selectedCountry.id?.toString(),
+                  item => {item.country === selectedCountry.id?.toString(); item.cetogry === selectedCategory.id?.toString()}
                 )
               : Data,
           );
         }
-      }
 
       setLoading(false);
     } catch (error) {

@@ -39,6 +39,9 @@ import {async_keys, getData} from '../api/UserPreference';
 import ReactNativeModal from 'react-native-modal';
 import {CategoryContext, CountryContext} from '../provider/Context';
 
+import Video from 'react-native-video';
+import {Icon} from '@rneui/themed';
+
 // create a component
 const HomeScreen = props => {
   const [category, setCategory] = useState([]);
@@ -96,7 +99,7 @@ const HomeScreen = props => {
         const {Status, Data} = response;
 
         if (Status === true) {
-          setpost(Data);
+          setpost(Data.map(item => ({...item, paused: true})));
         }
       }
       setLoading(false);
@@ -179,9 +182,10 @@ const HomeScreen = props => {
         borderRadius={wp(3)}
         source={homePostCard}
         style={{
-          marginHorizontal: hp(2),
+          marginHorizontal: wp(3),
           marginVertical: hp(1),
           paddingBottom: hp(2),
+          padding: wp(2),
         }}>
         <View
           style={{
@@ -189,19 +193,68 @@ const HomeScreen = props => {
             alignSelf: 'center',
           }}>
           <Text style={{color: '#fff', fontSize: wp(4.5), fontWeight: '500'}}>
-            {item.new_date} {item.month} {item.year}
+            {item?.new_date} {item.month} {item.year}
           </Text>
 
-          <Image
-            source={{uri: item.images}}
+          {/*  */}
+
+          <View
             style={{
-              height: hp(38),
+              height: hp(40),
               aspectRatio: 1 / 1,
               alignSelf: 'center',
               marginVertical: hp(2),
               borderRadius: wp(3),
-            }}
-          />
+              backgroundColor: '#000',
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}>
+            {item?.type === 'image' ? (
+              <Image
+                source={{uri: item?.src}}
+                style={{
+                  height: hp(38),
+                  aspectRatio: 1 / 1,
+                  alignSelf: 'center',
+                  marginVertical: hp(2),
+                  borderRadius: wp(3),
+                }}
+              />
+            ) : (
+              <View>
+                {item?.paused && (
+                  <Icon
+                    onPress={() => {
+                      setpost(
+                        post.map(i => ({...i, paused: i.id !== item.id})),
+                      );
+                    }}
+                    reverse
+                    type="ionicon"
+                    name="play"
+                    color={'rgba(255,255,255,0.5)'}
+                  />
+                )}
+                <Video
+                  source={{
+                    uri: item?.src,
+                  }}
+                  paused={item?.paused}
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    zIndex: -9,
+                  }}
+                  automaticallyWaitsToMinimizeStalling={true}
+                  borderRadius={wp(3)}
+                  resizeMode="contain"
+                />
+              </View>
+            )}
+          </View>
 
           <View style={{alignSelf: 'center'}}>
             <Text

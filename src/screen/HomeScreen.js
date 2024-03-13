@@ -206,8 +206,8 @@ const HomeScreen = props => {
               marginVertical: hp(2),
               borderRadius: wp(3),
               backgroundColor: '#000',
-              justifyContent: 'center',
-              alignItems: 'center',
+              // justifyContent: 'center',
+              // alignItems: 'center',
             }}>
             {item?.type === 'image' ? (
               <Image
@@ -221,20 +221,36 @@ const HomeScreen = props => {
                 }}
               />
             ) : (
-              <View>
-                {item?.paused && (
-                  <Icon
-                    onPress={() => {
-                      setpost(
-                        post.map(i => ({...i, paused: i.id !== item.id})),
-                      );
-                    }}
-                    reverse
-                    type="ionicon"
-                    name="play"
-                    color={'rgba(255,255,255,0.5)'}
-                  />
-                )}
+              <TouchableOpacity
+                onPress={() =>
+                  setpost(
+                    post.map(i =>
+                      i.id === item.id ? {...i, paused: true} : i,
+                    ),
+                  )
+                }
+                disabled={item.paused}
+                style={{flex: 1}}>
+                <View
+                  style={{
+                    flex: 1,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}>
+                  {item?.paused && (
+                    <Icon
+                      onPress={() => {
+                        setpost(
+                          post.map(i => ({...i, paused: i.id !== item.id})),
+                        );
+                      }}
+                      reverse
+                      type="ionicon"
+                      name="play"
+                      color={'rgba(255,255,255,0.5)'}
+                    />
+                  )}
+                </View>
                 <Video
                   source={{
                     uri: item?.src,
@@ -252,7 +268,7 @@ const HomeScreen = props => {
                   borderRadius={wp(3)}
                   resizeMode="contain"
                 />
-              </View>
+              </TouchableOpacity>
             )}
           </View>
 

@@ -28,6 +28,11 @@ import NormalButton from '../component/NormalButton';
 import useHardwareBackPress from '../component/useHardwareBackPress';
 import back_button from '../provider/local_Image_Provider/png/back_button.png';
 
+import {
+  GoogleSignin,
+  GoogleSigninButton,
+} from '@react-native-google-signin/google-signin';
+
 //images
 import BackgroundImage_1 from '../provider/local_Image_Provider/png/BackgroundImage_1.png';
 import ic_show from '../provider/local_Image_Provider/png/ic_show.png';
@@ -39,6 +44,7 @@ import {isEmailAddress} from '../provider/validation_Provider/FormValidator';
 import ShimmerPlaceholder from 'react-native-shimmer-placeholder';
 import google from '../provider/local_Image_Provider/png/google.png';
 import AuthHeader from '../component/AuthHeader';
+import UserRegistration from './eeee';
 
 // create a component
 const SignInScreen = props => {
@@ -56,6 +62,9 @@ const SignInScreen = props => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false); // State to manage loading
+
+  const [userInfo, setUserInfo] = useState(null);
+  console.log('data',userInfo);
 
   const handleEmailChange = text => {
     setError({...error, email: false});
@@ -80,6 +89,18 @@ const SignInScreen = props => {
 
   const handleForget = () => {
     props.navigation.navigate('ForgetPassword');
+  };
+
+  const signIn = async () => {
+    try {
+      const isPlayService = await GoogleSignin.hasPlayServices();
+      const usrInfo = await GoogleSignin.signIn();
+      setUserInfo(usrInfo)
+      props.navigation.navigate('UserRegistration', {info : userInfo});
+      console.log(usrInfo);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const handleHome = async () => {
@@ -248,7 +269,7 @@ const SignInScreen = props => {
                 alignSelf: 'center',
                 textAlign: 'center',
                 fontStyle: 'italic',
-                fontFamily: 'Poppins-Italic', 
+                fontFamily: 'Poppins-Italic',
               }}>
               Enhance your search experience by remaining {'\n'} signed in to
               your account
@@ -331,13 +352,11 @@ const SignInScreen = props => {
               </TouchableOpacity>
             </View>
 
-            
-              <SubmitButton
-                title="SIGN IN"
-                style={{marginTop: hp(4)}}
-                onPress={handleHome}
-              />
-            
+            <SubmitButton
+              title="SIGN IN"
+              style={{marginTop: hp(4)}}
+              onPress={handleHome}
+            />
 
             <View
               style={{
@@ -356,7 +375,7 @@ const SignInScreen = props => {
 
             {/* <NormalButton title="CONTINUE WITH GOOGLE" /> */}
 
-            <TouchableOpacity
+            {/* <TouchableOpacity
               onPress={() => alert('Coming Soon')}
               style={[
                 {
@@ -386,7 +405,14 @@ const SignInScreen = props => {
                 ]}>
                 CONTINUE WITH GOOGLE
               </Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
+
+            <GoogleSigninButton
+              style={{width: 192, height: 48}}
+              size={GoogleSigninButton.Size.Wide}
+              color={GoogleSigninButton.Color.Dark}
+              onPress={signIn}
+            />
           </View>
         </KeyboardAwareScrollView>
       </View>

@@ -63,9 +63,6 @@ const SignInScreen = props => {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false); // State to manage loading
 
-  const [userInfo, setUserInfo] = useState(null);
-  console.log('data',userInfo);
-
   const handleEmailChange = text => {
     setError({...error, email: false});
     setEmail(text);
@@ -95,8 +92,8 @@ const SignInScreen = props => {
     try {
       const isPlayService = await GoogleSignin.hasPlayServices();
       const usrInfo = await GoogleSignin.signIn();
-      setUserInfo(usrInfo)
-      props.navigation.navigate('UserRegistration', {info : userInfo});
+
+      props.navigation.navigate('UserRegistration', {info: usrInfo.user});
       console.log(usrInfo);
     } catch (error) {
       console.log(error);
@@ -407,12 +404,14 @@ const SignInScreen = props => {
               </Text>
             </TouchableOpacity> */}
 
-            <GoogleSigninButton
-              style={{width: 192, height: 48}}
-              size={GoogleSigninButton.Size.Wide}
-              color={GoogleSigninButton.Color.Dark}
-              onPress={signIn}
-            />
+            <View style={{alignSelf: 'center'}}>
+              <GoogleSigninButton
+                style={{width: wp(80), height: 48}}
+                size={GoogleSigninButton.Size.Wide}
+                color={GoogleSigninButton.Color.Dark}
+                onPress={signIn}
+              />
+            </View>
           </View>
         </KeyboardAwareScrollView>
       </View>

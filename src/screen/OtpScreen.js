@@ -28,6 +28,7 @@ import {NavigationContainer} from '@react-navigation/native';
 const OTP = ({route, navigation}) => {
   const {setMainRoute} = useContext(AuthContext);
   const email = route?.params?.eMail;
+  console.log('eee', email);
   const [otp, setOtp] = useState('');
   const [otpError, setOtpError] = useState(false);
   const [countdown, setCountdown] = useState(120);

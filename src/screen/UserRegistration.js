@@ -59,9 +59,9 @@ const UserRegistration = props => {
   });
 
   const [inputs, setInputs] = useState({
-    name: '',
-    lastName: '',
-    email: '',
+    name: props.route?.params?.info?.givenName   || '',
+    lastName: props.route?.params?.info?.familyName || '',
+    email: props.route?.params?.info?.email || '',
     number: '',
     password: '',
   });
@@ -77,6 +77,9 @@ const UserRegistration = props => {
   const [modalVisible, setModalVisible] = useState(false);
   const [showCamera, setShowCamera] = useState(false);
   const [{cameraRef}, {takePicture}] = useCamera(null);
+
+  const userInfo = props.route?.params?.info
+  console.log('dat', userInfo);
 
   const handleNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
@@ -250,7 +253,7 @@ const UserRegistration = props => {
       .then(async result => {
         if (result) {
           if (result.Status === true) {
-            props.navigation.navigate('OtpScreen', {eMail: email});
+            props.navigation.navigate('OtpScreen', {eMail: inputs.email});
           }
           ToastAndroid.showWithGravity(
             result.message,
@@ -358,7 +361,7 @@ const UserRegistration = props => {
             placeholder="FIRST NAME"
             placeholderTextColor="#706F6F"
             textColor="#000"
-            value={name}
+            value={inputs.name}
             onChangeText={text => {
               handleInputs('name', text);
               handleNameChange(text);
@@ -381,7 +384,7 @@ const UserRegistration = props => {
             placeholder="LAST NAME"
             placeholderTextColor="#706F6F"
             textColor="#000"
-            value={lastName}
+            value={inputs.lastName}
             onChangeText={text => {
               handleInputs('lastName', text);
               handleLastChange(text);
@@ -405,7 +408,7 @@ const UserRegistration = props => {
             placeholder="EMAIL"
             placeholderTextColor="#706F6F"
             textColor="#000"
-            value={email}
+            value={inputs.email}
             onChangeText={text => {
               handleInputs('email', text);
               handleEmailChange(text);

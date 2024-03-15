@@ -372,8 +372,8 @@ const SignInScreen = props => {
 
             {/* <NormalButton title="CONTINUE WITH GOOGLE" /> */}
 
-            {/* <TouchableOpacity
-              onPress={() => alert('Coming Soon')}
+            <TouchableOpacity
+              onPress={signIn}
               style={[
                 {
                   paddingVertical: hp(2.5),
@@ -402,16 +402,16 @@ const SignInScreen = props => {
                 ]}>
                 CONTINUE WITH GOOGLE
               </Text>
-            </TouchableOpacity> */}
+            </TouchableOpacity>
 
-            <View style={{alignSelf: 'center'}}>
+            {/* <View style={{alignSelf: 'center'}}>
               <GoogleSigninButton
                 style={{width: wp(80), height: 48}}
                 size={GoogleSigninButton.Size.Wide}
                 color={GoogleSigninButton.Color.Dark}
                 onPress={signIn}
               />
-            </View>
+            </View> */}
           </View>
         </KeyboardAwareScrollView>
       </View>

@@ -105,6 +105,7 @@ const Onboarding = props => {
             style={{
               alignSelf: 'center',
               flexDirection: 'row',
+              marginTop: hp(3),
               marginVertical: hp(1),
             }}>
             <Text

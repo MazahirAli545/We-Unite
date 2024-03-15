@@ -48,6 +48,8 @@ const LogoutNavigator = () => {
       <Stack.Screen name="ForgetOTP" component={ForgetOTP} />
       <Stack.Screen name="CreatePassword" component={CreatePassword} />
       <Stack.Screen name="PasswordSet" component={PasswordSet} />
+      <Stack.Screen name="Terms" component={Terms} />
+      <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
     </Stack.Navigator>
   );
 };

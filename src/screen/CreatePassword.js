@@ -72,9 +72,7 @@ const CreatePassword = ({route, navigation}) => {
       return false;
     }
     const params = {email: email, password: password};
-    // let params = route?.params;
-    // params.password = password;
-
+   
     setLoader(true);
     makeRequest('change_password', params, true)
       .then(result => {

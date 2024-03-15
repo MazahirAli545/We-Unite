@@ -59,9 +59,9 @@ const UserRegistration = props => {
   });
 
   const [inputs, setInputs] = useState({
-    name: '',
-    lastName: '',
-    email: '',
+    name: props.route?.params?.info?.givenName || '',
+    lastName: props.route?.params?.info?.familyName || '',
+    email: props.route?.params?.info?.email || '',
     number: '',
     password: '',
   });
@@ -77,6 +77,9 @@ const UserRegistration = props => {
   const [modalVisible, setModalVisible] = useState(false);
   const [showCamera, setShowCamera] = useState(false);
   const [{cameraRef}, {takePicture}] = useCamera(null);
+
+  const userInfo = props.route?.params?.info;
+  console.log('dat', userInfo);
 
   const handleNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
@@ -216,6 +219,12 @@ const UserRegistration = props => {
   const handleSignIn = () => {
     props.navigation.navigate('SignIn');
   };
+  const handleTerm = () => {
+    props.navigation.navigate('Terms');
+  };
+  const handlePrivacy = () => {
+    props.navigation.navigate('PrivacyPolicy');
+  };
 
   const handleSubmit = () => {
     const newErrors = {};
@@ -250,7 +259,7 @@ const UserRegistration = props => {
       .then(async result => {
         if (result) {
           if (result.Status === true) {
-            props.navigation.navigate('OtpScreen', {eMail: email});
+            props.navigation.navigate('OtpScreen', {eMail: inputs.email});
           }
           ToastAndroid.showWithGravity(
             result.message,
@@ -358,7 +367,7 @@ const UserRegistration = props => {
             placeholder="FIRST NAME"
             placeholderTextColor="#706F6F"
             textColor="#000"
-            value={name}
+            value={inputs.name}
             onChangeText={text => {
               handleInputs('name', text);
               handleNameChange(text);
@@ -381,7 +390,7 @@ const UserRegistration = props => {
             placeholder="LAST NAME"
             placeholderTextColor="#706F6F"
             textColor="#000"
-            value={lastName}
+            value={inputs.lastName}
             onChangeText={text => {
               handleInputs('lastName', text);
               handleLastChange(text);
@@ -397,7 +406,7 @@ const UserRegistration = props => {
                 top: 5,
                 marginHorizontal: wp(8),
               }}>
-              {MessageProvider.empty_name}
+              {MessageProvider.empty_last}
             </Text>
           )}
 
@@ -405,7 +414,7 @@ const UserRegistration = props => {
             placeholder="EMAIL"
             placeholderTextColor="#706F6F"
             textColor="#000"
-            value={email}
+            value={inputs.email}
             onChangeText={text => {
               handleInputs('email', text);
               handleEmailChange(text);
@@ -486,6 +495,20 @@ const UserRegistration = props => {
               {MessageProvider.password}
             </Text>
           )}
+
+          {profilePicture !== null ? (
+            <Image
+              source={{uri : 'data:image/jpeg;base64,' + profilePicture}}
+              resizeMode="cover"
+              style={{
+                height: hp(20),
+                aspectRatio: 1 / 1,
+                borderRadius: wp(100), 
+                alignSelf: 'center',
+                marginTop: hp(2)
+              }}
+            />
+          ) : null}
 
           <TouchableOpacity
             onPress={handleCombinedUpload}
@@ -640,11 +663,15 @@ const UserRegistration = props => {
               fontFamily: 'Poppins-Regular',
             }}>
             By Registering, you acknowledge & agree to abide by our{' '}
-            <Text style={{color: '#D60B52', fontWeight: '700'}}>
+            <Text
+              onPress={handleTerm}
+              style={{color: '#D60B52', fontWeight: '700'}}>
               TERMS & CONDITIONS
             </Text>{' '}
             and{' '}
-            <Text style={{color: '#D60B52', fontWeight: '700'}}>
+            <Text
+              onPress={handlePrivacy}
+              style={{color: '#D60B52', fontWeight: '700'}}>
               PRIVACY POLICY
             </Text>
           </Text>

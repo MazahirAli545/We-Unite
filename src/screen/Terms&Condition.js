@@ -38,7 +38,7 @@ const Terms = () => {
       <AuthHeader title="TERMS & CONDITIONS" />
 
       <View style={{marginHorizontal: wp(6), flex: 1}}>
-        <RenderHTML source={{html : detail?.terms_and_condetions}} />
+        <RenderHTML source={{html : detail?.terms_and_condetions}} contentWidth={wp(100)} />
       </View>
     </View>
   );

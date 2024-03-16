@@ -183,10 +183,18 @@ const BusinessProfile = props => {
 
         setShowCamera(false);
         setModalVisible(false);
-        setProfilePicture({
-          name: response.assets[0].fileName,
-          type: 'image/jpeg',
-          uri: resizedImageURI.uri,
+        // setProfilePicture({
+        //   name: response.assets[0].fileName,
+        //   type: 'image/jpeg',
+        //   uri: resizedImageURI.uri,
+        // });
+        setInputs({
+          ...inputs,
+          profile: {
+            name: resizedImageURI.name,
+            type: 'image/jpeg',
+            uri: resizedImageURI.uri,
+          },
         });
       }
     });
@@ -214,101 +222,22 @@ const BusinessProfile = props => {
 
       setShowCamera(false);
       setModalVisible(false);
-      setProfilePicture({
-        name: resizedImageURI.name,
-        type: 'image/jpeg',
-        uri: resizedImageURI.uri,
+      // setProfilePicture({
+      //   name: resizedImageURI.name,
+      //   type: 'image/jpeg',
+      //   uri: resizedImageURI.uri,
+      // });
+      setInputs({
+        ...inputs,
+        profile: {
+          name: resizedImageURI.name,
+          type: 'image/jpeg',
+          uri: resizedImageURI.uri,
+        },
       });
     } catch (error) {
       console.log(error);
     }
-  };
-
-  const handleBusinessFileUpload = async () => {
-    const newWidth = 500;
-    const newHeight = 500;
-
-    // Limiting the selection to only 5 images
-    if (businessImage.length >= 5) {
-      alert('You can only select up to 5 images.');
-      return;
-    }
-
-    try {
-      const response = await launchImageLibrary({
-        mediaType: 'photo',
-        multiple: true,
-      });
-
-      console.log(response.assets[0]);
-
-      if (!response.didCancel && !response.error) {
-        const resizedImages = await Promise.all(
-          response.assets.map(async asset => {
-            const resizedImage = await ImageResizer.createResizedImage(
-              asset.uri,
-              newWidth,
-              newHeight,
-              'JPEG',
-              100,
-            );
-
-            return {
-              name: asset.fileName,
-              type: 'image/jpeg',
-              uri: resizedImage.uri,
-            };
-          }),
-        );
-
-        //   // Combining new images with existing ones but limiting to 5
-        setbusinessImage([
-          ...resizedImages.slice(0, 5 - businessImage.length),
-          ...businessImage,
-        ]);
-        setShowCamera1(false);
-        setModalVisible1(false);
-      }
-    } catch (error) {
-      console.log('Error selecting image:', error);
-    }
-  };
-
-  // const handleBusinessCameraUpload = async () => {
-  //   try {
-  //     // const {uri} = await takePicture(options);
-  //     const options = {quality: 0.5, base64: true};
-
-  //     const data = await takePicture(options);
-
-  //     const newWidth = 500;
-  //     const newHeight = 500;
-
-  //     const resizedImageURI = await ImageResizer.createResizedImage(
-  //       data.uri,
-  //       newWidth,
-  //       newHeight,
-  //       'JPEG',
-  //       100,
-  //     );
-
-  //     const imagePath = resizedImageURI.path;
-
-  //     // Use rn-fetch-blob to read the image file
-  //     const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
-
-  //     setbusinessImage(imageBase64);
-  //     setShowCamera1(false);
-  //     setModalVisible1(false);
-  //   } catch (error) {
-  //     console.log(error);
-  //   }
-  // };
-
-  const removeImage = index => {
-    const updatedImages = [...businessImage];
-    updatedImages.splice(index, 1);
-    setbusinessImage(updatedImages);
   };
 
   useEffect(() => {
@@ -325,7 +254,16 @@ const BusinessProfile = props => {
         const {Status, Data} = response;
 
         if (Status === true) {
-          setInputs(Data);
+          let obj = {};
+          for (let key in Data) {
+            if (key === 'profile') {
+              console.log('profile', Data[key]);
+              obj[key] = {uri: Data[key]};
+            }  else {
+              obj[key] = Data[key];
+            }
+          }
+          setInputs(obj);
           console.log(Data);
         }
       }
@@ -397,9 +335,13 @@ const BusinessProfile = props => {
       last_name : inputs.last_name,
       mobile: inputs.mobile,
       email: inputs.email,
-      profile: inputs.profile,
       dob: inputs.dob,
     };
+
+    if (inputs.profile.type) {
+      params.profile = inputs.profile;
+    }
+
     setApiLoader(true);
 
     makeRequest('edit_profile', params, true)
@@ -407,12 +349,6 @@ const BusinessProfile = props => {
         setApiLoader(false);
         const {Status, message} = result;
         if (Status === true) {
-          setLoading(false);
-          ToastAndroid.showWithGravity(
-            message,
-            ToastAndroid.LONG,
-            ToastAndroid.BOTTOM,
-          );
           props.navigation.navigate('Setting');
         }
         ToastAndroid.showWithGravity(
@@ -535,7 +471,7 @@ const BusinessProfile = props => {
           contentContainerStyle={{flex: 1}}> */}
         <ScrollView>
           <View style={{flex: 1, justifyContent: 'center'}}>
-            {!inputs?.profile ? (
+            {!inputs?.profile.uri ? (
               <TouchableOpacity
                 onPress={handleCombinedUpload}
                 style={{alignSelf: 'center', marginBottom: hp(2)}}>
@@ -566,7 +502,7 @@ const BusinessProfile = props => {
                 onPress={handleCombinedUpload}
                 style={{alignSelf: 'center', marginBottom: hp(2)}}>
                 <Image
-                  source={{uri: inputs?.profile || null}}
+                  source={{uri: inputs?.profile.uri}}
                   resizeMode="cover"
                   style={{
                     height: hp(20),
@@ -682,7 +618,6 @@ const BusinessProfile = props => {
             )}
 
             <TextInput
-              editable={false}
               placeholder="LAST NAME"
               placeholderTextColor="#706F6F"
               textColor="#000"

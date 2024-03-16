@@ -641,6 +641,18 @@ const BusinessProfile = props => {
                     borderRadius: wp(100),
                   }}
                 />
+                <View
+                  style={{
+                    backgroundColor: '#D60B52',
+                    alignSelf: 'flex-end',
+                    borderRadius: wp(100),
+                    height: hp(3),
+                    aspectRatio: 1 / 1,
+                    marginRight: wp(4),
+                    marginTop: hp(-4),
+                  }}>
+                  <Text style={{color: '#fff', alignSelf: 'center'}}>+</Text>
+                </View>
               </TouchableOpacity>
             )}
 

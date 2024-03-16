@@ -56,6 +56,7 @@ const UserRegistration = props => {
     email: false,
     number: false,
     password: false,
+    profilePicture: false,
   });
 
   const [inputs, setInputs] = useState({
@@ -64,6 +65,7 @@ const UserRegistration = props => {
     email: props.route?.params?.info?.email || '',
     number: '',
     password: '',
+    profilePicture: null, 
   });
 
   const [loading, setLoading] = useState(true); // State to manage loading
@@ -133,27 +135,7 @@ const UserRegistration = props => {
   };
 
   const handleProfilePicFileUpload = async () => {
-    // const options = {
-    //   mediaType: 'photo',
-    //   // Specify acceptable file formats here
-    //   // For example, allow only JPEG and PNG formats
-    //   allowsEditing: true,
-    //   quality: 1,
-    //   maxWidth: 500,
-    //   maxHeight: 500,
-    //   storageOptions: {
-    //     skipBackup: true,
-    //     path: 'images',
-    //   },
-    //   // Specify allowed file types
-    //   // For example, restrict to JPEG and PNG files
-    //   // Change this according to your requirements
-    //   // Make sure to test thoroughly
-    //   // Refer to the documentation for more options
-    //   // https://github.com/react-native-image-picker/react-native-image-picker#options
-    //   mimeTypes: ['image/jpeg', 'image/png'],
-    // };
-
+   
     launchImageLibrary({mediaType: 'photo'}, async response => {
       if (!response.didCancel && !response.error) {
         const newWidth = 500;
@@ -167,14 +149,14 @@ const UserRegistration = props => {
           100,
         );
 
-        const imagePath = resizedImageURI.path;
-
-        // Use rn-fetch-blob to read the image file
-        const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
-
         setShowCamera(false);
         setModalVisible(false);
-        setProfilePicture(imageBase64);
+        setProfilePicture({
+          name: response.assets[0].fileName,
+          type: 'image/jpeg',
+          uri: resizedImageURI.uri,
+        });
+        handleInputs('profilePicture',  profilePicture);
       }
     });
   };
@@ -197,14 +179,14 @@ const UserRegistration = props => {
         100,
       );
 
-      const imagePath = resizedImageURI.path;
-
-      // Use rn-fetch-blob to read the image file
-      const imageBase64 = await RNFetchBlob.fs.readFile(imagePath, 'base64');
-
       setShowCamera(false);
       setModalVisible(false);
-      setProfilePicture(imageBase64);
+      setProfilePicture({
+        name: resizedImageURI.name,
+        type: 'image/jpeg',
+        uri: resizedImageURI.uri,
+      });
+      handleInputs('profilePicture',  profilePicture);
     } catch (error) {
       console.log(error);
     }
@@ -257,7 +239,7 @@ const UserRegistration = props => {
       email: inputs.email,
       mobile: inputs.number,
       password: inputs.password,
-      profile: 'data:image/jpeg;base64,' + profilePicture,
+      profile: profilePicture,
     };
 
     setLoading(true);
@@ -504,7 +486,7 @@ const UserRegistration = props => {
 
           {profilePicture !== null ? (
             <Image
-              source={{uri: 'data:image/jpeg;base64,' + profilePicture}}
+              source={{uri: profilePicture.uri}}
               resizeMode="cover"
               style={{
                 height: hp(20),

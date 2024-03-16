@@ -404,10 +404,7 @@ const BusinessRegistration = props => {
     }
   };
 
-  const handleSignIn = () => {
-    props.navigation.navigate('SignIn');
-  };
-
+  
   const handleSubmit = async () => {
     const newErrors = {};
     let foundError = false;
@@ -456,7 +453,7 @@ const BusinessRegistration = props => {
         const {Status, message} = result;
         if (Status === true) {
           setLoading(false);
-          props.navigation.navigate('Setting', {eMail: email});
+          props.navigation.navigate('Setting');
         }
         ToastAndroid.showWithGravity(
           message,

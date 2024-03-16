@@ -68,6 +68,8 @@ const Setting = props => {
           console.log(Data);
           if (Data?.role === '2') {
             setIsEnabled(true);
+          } else if (Data?.role === '3') {
+            setIsEnabled(false);
           }
           setLoading(false);
         }
@@ -331,39 +333,43 @@ const Setting = props => {
             </View>
           </View>
 
-          {!isEnabled && (
-            <TouchableOpacity
-              onPress={toggleSwitch}
-              style={{
-                marginHorizontal: wp(3),
-                marginBottom: hp(4),
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-              }}>
-              <View style={{flexDirection: 'row'}}>
-                <Image
-                  source={changeRoleIcon}
-                  style={{height: hp(3), width: hp(3)}}
-                />
-                <Text
-                  style={{
-                    color: '#706F6F',
-                    textTransform: 'uppercase',
-                    marginLeft: wp(2),
-                  }}>
-                  Change to Business Profile
-                </Text>
-              </View>
+          {/* {!isEnabled && ( */}
+          <View
+            disabled={profile.role === '2'}
+            // onPress={toggleSwitch}
+            style={{
+              marginHorizontal: wp(3),
+              marginBottom: hp(4),
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+            }}>
+            <View style={{flexDirection: 'row'}}>
+              <Image
+                source={changeRoleIcon}
+                style={{height: hp(3), width: hp(3)}}
+              />
+              <Text
+                style={{
+                  color: '#706F6F',
+                  textTransform: 'uppercase',
+                  marginLeft: wp(2),
+                }}>
+                Change to Business Profile
+              </Text>
+            </View>
 
+            <View style={{borderRadius: wp(100), backgroundColor: isEnabled === false ? '#D90E55' : '#48BA68'}}>
               <Switch
+                disabled={profile.role === '2'}
                 trackColor={{false: '#D90E55', true: '#48BA68'}}
                 thumbColor={isEnabled ? '#f4f3f4' : '#f4f3f4'}
                 ios_backgroundColor="#3e3e3e"
                 onValueChange={toggleSwitch}
                 value={isEnabled}
               />
-            </TouchableOpacity>
-          )}
+            </View>
+          </View>
+          {/* )} */}
 
           <View
             style={{

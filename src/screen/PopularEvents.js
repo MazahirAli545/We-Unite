@@ -238,6 +238,17 @@ const PopularEvents = props => {
       <FlatList
         data={popular}
         renderItem={postItem}
+        ListEmptyComponent={() => (
+          <Text
+            style={{
+              color: '#000',
+              textAlign: 'center',
+              marginVertical: hp(2),
+              marginLeft: wp(10),
+            }}>
+            No popular events found!
+          </Text>
+        )}
         keyExtractor={item => item.key}
         style={{marginBottom: hp(2)}}
       />

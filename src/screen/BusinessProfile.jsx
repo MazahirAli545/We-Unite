@@ -68,7 +68,30 @@ const BusinessProfile = props => {
     website: false,
   });
 
-  const [inputs, setInputs] = useState({});
+  const [inputs, setInputs] = useState({
+    first_name: 'Arpit',
+    last_name: null,
+    email: 'arpitpremad@gmail.com',
+    mobile: '97990849000',
+    business_name: null,
+    business_category: null,
+    country: null,
+    address: null,
+    business_description: null,
+    profile: {
+      uri: 'https://13198102.com/public/uploads/profile/17104945962218_profile_pic.jpeg',
+    },
+    facebook: null,
+    instagram: null,
+    role: '3',
+    tiktok: null,
+    linkedIn: null,
+    website: null,
+    dob: null,
+    images: [],
+  });
+
+  console.log('pro', inputs.profile);
 
   const [businessName, setBusinessName] = useState('');
   const [ownerName, setOwnerName] = useState('');
@@ -98,106 +121,9 @@ const BusinessProfile = props => {
   const [loading, setLoading] = useState(true); // State to manage loading
   const [apiLoader, setApiLoader] = useState(false); // State to manage loading
 
-  const handleBusinessNameChange = text => {
-    //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z\s]/g, '');
-    setError({...error, businessName: false});
-    setBusinessName(sanitizedText);
-  };
-
-  const handleOwnerNameChange = text => {
-    //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z\s]/g, '');
-    setError({...error, ownerName: false});
-    setOwnerName(sanitizedText);
-  };
-
-  const handleLastNameChange = text => {
-    //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z\s]/g, '');
-    setError({...error, lastName: false});
-    setlastName(sanitizedText);
-  };
-
-  const handleEmailChange = text => {
-    setError({...error, email: false});
-    setEmail(text);
-  };
-
-  const handleMobileChange = text => {
-    setError({...error, number: false});
-    setNumber(text.replace(/[^0-9]/g, ''));
-  };
-
-  const handlePasswordChange = text => {
-    setError({...error, password: false});
-    setPassword(text);
-  };
-
-  const handleAddressChange = text => {
-    //  Remove non-alphabetic characters using a regular expression
-    // const sanitizedText = text.replace(/[^a-zA-Z]/g, '');
-    setError({...error, address: false});
-    setAddress(text);
-  };
-
-  const handleDescriptionChange = text => {
-    //  Remove non-alphabetic characters using a regular expression
-    setError({...error, description: false});
-    setDescription(text);
-  };
-
-  const handleOfferChange = text => {
-    //  Remove non-alphabetic characters using a regular expression
-    // const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
-    setError({...error, offer: false});
-    setOffer(text);
-  };
-
-  const handleFacebookChange = text => {
-    //  Remove non-alphabetic characters using a regular expression
-    // const sanitizedText = text.replace(/[^a-zA-Z]/g, ' ');
-    setError({...error, facebook: false});
-    setFacebook(text);
-  };
-
-  const handleInstagramChange = text => {
-    //  Remove non-alphabetic characters using a regular expression
-    // const text = text.replace(/[^a-zA-Z]/g, ' ');
-    setError({...error, instagram: false});
-    setInstagram(text);
-  };
-
-  const handleTiktokChange = text => {
-    //  Remove non-alphabetic characters using a regular expression
-    // const text = text.replace(/[^a-zA-Z]/g, ' ');
-    setError({...error, tiktok: false});
-    setTiktok(text);
-  };
-
-  const handleLinkedinChange = text => {
-    //  Remove non-alphabetic characters using a regular expression
-    // const text = text.replace(/[^a-zA-Z]/g, ' ');
-    setError({...error, linkedin: false});
-    setLinkedin(text);
-  };
-
-  const handleWebsiteChange = text => {
-    //  Remove non-alphabetic characters using a regular expression
-    // const text = text.replace(/[^a-zA-Z]/g, ' ');
-    setError({...error, website: false});
-    setWebsite(text);
-  };
-
   const handleInputs = (key, val) => {
     setError({...error, [key]: false});
     setInputs({...inputs, [key]: val});
-  };
-
-  const [hidePassword, setHidePassword] = useState(true);
-
-  const setPasswordVisibility = () => {
-    setHidePassword(!hidePassword);
   };
 
   // Image Upload Functionality
@@ -241,6 +167,14 @@ const BusinessProfile = props => {
           type: 'image/jpeg',
           uri: resizedImageURI.uri,
         });
+        setInputs({
+          ...inputs,
+          profile: {
+            name: response.assets[0].fileName,
+            type: 'image/jpeg',
+            uri: resizedImageURI.uri,
+          },
+        });
       }
     });
   };
@@ -267,10 +201,18 @@ const BusinessProfile = props => {
 
       setShowCamera(false);
       setModalVisible(false);
-      setProfilePicture({
-        name: resizedImageURI.name,
-        type: 'image/jpeg',
-        uri: resizedImageURI.uri,
+      // setProfilePicture({
+      //   name: resizedImageURI.name,
+      //   type: 'image/jpeg',
+      //   uri: resizedImageURI.uri,
+      // });
+      setInputs({
+        ...inputs,
+        profile: {
+          name: resizedImageURI.name,
+          type: 'image/jpeg',
+          uri: resizedImageURI.uri,
+        },
       });
     } catch (error) {
       console.log(error);
@@ -315,10 +257,16 @@ const BusinessProfile = props => {
         );
 
         //   // Combining new images with existing ones but limiting to 5
-        setbusinessImage([
-          ...resizedImages.slice(0, 5 - businessImage.length),
-          ...businessImage,
-        ]);
+        // setbusinessImage([
+        //   ...resizedImages.slice(0, 5 - businessImage.length),
+        //   ...businessImage,
+        // ]);
+        setInputs({
+          ...inputs,
+          images: [
+            resizedImages
+        ]
+        })
         setShowCamera1(false);
         setModalVisible1(false);
       }
@@ -378,7 +326,18 @@ const BusinessProfile = props => {
         const {Status, Data} = response;
 
         if (Status === true) {
-          setInputs(Data);
+          let obj = {};
+          for (let key in Data) {
+            if (key === 'profile') {
+              obj[key] = {uri: Data[key]};
+            } else if (key === 'images') {
+              obj[key] = Data[key].map(i => ({uri: i.image}));
+            } else {
+              obj[key] = Data[key];
+            }
+          }
+          setInputs(obj);
+
           console.log(Data);
         }
       }
@@ -448,71 +407,80 @@ const BusinessProfile = props => {
   };
 
   const handleSubmit = async () => {
-    const newErrors = {};
-    let foundError = false;
+    // const newErrors = {};
+    // let foundError = false;
 
-    for (let key in inputs) {
-      if (
-        key === 'facebook' ||
-        key === 'instagram' ||
-        key === 'linkedin' ||
-        key === 'website' ||
-        key === 'tiktok'
-      ) {
-        if (inputs[key]?.toString()?.trim() && !isUrl(inputs[key])) {
-          newErrors[key] = true;
-          foundError = true;
-        }
-      } else if (!inputs[key]?.toString()?.trim()) {
-        newErrors[key] = true;
-        foundError = true;
-      } else if (key === 'password') {
-        if (inputs[key].length < 6) {
-          newErrors[key] = true;
-          foundError = true;
-        }
-      }
-      //  else if (key === 'email' && !isEmailAddress(inputs[key])) {
-      //   newErrors[key] = true;
-      //   foundError = true;
-      // }
-    }
+    // for (let key in inputs) {
+    //   if (
+    //     key === 'facebook' ||
+    //     key === 'instagram' ||
+    //     key === 'linkedin' ||
+    //     key === 'website' ||
+    //     key === 'tiktok'
+    //   ) {
+    //     if (inputs[key]?.toString()?.trim() && !isUrl(inputs[key])) {
+    //       newErrors[key] = true;
+    //       foundError = true;
+    //     }
+    //   } else if (!inputs[key]?.toString()?.trim()) {
+    //     newErrors[key] = true;
+    //     foundError = true;
+    //   } else if (key === 'password') {
+    //     if (inputs[key].length < 6) {
+    //       newErrors[key] = true;
+    //       foundError = true;
+    //     }
+    //   }
+    //  else if (key === 'email' && !isEmailAddress(inputs[key])) {
+    //   newErrors[key] = true;
+    //   foundError = true;
+    // }
+    // }
 
-    setError(newErrors);
-    if (foundError) return; // Prevent navigation if there are errors
+    // setError(newErrors);
+    // if (foundError) return; // Prevent navigation if there are errors
 
     const params = {
-      business_name: inputs.businessName,
-      owner_name: inputs.ownerName,
-      mobile: inputs.number,
-      business_category: inputs.selectedCategory,
-      country: inputs.selectedCountry,
+      business_name: inputs.business_name,
+      name: inputs.first_name,
+      last_name: inputs.last_name,
+      mobile: inputs.mobile,
+      business_category: inputs.business_category,
+      country: inputs.country,
       email: inputs.email,
-      password: inputs.password,
       address: inputs.address,
-      business_description: inputs.description,
+      business_description: inputs.business_description,
       offer: inputs.offer,
-      profile: profilePicture,
-      facebook: facebook || '',
-      instagram: instagram || '',
-      tiktok: tiktok || '',
-      linkedIn: linkedin || '',
-      website: website || '',
+      // profile: inputs.profile,
+      facebook: inputs.facebook,
+      instagram: inputs.instagram,
+      tiktok: inputs.tiktok,
+      linkedIn: inputs.linkedIn,
+      website: inputs.website,
     };
 
-    businessImage.map((obj, i) => {
-      params[`business_image_${i + 1}`] = obj;
-    });
+    if(inputs.profile.type){
+      params.profile = inputs.profile
+    }
+
+    inputs.images.map((i, index) => {
+      if(i.type){
+        params[`business_image_${index + 1}`] = i
+      }
+    })
+
+    // inputs.images.map((obj, i) => {
+    //   params[`business_image_${i + 1}`] = obj;
+    // });
 
     setApiLoader(true);
 
-    makeRequest('business_register', params, true)
+    makeRequest('edit_profile', params, true)
       .then(result => {
         setApiLoader(false);
         const {Status, message} = result;
         if (Status === true) {
-          setLoading(false);
-          props.navigation.navigate('OtpScreen', {eMail: email});
+          props.navigation.navigate('Setting');
         }
         ToastAndroid.showWithGravity(
           message,
@@ -529,10 +497,6 @@ const BusinessProfile = props => {
         setApiLoader(false);
       });
   };
-
-  // const handleSubmit = () => {
-  //   props.navigation.navigate('OtpScreen');
-  // };
 
   return loading ? (
     <View style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>
@@ -634,9 +598,9 @@ const BusinessProfile = props => {
           contentContainerStyle={{flex: 1}}> */}
         <ScrollView>
           <View style={{flex: 1, justifyContent: 'center'}}>
-            {!inputs?.profile ? (
+            {!inputs?.profile?.uri ? (
               <TouchableOpacity
-                // onPress={handleCombinedUpload}
+                onPress={handleCombinedUpload}
                 style={{alignSelf: 'center', marginBottom: hp(2)}}>
                 <Image
                   source={businessProfile}
@@ -665,7 +629,7 @@ const BusinessProfile = props => {
                 onPress={handleCombinedUpload}
                 style={{alignSelf: 'center', marginBottom: hp(2)}}>
                 <Image
-                  source={{uri: inputs?.profile}}
+                  source={{uri: inputs?.profile?.uri}}
                   resizeMode="cover"
                   style={{
                     height: hp(20),
@@ -755,7 +719,7 @@ const BusinessProfile = props => {
                   </TouchableOpacity>
                   <Image
                     key={index}
-                    source={{uri: image?.image}}
+                    source={{uri: image?.uri}}
                     // source={image}
                     resizeMode="cover"
                     style={{
@@ -774,7 +738,7 @@ const BusinessProfile = props => {
 
             <TouchableOpacity
               disabled={businessImage.length >= 5}
-              //   onPress={handleBusinessFileUpload}
+                onPress={handleBusinessFileUpload}
               activeOpacity={0.8}
               style={[
                 styles.inputContainer,
@@ -812,14 +776,12 @@ const BusinessProfile = props => {
             {/* )} */}
 
             <TextInput
-              editable={false}
               placeholder="BUSINESS NAME"
               placeholderTextColor="#706F6F"
               textColor="#000"
-              value={inputs?.business_name}
+              value={inputs?.business_name || ''}
               onChangeText={text => {
-                handleInputs('businessName', text);
-                handleBusinessNameChange(text);
+                handleInputs('business_name', text);
               }}
               style={styles.inputContainer}
             />
@@ -837,14 +799,12 @@ const BusinessProfile = props => {
             )}
 
             <TextInput
-              editable={false}
               placeholder="FIRST NAME"
               placeholderTextColor="#706F6F"
               textColor="#000"
-              value={inputs?.first_name}
+              value={inputs?.first_name || ''}
               onChangeText={text => {
-                handleInputs('ownerName', text);
-                handleOwnerNameChange(text);
+                handleInputs('first_name', text);
               }}
               style={styles.inputContainer}
             />
@@ -862,14 +822,12 @@ const BusinessProfile = props => {
             )}
 
             <TextInput
-              editable={false}
               placeholder="LAST NAME"
               placeholderTextColor="#706F6F"
               textColor="#000"
               value={inputs?.last_name || ''}
               onChangeText={text => {
-                handleInputs('lastName', text);
-                handleLastNameChange(text);
+                handleInputs('last_name', text);
               }}
               style={styles.inputContainer}
             />
@@ -912,16 +870,14 @@ const BusinessProfile = props => {
             )}
 
             <TextInput
-              editable={false}
               placeholder="BUSINESS MOBILE"
               placeholderTextColor="#706F6F"
               textColor="#000"
               keyboardType="number-pad"
               maxLength={11}
-              value={inputs?.mobile}
+              value={inputs?.mobile || ''}
               onChangeText={text => {
-                handleInputs('number', text);
-                handleMobileChange(text);
+                handleInputs('mobile', text);
               }}
               style={styles.inputContainer}
             />
@@ -939,8 +895,6 @@ const BusinessProfile = props => {
             )}
 
             <Dropdown
-              disable
-              // mode="auto"
               style={[
                 styles.dropdown,
                 {
@@ -963,33 +917,18 @@ const BusinessProfile = props => {
               data={category}
               maxHeight={300}
               labelField="name"
-              valueField="name"
+              valueField="id"
               placeholder="BUSINESS CATEGORY"
-              value={selectedCategory}
+              value={inputs?.business_category}
               // onFocus={() => setIsFocus(true)}
               // onBlur={() => setIsFocus(false)}
               onChange={item => {
-                handleInputs('selectedCategory', item.name);
-                setSelectedCategory(item.name);
+                handleInputs({...inputs, business_category: item.id});
                 // setIsFocus(false);
               }}
             />
 
-            {error.selectedCategory && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.select_category}
-              </Text>
-            )}
-
             <Dropdown
-              disable
               style={[
                 styles.dropdown,
                 {
@@ -1013,24 +952,11 @@ const BusinessProfile = props => {
               labelField="name"
               valueField="id"
               placeholder="SELECT COUNTRY"
-              value={selectedCountry}
+              value={inputs.country}
               onChange={item => {
-                handleInputs('selectedCountry', item.id);
-                setSelectedCountry(item.id);
+                handleInputs({...inputs, country: item.id});
               }}
             />
-            {error.selectedCountry && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.select_country}
-              </Text>
-            )}
 
             {/* <View style={styles.inputContainer}>
               <TextInput
@@ -1070,14 +996,12 @@ const BusinessProfile = props => {
             )} */}
 
             <TextInput
-              editable={false}
               placeholder="BUSINESS ADDRESS"
               placeholderTextColor="#706F6F"
               textColor="#000"
-              value={inputs?.address}
+              value={inputs?.address || ''}
               onChangeText={text => {
                 handleInputs('address', text);
-                handleAddressChange(text);
               }}
               style={styles.inputContainer}
             />
@@ -1095,14 +1019,12 @@ const BusinessProfile = props => {
             )}
 
             <TextInput
-              editable={false}
               placeholder="BUSINESS DESCRIPTION"
               placeholderTextColor="#706F6F"
               textColor="#000"
-              value={inputs?.business_description}
+              value={inputs?.business_description || ''}
               onChangeText={text => {
-                handleInputs('description', text);
-                handleDescriptionChange(text);
+                handleInputs('business_description', text);
               }}
               style={styles.inputContainer}
             />
@@ -1120,14 +1042,12 @@ const BusinessProfile = props => {
             )}
 
             <TextInput
-              editable={false}
               placeholder="YOU OFFER TO THE WE UNITE USERS"
               placeholderTextColor="#706F6F"
               textColor="#000"
-              value={offer}
+              value={inputs?.offer || ''}
               onChangeText={text => {
                 handleInputs('offer', text);
-                handleOfferChange(text);
               }}
               style={styles.inputContainer}
             />
@@ -1145,14 +1065,12 @@ const BusinessProfile = props => {
             )}
 
             <TextInput
-              editable={false}
               placeholder="FACEBOOK"
               placeholderTextColor="#706F6F"
               textColor="#000"
-              value={inputs?.facebook}
+              value={inputs?.facebook || ''}
               onChangeText={text => {
                 handleInputs('facebook', text);
-                handleFacebookChange(text);
               }}
               style={styles.inputContainer}
             />
@@ -1171,14 +1089,12 @@ const BusinessProfile = props => {
             )}
 
             <TextInput
-              editable={false}
               placeholder="INSTAGRAM"
               placeholderTextColor="#706F6F"
               textColor="#000"
-              value={inputs?.instagram}
+              value={inputs?.instagram || ''}
               onChangeText={text => {
                 handleInputs('instagram', text);
-                handleInstagramChange(text);
               }}
               style={styles.inputContainer}
             />
@@ -1196,14 +1112,12 @@ const BusinessProfile = props => {
             )}
 
             <TextInput
-              editable={false}
               placeholder="TIKTOK"
               placeholderTextColor="#706F6F"
               textColor="#000"
-              value={inputs?.tiktok}
+              value={inputs?.tiktok || ''}
               onChangeText={text => {
                 handleInputs('tiktok', text);
-                handleTiktokChange(text);
               }}
               style={styles.inputContainer}
             />
@@ -1221,14 +1135,12 @@ const BusinessProfile = props => {
             )}
 
             <TextInput
-              editable={false}
               placeholder="LINKEDIN"
               placeholderTextColor="#706F6F"
               textColor="#000"
-              value={inputs?.linkedIn}
+              value={inputs?.linkedIn || ''}
               onChangeText={text => {
                 handleInputs('linkedin', text);
-                handleLinkedinChange(text);
               }}
               style={styles.inputContainer}
             />
@@ -1246,14 +1158,12 @@ const BusinessProfile = props => {
             )}
 
             <TextInput
-              editable={false}
               placeholder="WEBSITE URL"
               placeholderTextColor="#706F6F"
               textColor="#000"
-              value={website}
+              value={inputs?.website || ''}
               onChangeText={text => {
                 handleInputs('website', text);
-                handleWebsiteChange(text);
               }}
               style={styles.inputContainer}
             />
@@ -1271,9 +1181,9 @@ const BusinessProfile = props => {
             )}
 
             <SubmitButton
-              title="Get Verified"
+              title="Save"
               style={{marginTop: hp(4)}}
-              //   onPress={handleSubmit}
+              onPress={handleSubmit}
             />
           </View>
 

@@ -34,7 +34,8 @@ import AppLoader from '../component/AppLoader';
 // create a component
 const CreatePassword = ({route, navigation}) => {
   const [loader, setLoader] = useState(false);
-  const [error, setError] = useState({
+  const [error, setError] = useState(false);
+  const [secure, setSecure] = useState({
     password: true,
     confirmPassword: true,
   });
@@ -51,16 +52,6 @@ const CreatePassword = ({route, navigation}) => {
     setInputs({...inputs, [key]: val});
   };
 
-  const [hidePassword, setHidePassword] = useState(true);
-
-  const setPasswordVisibility = () => {
-    setHidePassword(!hidePassword);
-  };
-
-  // const handlePassword = () => {
-  //   props.navigation.navigate('PasswordSet');
-  // };
-
   const handlePassword = () => {
     const {password, confirmPassword} = inputs;
     if (password.trim() === '' || password.length < 6) {
@@ -68,11 +59,16 @@ const CreatePassword = ({route, navigation}) => {
       return false;
     }
     if (password !== confirmPassword) {
-      alert('Pasword does not match!');
+      // alert('Pasword does not match!');
+      ToastAndroid.showWithGravity(
+        'Both Password Is Different',
+        ToastAndroid.LONG,
+        ToastAndroid.BOTTOM,
+      );
       return false;
     }
     const params = {email: email, password: password};
-   
+
     setLoader(true);
     makeRequest('change_password', params, true)
       .then(result => {
@@ -114,27 +110,30 @@ const CreatePassword = ({route, navigation}) => {
             <View style={{marginHorizontal: wp(8)}}>
               <View style={styles.inputContainer}>
                 <TextInput
+                  secureTextEntry={secure.password}
                   placeholder="CREATE NEW PASSWORD"
                   placeholderTextColor={'#706F6F'}
                   textColor="#000"
                   style={styles.formText}
                   // value={pin}
-                  secureTextEntry={hidePassword}
+                  // secureTextEntry={hidePassword}
                   onChangeText={text => handleInputs('password', text)}
                 />
 
                 <TouchableOpacity
                   activeOpacity={0.8}
                   style={styles.touchAbleButton}
-                  onPress={setPasswordVisibility}>
+                  onPress={() =>
+                    setSecure({...secure, password: !secure.password})
+                  }>
                   <Image
-                    source={hidePassword ? ic_hide : ic_show}
+                    source={secure.password ? ic_hide : ic_show}
                     style={[styles.buttonImage, {tintColor: '#ABB3BB'}]}
                   />
                 </TouchableOpacity>
               </View>
 
-              {/* <Text
+              <Text
                 style={{
                   color: '#D70000',
                   fontSize: wp(3),
@@ -142,8 +141,8 @@ const CreatePassword = ({route, navigation}) => {
                   top: 5,
                   marginHorizontal: wp(5),
                 }}>
-                {error ? `Please enter your password!` : ''}
-              </Text> */}
+                {error ? `Please Enter Minium 6 Character Password` : ''}
+              </Text>
 
               <View style={styles.inputContainer}>
                 <TextInput
@@ -152,16 +151,21 @@ const CreatePassword = ({route, navigation}) => {
                   textColor="#000"
                   style={styles.formText}
                   // value={pin}
-                  secureTextEntry={hidePassword}
+                  secureTextEntry={secure.confirmPassword}
                   onChangeText={text => handleInputs('confirmPassword', text)}
                 />
 
                 <TouchableOpacity
                   activeOpacity={0.8}
                   style={styles.touchAbleButton}
-                  onPress={setPasswordVisibility}>
+                  onPress={() =>
+                    setSecure({
+                      ...secure,
+                      confirmPassword: !secure.confirmPassword,
+                    })
+                  }>
                   <Image
-                    source={hidePassword ? ic_hide : ic_show}
+                    source={secure.confirmPassword ? ic_hide : ic_show}
                     style={[styles.buttonImage, {tintColor: '#ABB3BB'}]}
                   />
                 </TouchableOpacity>

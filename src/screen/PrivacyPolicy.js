@@ -38,7 +38,7 @@ const Privacy = () => {
       <AuthHeader title="PRIVACY POLICY" />
 
       <View style={{marginHorizontal: wp(6), flex: 1}}>
-        <RenderHTML source={{html : detail?.privicy_policy}} />
+        <RenderHTML contentWidth={wp(100)} source={{html : detail?.privicy_policy}} />
       </View>
     </View>
   );

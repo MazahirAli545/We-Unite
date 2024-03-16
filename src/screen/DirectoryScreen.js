@@ -533,6 +533,11 @@ const Directory = props => {
               showsVerticalScrollIndicator={false}
               data={directory}
               renderItem={postItem}
+              ListEmptyComponent={() => (
+                <View style={{alignItems: 'center'}}>
+                  <Text style={{color: '#000'}}>No data found!</Text>
+                </View>
+              )}
               keyExtractor={item => item?.key}
               style={{marginBottom: hp(2)}}
             />

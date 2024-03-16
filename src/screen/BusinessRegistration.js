@@ -51,6 +51,8 @@ import {FlatList} from 'react-native';
 const BusinessRegistration = props => {
   const [error, setError] = useState({
     businessName: false,
+    businessImage: false,
+    profilePicture: false,
     ownerName: false,
     lastName: false,
     email: false,
@@ -70,6 +72,8 @@ const BusinessRegistration = props => {
 
   const [inputs, setInputs] = useState({
     businessName: '',
+    businessImage: [],
+    profilePicture: null,
     ownerName: '',
     lastName: '',
     email: '',
@@ -258,6 +262,7 @@ const BusinessRegistration = props => {
           type: 'image/jpeg',
           uri: resizedImageURI.uri,
         });
+        handleInputs('profilePicture',  profilePicture);
       }
     });
   };
@@ -289,6 +294,7 @@ const BusinessRegistration = props => {
         type: 'image/jpeg',
         uri: resizedImageURI.uri,
       });
+      handleInputs('profilePicture',  profilePicture);
     } catch (error) {
       console.log(error);
     }
@@ -336,6 +342,7 @@ const BusinessRegistration = props => {
           ...resizedImages.slice(0, 5 - businessImage.length),
           ...businessImage,
         ]);
+        handleInputs('businessImage', [...resizedImages]);
         setShowCamera1(false);
         setModalVisible1(false);
       }
@@ -470,6 +477,11 @@ const BusinessRegistration = props => {
           newErrors[key] = true;
           foundError = true;
         }
+      } else if (key === 'number') {
+        if (inputs[key].length < 9) {
+          newErrors[key] = true;
+          foundError = true;
+        }
       }
       //  else if (key === 'email' && !isEmailAddress(inputs[key])) {
       //   newErrors[key] = true;
@@ -480,9 +492,15 @@ const BusinessRegistration = props => {
     setError(newErrors);
     if (foundError) return; // Prevent navigation if there are errors
 
+    if (businessImage === null) {
+      alert('Please upload a business image!');
+      return;
+    }
+
     const params = {
       business_name: inputs.businessName,
       owner_name: inputs.ownerName,
+      last_name: inputs.lastName,
       mobile: inputs.number,
       business_category: inputs.selectedCategory,
       country: inputs.selectedCountry,
@@ -674,6 +692,18 @@ const BusinessRegistration = props => {
                 />
               </TouchableOpacity>
             )}
+            {error.profilePicture && (
+              <Text
+                style={{
+                  color: '#D70000',
+                  fontSize: wp(3),
+                  fontWeight: '500',
+                  top: 5,
+                  marginHorizontal: wp(8),
+                }}>
+                {MessageProvider.empty_profile}
+              </Text>
+            )}
 
             <Modal
               style={{margin: 0}}
@@ -808,7 +838,19 @@ const BusinessRegistration = props => {
                 </Text>
               </View>
             </TouchableOpacity>
-            {/* )} */}
+            {error.businessImage && (
+              <Text
+                style={{
+                  color: '#D70000',
+                  fontSize: wp(3),
+                  fontWeight: '500',
+                  top: 5,
+                  marginHorizontal: wp(8),
+                }}>
+                {MessageProvider.empty_businessImage}
+              </Text>
+            )}
+           
 
             <TextInput
               placeholder="BUSINESS NAME"
@@ -933,7 +975,6 @@ const BusinessRegistration = props => {
             )}
 
             <Dropdown
-              // mode="auto"
               style={[
                 styles.dropdown,
                 {
@@ -946,7 +987,6 @@ const BusinessRegistration = props => {
                   paddingVertical: hp(1),
                   color: '#000',
                 },
-                // isFocus && {borderColor: 'blue'},
               ]}
               itemTextStyle={{color: '#000'}}
               placeholderStyle={styles.placeholderStyle}
@@ -956,15 +996,12 @@ const BusinessRegistration = props => {
               data={category}
               maxHeight={300}
               labelField="name"
-              valueField="name"
+              valueField="id"
               placeholder="BUSINESS CATEGORY"
               value={selectedCategory}
-              // onFocus={() => setIsFocus(true)}
-              // onBlur={() => setIsFocus(false)}
               onChange={item => {
                 handleInputs('selectedCategory', item.id);
                 setSelectedCategory(item.id);
-                // setIsFocus(false);
               }}
             />
 

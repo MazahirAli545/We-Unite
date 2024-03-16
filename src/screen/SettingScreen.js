@@ -105,7 +105,11 @@ const Setting = props => {
   };
 
   const handleProfile = () => {
-    props.navigation.navigate('BusinessProfile');
+    if (profile?.role === '2') {
+      props.navigation.navigate('BusinessProfile');
+    } else {
+      props.navigation.navigate('EditUserProfile');
+    }
   };
 
   const handleTerm = () => {

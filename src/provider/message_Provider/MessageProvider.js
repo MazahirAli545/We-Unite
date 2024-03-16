@@ -2,8 +2,8 @@ class Message {
   empty_name = 'Please Enter Your First Name';
   empty_last = 'Please Enter Your Last Name';
   valid_email = 'Please Enter Your Valid Email';
-  number = 'Please Enter Your Mobile Number';
-  password = 'Please Enter Password Minium Character is 6';
+  number = 'Please Enter Mobile Number Minimum Character is 9';
+  password = 'Please Enter Password Minimum Character is 6';
   upload_image = 'Please Upload Profile Image';
   empty_businessName = 'Please Enter Your Business Name';
   empty_business_add = 'Please Enter Your Business Address';

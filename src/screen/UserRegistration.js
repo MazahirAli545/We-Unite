@@ -239,6 +239,11 @@ const UserRegistration = props => {
           newErrors[key] = true;
           foundError = true;
         }
+      } else if (key === 'number') {
+        if (inputs[key].length < 9) {
+          newErrors[key] = true;
+          foundError = true;
+        }
       }
     }
 
@@ -248,6 +253,7 @@ const UserRegistration = props => {
     // preparing params
     const params = {
       name: inputs.name,
+      last_name: inputs.lastName,
       email: inputs.email,
       mobile: inputs.number,
       password: inputs.password,
@@ -498,14 +504,14 @@ const UserRegistration = props => {
 
           {profilePicture !== null ? (
             <Image
-              source={{uri : 'data:image/jpeg;base64,' + profilePicture}}
+              source={{uri: 'data:image/jpeg;base64,' + profilePicture}}
               resizeMode="cover"
               style={{
                 height: hp(20),
                 aspectRatio: 1 / 1,
-                borderRadius: wp(100), 
+                borderRadius: wp(100),
                 alignSelf: 'center',
-                marginTop: hp(2)
+                marginTop: hp(2),
               }}
             />
           ) : null}

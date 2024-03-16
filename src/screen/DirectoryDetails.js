@@ -415,7 +415,7 @@ const DirectoryDetails = props => {
             }}>
             <View>
               <Text style={{color: '#6C3082'}}>WE OFFER YOU:</Text>
-              <Text>
+              <Text style={{color: '#6B6B6B'}}>
                 {/* {directory?.Offer}  */}
               {directory?.Offer.length > 20 ? directory?.Offer.slice(0, 20) + '...' : directory?.Offer}</Text>
             </View>

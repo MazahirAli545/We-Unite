@@ -69,7 +69,7 @@ const UpcomingEvents = props => {
             flex: 1,
           }}>
           <Image
-            source={{uri: item.image}}
+            source={{uri: item?.images}}
             resizeMode="cover"
             style={{
               width: wp(20),
@@ -123,12 +123,10 @@ const UpcomingEvents = props => {
                     textTransform: 'uppercase',
                   }}>
                   {/* 12{'\n'} */}
-                  {item.date.length > 6
-                    ? item.date.slice(3, 7)
-                    : item.date}{' '}
+                  {item?.month}
                   {'\n'}
                   <Text>
-                    {item.date.length > 6 ? item.date.slice(0, 3) : item.date}
+                  {item?.new_date}
                   </Text>
                 </Text>
               </View>

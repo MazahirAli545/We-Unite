@@ -188,6 +188,16 @@ const UpcomingEvents = props => {
       <FlatList
         data={upcoming}
         renderItem={postItem}
+        ListEmptyComponent={() => (
+          <Text
+            style={{
+              color: '#000',
+              textAlign: 'center',
+              marginVertical: hp(2),
+            }}>
+            No upcoming events found!
+          </Text>
+        )}
         keyExtractor={item => item.key}
         style={{marginBottom: hp(2)}}
       />

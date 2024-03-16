@@ -56,11 +56,7 @@ const HomeScreen = props => {
 
   const focus = useIsFocused();
   useEffect(() => {
-    if (focus) {
-      getData(async_keys.user_detail)
-        .then(detail => setProfile(detail))
-        .catch(e => console.log(e));
-    }
+    getDetail();
   }, [focus]);
 
   useEffect(() => {
@@ -68,6 +64,26 @@ const HomeScreen = props => {
     getHome();
     getCountry();
   }, []);
+
+  const getDetail = async () => {
+    try {
+      setLoading(true);
+      const response = await makeRequest('get_profile');
+
+      if (response) {
+        const {Status, Data} = response;
+
+        if (Status === true) {
+          setProfile(Data);
+          console.log(Data);
+          setLoading(false);
+        }
+      }
+      setLoading(false);
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
 
   const getBusinessCategory = async () => {
     try {

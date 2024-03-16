@@ -261,12 +261,11 @@ const BusinessProfile = props => {
         //   ...resizedImages.slice(0, 5 - businessImage.length),
         //   ...businessImage,
         // ]);
+        console.log(resizedImages);
         setInputs({
           ...inputs,
-          images: [
-            resizedImages
-        ]
-        })
+          images: [...inputs.images, ...resizedImages],
+        });
         setShowCamera1(false);
         setModalVisible1(false);
       }
@@ -307,9 +306,9 @@ const BusinessProfile = props => {
   // };
 
   const removeImage = index => {
-    const updatedImages = [...businessImage];
+    const updatedImages = [...inputs.images];
     updatedImages.splice(index, 1);
-    setbusinessImage(updatedImages);
+    setInputs({...inputs, images: updatedImages});
   };
 
   useEffect(() => {
@@ -329,8 +328,13 @@ const BusinessProfile = props => {
           let obj = {};
           for (let key in Data) {
             if (key === 'profile') {
+              console.log('profile', Data[key]);
               obj[key] = {uri: Data[key]};
             } else if (key === 'images') {
+              console.log(
+                'images',
+                Data[key].map(i => ({uri: i.image})),
+              );
               obj[key] = Data[key].map(i => ({uri: i.image}));
             } else {
               obj[key] = Data[key];
@@ -459,15 +463,15 @@ const BusinessProfile = props => {
       website: inputs.website,
     };
 
-    if(inputs.profile.type){
-      params.profile = inputs.profile
+    if (inputs.profile.type) {
+      params.profile = inputs.profile;
     }
 
     inputs.images.map((i, index) => {
-      if(i.type){
-        params[`business_image_${index + 1}`] = i
+      if (i.type) {
+        params[`business_image_${index + 1}`] = i;
       }
-    })
+    });
 
     // inputs.images.map((obj, i) => {
     //   params[`business_image_${i + 1}`] = obj;
@@ -713,7 +717,7 @@ const BusinessProfile = props => {
               {inputs?.images?.map((image, index) => (
                 <View>
                   <TouchableOpacity
-                    // onPress={() => removeImage(index)}
+                    onPress={() => removeImage(index)}
                     style={styles.closeButton}>
                     <Text style={styles.closeButtonText}>X</Text>
                   </TouchableOpacity>
@@ -737,8 +741,8 @@ const BusinessProfile = props => {
             </ScrollView>
 
             <TouchableOpacity
-              disabled={businessImage.length >= 5}
-                onPress={handleBusinessFileUpload}
+              disabled={inputs.images.length >= 5}
+              onPress={handleBusinessFileUpload}
               activeOpacity={0.8}
               style={[
                 styles.inputContainer,

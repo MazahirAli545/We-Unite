@@ -39,6 +39,9 @@ import ic_show from '../provider/local_Image_Provider/png/ic_show.png';
 import ic_hide from '../provider/local_Image_Provider/png/ic_hide.png';
 import AuthHeader from '../component/AuthHeader';
 
+import moment from 'moment';
+import DateTimePickerModal from 'react-native-modal-datetime-picker';
+
 import uploadIcon from '../provider/local_Image_Provider/png/uploadIcon.png';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {isEmailAddress} from '../provider/validation_Provider/FormValidator';
@@ -46,6 +49,7 @@ import {BASE_URL, makeRequest} from '../api/ApiInfo';
 import {async_keys, storeData} from '../api/UserPreference';
 import {Dropdown} from 'react-native-element-dropdown';
 import {FlatList} from 'react-native';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 
 // create a component
 const BusinessProfile = props => {
@@ -87,6 +91,9 @@ const BusinessProfile = props => {
   });
   console.log('db', inputs);
 
+  const [startDate, setStartDate] = useState('');
+  const [isDatePickerVisible, setIsDatePickerVisible] = useState(false);
+
   const [email, setEmail] = useState('');
   const [number, setNumber] = useState('');
   const [category, setCategory] = useState([]);
@@ -111,6 +118,7 @@ const BusinessProfile = props => {
   const [{cameraRef}, {takePicture}] = useCamera(null);
   const [loading, setLoading] = useState(true); // State to manage loading
   const [apiLoader, setApiLoader] = useState(false); // State to manage loading
+  
 
   const handleLastNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
@@ -118,7 +126,7 @@ const BusinessProfile = props => {
     setError({...error, lastName: false});
     setlastName(sanitizedText);
   };
- 
+
   const handleEmailChange = text => {
     setError({...error, email: false});
     setEmail(text);
@@ -145,6 +153,16 @@ const BusinessProfile = props => {
 
   const setPasswordVisibility = () => {
     setHidePassword(!hidePassword);
+  };
+
+  const handleShowHideDatePicker = () => {
+    setIsDatePickerVisible(!isDatePickerVisible);
+  };
+
+  const handleConfirm = date => {
+    setError({...error, startDate: false});
+    setStartDate(moment(date).format('DD-MM-YYYY'));
+    handleShowHideDatePicker();
   };
 
   // Image Upload Functionality
@@ -259,7 +277,7 @@ const BusinessProfile = props => {
             if (key === 'profile') {
               console.log('profile', Data[key]);
               obj[key] = {uri: Data[key]};
-            }  else {
+            } else {
               obj[key] = Data[key];
             }
           }
@@ -329,10 +347,9 @@ const BusinessProfile = props => {
   };
 
   const handleSubmit = async () => {
-
     const params = {
       name: inputs.first_name,
-      last_name : inputs.last_name,
+      last_name: inputs.last_name,
       mobile: inputs.mobile,
       email: inputs.email,
       dob: inputs.dob,
@@ -677,135 +694,7 @@ const BusinessProfile = props => {
               </Text>
             )}
 
-            {/* <Dropdown
-              disable
-              style={[
-                styles.dropdown,
-                {
-                  borderWidth: 1,
-                  borderColor: '#D0D0D0',
-                  borderRadius: wp(100),
-                  marginHorizontal: wp(8),
-                  marginTop: hp(2),
-                  paddingHorizontal: wp(5),
-                  paddingVertical: hp(1),
-                  color: '#000',
-                },
-              ]}
-              itemTextStyle={{color: '#000'}}
-              placeholderStyle={styles.placeholderStyle}
-              selectedTextStyle={styles.selectedTextStyle}
-              inputSearchStyle={styles.inputSearchStyle}
-              iconStyle={styles.iconStyle}
-              data={category}
-              maxHeight={300}
-              labelField="name"
-              valueField="id"
-              placeholder="BUSINESS CATEGORY"
-              value={selectedCategory}
-              // onFocus={() => setIsFocus(true)}
-              // onBlur={() => setIsFocus(false)}
-              onChange={item => {
-                handleInputs('selectedCategory', item.id);
-                setSelectedCategory(item.id);
-                // setIsFocus(false);
-              }}
-            />
-            {error.selectedCategory && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.select_category}
-              </Text>
-            )} */}
-
-            {/* <Dropdown
-              disable
-              style={[
-                styles.dropdown,
-                {
-                  borderWidth: 1,
-                  borderColor: '#D0D0D0',
-                  borderRadius: wp(100),
-                  marginHorizontal: wp(8),
-                  marginTop: hp(2),
-                  paddingHorizontal: wp(5),
-                  paddingVertical: hp(1),
-                  color: '#000',
-                },
-              ]}
-              itemTextStyle={{color: '#000'}}
-              placeholderStyle={styles.placeholderStyle}
-              selectedTextStyle={styles.selectedTextStyle}
-              inputSearchStyle={styles.inputSearchStyle}
-              iconStyle={styles.iconStyle}
-              data={country}
-              maxHeight={300}
-              labelField="name"
-              valueField="id"
-              placeholder="SELECT COUNTRY"
-              value={selectedCountry}
-              onChange={item => {
-                handleInputs('selectedCountry', item.id);
-                setSelectedCountry(item.id);
-              }}
-            />
-            {error.selectedCountry && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.select_country}
-              </Text>
-            )} */}
-
-            {/* <View style={styles.inputContainer}>
-              <TextInput
-                editable={false}
-                placeholder="CREATE PASSWORD"
-                placeholderTextColor={'#706F6F'}
-                textColor="#000"
-                style={styles.formText}
-                value={password}
-                secureTextEntry={hidePassword}
-                onChangeText={text => {
-                  handleInputs('password', text);
-                  handlePasswordChange(text);
-                }}
-              />
-              <TouchableOpacity
-                activeOpacity={0.8}
-                style={styles.touchAbleButton}
-                onPress={setPasswordVisibility}>
-                <Image
-                  source={hidePassword ? ic_hide : ic_show}
-                  style={[styles.buttonImage, {tintColor: '#ABB3BB'}]}
-                />
-              </TouchableOpacity>
-            </View>
-            {error.password && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.password}
-              </Text>
-            )} */}
-
-            <TextInput
+            {/* <TextInput
               placeholder="DATE OF BIRTH"
               placeholderTextColor="#706F6F"
               textColor="#000"
@@ -814,132 +703,52 @@ const BusinessProfile = props => {
                 handleInputs('dob', text);
               }}
               style={styles.inputContainer}
-            />
+            /> */}
 
-            {/* <TextInput
-              editable={false}
-              placeholder="FACEBOOK"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              value={inputs?.facebook}
-              onChangeText={text => {
-                handleInputs('facebook', text);
-                handleFacebookChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-            {error.facebook && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.valid_url}
-              </Text>
-            )}
+            <View style={styles.inputContainer}>
+              <TouchableOpacity
+                style={{flexDirection: 'row', justifyContent: 'space-between', flex: 1}}
+                onPress={handleShowHideDatePicker}>
+                <TextInput
+                  editable={false}
+                  mode="flat"
+                  textColor="#000"
+                  placeholder="DATE OF BIRTH"
+                  placeholderTextColor="#706F6F"
+                  
+                  value={inputs?.dob || ''}
+                  underlineStyle={{
+                    borderWidth: isDatePickerVisible ? 2 : 0.1,
+                    borderColor: isDatePickerVisible ? '#E03456' : '#595959',
+                  }}
+                  onChangeText={text => {
+                    handleInputs('dob', text);
+                  }}
+                  style={{color: '#000'}}
+                />
+                <AntDesign
+                  name="calendar"
+                  style={{
+                    marginHorizontal: wp(2),
+                    alignSelf: 'center',
+                  }}
+                  color="#000"
+                  size={hp(3)}
+                />
+              </TouchableOpacity>
+            </View>
 
-            <TextInput
-              editable={false}
-              placeholder="INSTAGRAM"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              value={inputs?.instagram}
-              onChangeText={text => {
-                handleInputs('instagram', text);
-                handleInstagramChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-            {error.instagram && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.valid_url}
-              </Text>
-            )}
-
-            <TextInput
-              editable={false}
-              placeholder="TIKTOK"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              value={inputs?.tiktok}
-              onChangeText={text => {
-                handleInputs('tiktok', text);
-                handleTiktokChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-            {error.tiktok && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.valid_url}
-              </Text>
-            )}
-
-            <TextInput
-              editable={false}
-              placeholder="LINKEDIN"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              value={inputs?.linkedIn}
-              onChangeText={text => {
-                handleInputs('linkedin', text);
-                handleLinkedinChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-            {error.linkedin && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.valid_url}
-              </Text>
-            )}
-
-            <TextInput
-              editable={false}
-              placeholder="dob URL"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              value={dob}
-              onChangeText={text => {
-                handleInputs('dob', text);
-                handledobChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-            {error.dob && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.valid_url}
-              </Text>
-            )} */}
+            <DateTimePickerModal
+          maximumDate={new Date()}
+          isVisible={isDatePickerVisible}
+          mode="date"
+          onConfirm={date => {
+            handleInputs('dob', moment(date).format('DD-MM-YYYY'));
+            handleConfirm(date);
+          }}
+          onCancel={handleShowHideDatePicker}
+          data={startDate}
+        />
 
             <SubmitButton
               title="Save"

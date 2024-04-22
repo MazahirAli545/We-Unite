@@ -302,7 +302,9 @@ const Setting = props => {
               />
             </View>
           </TouchableOpacity>
-          <View
+
+          {profile?.role === '2' ? (
+            <View
             style={{
               marginHorizontal: wp(3),
               marginBottom: hp(4),
@@ -332,6 +334,8 @@ const Setting = props => {
               />
             </View>
           </View>
+          ) : null}
+          
 
           {/* {!isEnabled && ( */}
           <View

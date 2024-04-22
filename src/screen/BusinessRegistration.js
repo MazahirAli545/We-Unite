@@ -1122,6 +1122,7 @@ const BusinessRegistration = props => {
             )}
 
             <TextInput
+            multiline
               placeholder="BUSINESS DESCRIPTION"
               placeholderTextColor="#706F6F"
               textColor="#000"
@@ -1130,7 +1131,7 @@ const BusinessRegistration = props => {
                 handleInputs('description', text);
                 handleDescriptionChange(text);
               }}
-              style={styles.inputContainer}
+              style={[styles.inputContainer, {height:hp(25), borderRadius: wp(8), textAlignVertical: 'top', paddingVertical: hp(2)}]}
             />
             {error.description && (
               <Text
@@ -1170,7 +1171,7 @@ const BusinessRegistration = props => {
             )}
 
             <TextInput
-              placeholder="FACEBOOK"
+              placeholder="FACEBOOK (PLEASE ENTER FULL LINK)"
               placeholderTextColor="#706F6F"
               textColor="#000"
               value={facebook}
@@ -1195,7 +1196,7 @@ const BusinessRegistration = props => {
             )}
 
             <TextInput
-              placeholder="INSTAGRAM"
+              placeholder="INSTAGRAM (PLEASE ENTER FULL LINK)"
               placeholderTextColor="#706F6F"
               textColor="#000"
               value={instagram}
@@ -1219,7 +1220,7 @@ const BusinessRegistration = props => {
             )}
 
             <TextInput
-              placeholder="TIKTOK"
+              placeholder="TIKTOK (PLEASE ENTER FULL LINK)"
               placeholderTextColor="#706F6F"
               textColor="#000"
               value={tiktok}
@@ -1243,7 +1244,7 @@ const BusinessRegistration = props => {
             )}
 
             <TextInput
-              placeholder="LINKEDIN"
+              placeholder="LINKEDIN (PLEASE ENTER FULL LINK)"
               placeholderTextColor="#706F6F"
               textColor="#000"
               value={linkedin}
@@ -1267,7 +1268,7 @@ const BusinessRegistration = props => {
             )}
 
             <TextInput
-              placeholder="WEBSITE URL"
+              placeholder="WEBSITE URL (PLEASE ENTER FULL LINK)"
               placeholderTextColor="#706F6F"
               textColor="#000"
               value={website}

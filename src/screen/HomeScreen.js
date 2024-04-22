@@ -145,13 +145,14 @@ const HomeScreen = props => {
   };
 
   const categoryItem = ({item}) => {
+    const categoryNameWords = item.name.split(' ');
     return (
-      <View style={{marginHorizontal: wp(2)}}>
+      <View style={{marginHorizontal: wp(2), flex: 1}}>
         <LinearGradient
           start={{x: 0, y: 0}}
           end={{x: 1, y: 1}}
           colors={['#F1E8ED', '#FBE7EE']}
-          style={{borderRadius: wp(6)}}>
+          style={{borderRadius: wp(6), alignItems: 'center'}}>
           <TouchableOpacity
             onPress={() => {
               if (selectedCategory?.id === item.id) {
@@ -165,29 +166,49 @@ const HomeScreen = props => {
               styles.categoryContainer,
               selectedCategory?.id === item.id && {backgroundColor: 'purple'},
             ]}>
-            <View
-              style={{
-                height: hp(4),
-                aspectRatio: 1 / 1,
-                // borderWidth: 1,
-              }}>
-              <Image
-                source={{uri: item.images}}
-                style={[
-                  styles.categoryIcon,
-                  selectedCategory?.id === item.id && {tintColor: '#fff'},
-                ]}
-              />
-            </View>
-            <Text
+            <Image
+              source={{uri: item.images}}
+              resizeMode="contain"
               style={[
-                styles.categoryName,
-                selectedCategory?.id === item.id && {color: '#fff'},
-              ]}>
-              {item.name}
-            </Text>
+                styles.categoryIcon,
+                selectedCategory?.id === item.id && {tintColor: '#fff'},
+              ]}
+            />
           </TouchableOpacity>
         </LinearGradient>
+        {/* <View style={{ flex: 1, alignSelf: 'center', marginTop: hp(1) }}>
+        {categoryNameWords.map((word, index) => (
+          <Text
+            key={index}
+            style={[
+              styles.categoryName,
+              selectedCategory?.id === item.id && { color: 'purple' },
+            ]}>
+            {word}
+          </Text>
+        ))}
+      </View> */}
+      <Text
+          style={[
+            styles.categoryName,
+            selectedCategory?.id === item.id && {color: 'purple'},
+          ]}>
+          {item?.name.includes('&') ? (
+            <>
+              {item.name.split('&')[0]} &{'\n'}
+              {item.name.split('&')[1]}
+            </>
+          ) : item.name.includes(' ') ? (
+            item.name.split(' ').map((part, index) => (
+              <Text key={index}>
+                {part}
+                {index !== item.name.split(' ').length - 1 && '\n'}
+              </Text>
+            ))
+          ) : (
+            item.name
+          )}
+        </Text>
       </View>
     );
   };
@@ -649,13 +670,17 @@ const styles = StyleSheet.create({
     borderRadius: wp(6),
   },
   categoryIcon: {
-    height: hp(4),
-    width: hp(4),
+    height: hp(6),
+    aspectRatio: 1 / 1,
+    // width: hp(8),
     alignSelf: 'center',
-    marginBottom: hp(4),
+    tintColor: '#706F6F',
   },
   categoryName: {
     color: '#706F6F',
+    alignSelf: 'center',
+    // marginTop: hp(1),
+    textAlign: 'center',
   },
   dropdown: {},
 });

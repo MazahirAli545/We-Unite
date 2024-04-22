@@ -1081,7 +1081,7 @@ const BusinessProfile = props => {
             )}
 
             <TextInput
-              placeholder="FACEBOOK"
+              placeholder="FACEBOOK (PLEASE ENTER FULL LINK)"
               placeholderTextColor="#706F6F"
               textColor="#000"
               value={inputs?.facebook || ''}
@@ -1105,7 +1105,7 @@ const BusinessProfile = props => {
             )}
 
             <TextInput
-              placeholder="INSTAGRAM"
+              placeholder="INSTAGRAM (PLEASE ENTER FULL LINK)"
               placeholderTextColor="#706F6F"
               textColor="#000"
               value={inputs?.instagram || ''}
@@ -1128,7 +1128,7 @@ const BusinessProfile = props => {
             )}
 
             <TextInput
-              placeholder="TIKTOK"
+              placeholder="TIKTOK (PLEASE ENTER FULL LINK)"
               placeholderTextColor="#706F6F"
               textColor="#000"
               value={inputs?.tiktok || ''}
@@ -1151,7 +1151,7 @@ const BusinessProfile = props => {
             )}
 
             <TextInput
-              placeholder="LINKEDIN"
+              placeholder="LINKEDIN (PLEASE ENTER FULL LINK)"
               placeholderTextColor="#706F6F"
               textColor="#000"
               value={inputs?.linkedIn || ''}
@@ -1174,7 +1174,7 @@ const BusinessProfile = props => {
             )}
 
             <TextInput
-              placeholder="WEBSITE URL"
+              placeholder="WEBSITE URL (PLEASE ENTER FULL LINK)"
               placeholderTextColor="#706F6F"
               textColor="#000"
               value={inputs?.website || ''}

@@ -121,7 +121,7 @@ const Events = props => {
           setUpcomingEvents(
             data.filter(
               item =>
-                item?.event_status === 'Upcoming' && item?.status === 'off',
+                item?.event_status === 'Upcoming',
             ),
           );
           setPastEvents(data.filter(item => item?.event_status === 'Past'));
@@ -771,7 +771,7 @@ const Events = props => {
                       }}
                     />
                   </View>
-                  <TouchableOpacity onPress={handleUpcoming}>
+                  {/* <TouchableOpacity onPress={handleUpcoming}>
                     <Text
                       style={{
                         color: '#8F959D',
@@ -780,7 +780,7 @@ const Events = props => {
                       }}>
                       View All
                     </Text>
-                  </TouchableOpacity>
+                  </TouchableOpacity> */}
                 </View>
                 <FlatList
                   data={upcomingEvents}

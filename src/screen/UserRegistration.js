@@ -56,7 +56,6 @@ const UserRegistration = props => {
     email: false,
     number: false,
     password: false,
-    profilePicture: false,
   });
 
   const [inputs, setInputs] = useState({
@@ -65,7 +64,6 @@ const UserRegistration = props => {
     email: props.route?.params?.info?.email || '',
     number: '',
     password: '',
-    profilePicture: null, 
   });
 
   const [loading, setLoading] = useState(true); // State to manage loading

@@ -22,17 +22,21 @@ import homePostCard from '../provider/local_Image_Provider/png/homePostCard.png'
 import Design from '../provider/local_Image_Provider/png/Design.png';
 import RenderHtml from 'react-native-render-html';
 import {makeRequest} from '../api/ApiInfo';
+import AppLoader from '../component/AppLoader';
 
 // create a component
 const EventsDetails = props => {
   const id = props.route?.params?.id;
   const [Events, setEvents] = useState([]);
+  console.log('ee', Events);
+  const [loader, setLoader] = useState(false);
 
   useEffect(() => {
     getEvent();
   }, []);
 
   const getEvent = async () => {
+    setLoader(true);
     try {
       const response = await makeRequest(`event_detail?id=${id}`);
 
@@ -41,17 +45,25 @@ const EventsDetails = props => {
 
         if (Status === true) {
           setEvents(Data);
+          setLoader(false);
         }
       }
+      setLoader(false);
     } catch (error) {
       console.log(error.message);
     }
   };
 
+  const tagsStyles = {
+    body: {
+      color: 'black',
+    },
+  };
+
   return (
     <View style={styles.container}>
       <AuthHeader title="Event Details" />
-
+      <AppLoader loading={loader} />
       <ScrollView>
         <View
           activeOpacity={0.5}
@@ -119,9 +131,16 @@ const EventsDetails = props => {
               fontSize: wp(5),
               letterSpacing: 1,
             }}>
-            Timings:{' '}
-            {/* {Events?.time.length > 6 ? Events?.time.slice(0, 5) : Events?.time}{' '} */}
-            HRS
+            {Events?.month}{' '}{Events?.new_date}, {Events?.date?.length > 6
+              ? Events?.date?.slice(0, 4)
+              : Events?.date},
+            {' '}
+            {/* {Events?.time?.length > 6
+              ? Events?.time?.slice(0, 5)
+              : Events?.time} */}
+              {Events?.time}
+              {' '}
+            Onwards
           </Text>
 
           <View style={{marginVertical: hp(1.5)}}>
@@ -159,6 +178,7 @@ const EventsDetails = props => {
           <RenderHtml
             contentWidth={wp(100)}
             source={{html: Events?.discription}}
+            tagsStyles={tagsStyles}
           />
         </View>
       </ScrollView>

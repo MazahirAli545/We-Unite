@@ -30,6 +30,7 @@ import Design_2 from '../provider/local_Image_Provider/png/Design_2.png';
 import Design_3 from '../provider/local_Image_Provider/png/Design_3.png';
 import homePostCard from '../provider/local_Image_Provider/png/homePostCard.png';
 import globe from '../provider/local_Image_Provider/png/globe.png';
+import AllIcon from '../provider/local_Image_Provider/png/All.png';
 
 import {makeRequest} from '../api/ApiInfo';
 import {Dropdown} from 'react-native-element-dropdown';
@@ -92,9 +93,14 @@ const HomeScreen = props => {
 
       if (response) {
         const {Status, Data} = response;
+        const allOption = {
+          name: 'All',
+          id: 0,
+        };
+        const categoryWithAll = [allOption, ...Data];
 
         if (Status === true) {
-          setCategory(Data);
+          setCategory(categoryWithAll);
         }
       }
       setLoading(false);
@@ -166,14 +172,33 @@ const HomeScreen = props => {
               styles.categoryContainer,
               selectedCategory?.id === item.id && {backgroundColor: 'purple'},
             ]}>
-            <Image
+            {item?.name === 'All' ? (
+              <Image
+                source={AllIcon}
+                resizeMode="contain"
+                style={[
+                  styles.categoryIcon,
+                  selectedCategory?.id === item.id && {tintColor: '#fff'},
+                ]}
+              />
+            ) : (
+              <Image
+                source={{uri: item?.images}}
+                resizeMode="contain"
+                style={[
+                  styles.categoryIcon,
+                  selectedCategory?.id === item.id && {tintColor: '#fff'},
+                ]}
+              />
+            )}
+            {/* <Image
               source={{uri: item.images}}
               resizeMode="contain"
               style={[
                 styles.categoryIcon,
                 selectedCategory?.id === item.id && {tintColor: '#fff'},
               ]}
-            />
+            /> */}
           </TouchableOpacity>
         </LinearGradient>
         {/* <View style={{ flex: 1, alignSelf: 'center', marginTop: hp(1) }}>
@@ -188,7 +213,7 @@ const HomeScreen = props => {
           </Text>
         ))}
       </View> */}
-      <Text
+        <Text
           style={[
             styles.categoryName,
             selectedCategory?.id === item.id && {color: 'purple'},

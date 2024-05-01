@@ -31,7 +31,7 @@ import ShimmerPlaceholder from 'react-native-shimmer-placeholder';
 
 // create a component
 const DirectoryDetails = props => {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   const id = props.route?.params?.id;
 
@@ -49,27 +49,25 @@ const DirectoryDetails = props => {
       image: PostImage,
     },
   ]);
-  const [directory, setDirectory] = useState([
-    {
-      posted_by: 'Arbaz',
-      title: 'shree ram',
-      email: 'thepremad@gmail.com',
-      website: 'jhytrertyu',
-      facebook: 'jhgfrt6yui',
-      instagram: 'jhgtfrertyu',
-      cetogry: 'Select Categories',
-      linkedIn: 'jhgfdertyhjk',
-      tiktok: 'jhgftyu',
-      description: 'kjhgfrewertyui',
-      Offer: '10',
-      images: [
-        {
-          image:
-            'https://staging.premad.in/weunite/public/uploads/profile/1709398535_151221209ba30f4acb70e49b7ae03a64cfce993a7.png',
-        },
-      ],
-    },
-  ]);
+  const [directory, setDirectory] = useState({
+    posted_by: 'Arbaz',
+    title: 'shree ram',
+    email: 'thepremad@gmail.com',
+    website: 'jhytrertyu',
+    facebook: 'jhgfrt6yui',
+    instagram: 'jhgtfrertyu',
+    cetogry: 'Select Categories',
+    linkedIn: 'jhgfdertyhjk',
+    tiktok: 'jhgftyu',
+    description: 'kjhgfrewertyui',
+    Offer: '10',
+    images: [
+      {
+        image:
+          'https://staging.premad.in/weunite/public/uploads/profile/1709398535_151221209ba30f4acb70e49b7ae03a64cfce993a7.png',
+      },
+    ],
+  });
   console.log('detail', directory);
 
   useEffect(() => {
@@ -120,7 +118,6 @@ const DirectoryDetails = props => {
     );
   };
 
-  
   const handleWebsite = () => {
     const websiteURL = directory?.website;
     if (websiteURL) {
@@ -136,7 +133,7 @@ const DirectoryDetails = props => {
     if (recipientEmail) {
       Linking.openURL(`mailto:${recipientEmail}`);
     } else {
-      alert('Email is not Provided.')
+      alert('Email is not Provided.');
     }
   };
 
@@ -388,18 +385,36 @@ const DirectoryDetails = props => {
               justifyContent: 'space-around',
               width: '70%',
             }}>
-            <TouchableOpacity onPress={handleFacebook}>
-              <Image source={Facebook} style={{height: hp(6), width: hp(6)}} />
-            </TouchableOpacity>
-            <TouchableOpacity onPress={handleInsta}>
-              <Image source={Instagram} style={{height: hp(6), width: hp(6)}} />
-            </TouchableOpacity>
-            <TouchableOpacity onPress={handleLinkedin}>
-              <Image source={Linkedin} style={{height: hp(6), width: hp(6)}} />
-            </TouchableOpacity>
-            <TouchableOpacity onPress={handleTiktok}>
-              <Image source={TikTok} style={{height: hp(6), width: hp(6)}} />
-            </TouchableOpacity>
+            {directory.facebook && (
+              <TouchableOpacity onPress={handleFacebook}>
+                <Image
+                  source={Facebook}
+                  style={{height: hp(6), width: hp(6)}}
+                />
+              </TouchableOpacity>
+            )}
+            {directory?.instagram && (
+              <TouchableOpacity onPress={handleInsta}>
+                <Image
+                  source={Instagram}
+                  style={{height: hp(6), width: hp(6)}}
+                />
+              </TouchableOpacity>
+            )}
+            {directory?.linkedIn && (
+              <TouchableOpacity onPress={handleLinkedin}>
+                <Image
+                  source={Linkedin}
+                  style={{height: hp(6), width: hp(6)}}
+                />
+              </TouchableOpacity>
+            )}
+
+            {directory?.tiktok && (
+              <TouchableOpacity onPress={handleTiktok}>
+                <Image source={TikTok} style={{height: hp(6), width: hp(6)}} />
+              </TouchableOpacity>
+            )}
           </View>
 
           <View
@@ -417,7 +432,10 @@ const DirectoryDetails = props => {
               <Text style={{color: '#6C3082'}}>WE OFFER YOU:</Text>
               <Text style={{color: '#6B6B6B'}}>
                 {/* {directory?.Offer}  */}
-              {directory?.Offer.length > 20 ? directory?.Offer.slice(0, 20) + '...' : directory?.Offer}</Text>
+                {directory?.Offer?.length > 20
+                  ? directory?.Offer?.slice(0, 20) + '...'
+                  : directory?.Offer}
+              </Text>
             </View>
             <LinearGradient
               start={{x: 0, y: 0}}

@@ -20,16 +20,19 @@ import homePostCard from '../provider/local_Image_Provider/png/homePostCard.png'
 import Design from '../provider/local_Image_Provider/png/Design.png';
 import popularDirectory from '../provider/local_Image_Provider/png/popularDirectory.png';
 import { makeRequest } from '../api/ApiInfo';
+import AppLoader from '../component/AppLoader';
 
 // create a component
 const UpcomingEvents = props => {
   const [upcoming, setUpcoming] = useState([]);
+  const [loader, setLoader] = useState(false);
 
   useEffect(() => {
     getEvent();
   }, []);
 
   const getEvent = async () => {
+    setLoader(true);
     try {
       const response = await makeRequest('event_listing');
 
@@ -40,8 +43,10 @@ const UpcomingEvents = props => {
           setUpcoming(
             Data.filter(item => item.event_status === 'Upcoming'),
           );
+          setLoader(false);
         }
       }
+      setLoader(false);
     } catch (error) {
       console.log(error.message);
     }
@@ -53,7 +58,7 @@ const UpcomingEvents = props => {
 
   const postItem = ({item}) => {
     return (
-      <View style={{}}>
+      <View style={{marginHorizontal: hp(2)}}>
         <TouchableOpacity
           onPress={() => handleDetails(item?.id)}
           style={{
@@ -172,6 +177,7 @@ const UpcomingEvents = props => {
   return (
     <View style={styles.container}>
       <AuthHeader title="All Events" />
+      <AppLoader loading={loader} />
 
       <View style={{marginHorizontal: wp(6), marginVertical: hp(2)}}>
         <Text

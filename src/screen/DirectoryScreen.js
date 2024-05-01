@@ -29,6 +29,7 @@ import globe from '../provider/local_Image_Provider/png/globe.png';
 import profilePhoto from '../provider/local_Image_Provider/png/profilePhoto.png';
 import businessProfile from '../provider/local_Image_Provider/png/businessProfile.png';
 import Search from '../provider/local_Image_Provider/png/search.png';
+import AllIcon from '../provider/local_Image_Provider/png/All.png';
 
 import FooterComponent from '../component/FooterComponent';
 import {SafeAreaView} from 'react-native-safe-area-context';
@@ -45,9 +46,9 @@ const Directory = props => {
   const [country, setCountry] = useState([]);
   const [profile, setProfile] = useState([]);
   const [loading, setLoading] = useState(true); // State to manage loading
-
   const [category, setCategory] = useState([]);
   const [popular, setPopular] = useState([]);
+  const [searchDirectory, setSearchDirectory] = useState([]);
   const [directory, setDirectory] = useState([]);
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
 
@@ -101,6 +102,7 @@ const Directory = props => {
         if (Status === true) {
           let data = [...Data];
           setPopular(Data.filter(item => item?.Is_featured === 'on'));
+          setSearchDirectory(Data);
           if (selectedCountry?.id && selectedCategory?.id) {
             data = Data.filter(item => {
               item.country === selectedCountry.id?.toString() &&
@@ -135,9 +137,14 @@ const Directory = props => {
 
       if (response) {
         const {Status, Data} = response;
+        const allOption = {
+          name: 'All',
+          id: 0,
+        };
+        const categoryWithAll = [allOption, ...Data];
 
         if (Status === true) {
-          setCategory(Data);
+          setCategory(categoryWithAll);
         }
       }
       setLoading(false);
@@ -171,7 +178,7 @@ const Directory = props => {
   };
 
   // Filter directory data based on search query
-  const filteredDirectory = directory.filter(item =>
+  const filteredDirectory = searchDirectory.filter(item =>
     item?.title.toLowerCase().includes(search.toLowerCase()),
   );
 
@@ -202,14 +209,33 @@ const Directory = props => {
               styles.categoryContainer,
               selectedCategory?.id === item.id && {backgroundColor: 'purple'},
             ]}>
-            <Image
+            {item?.name === 'All' ? (
+              <Image
+                source={AllIcon}
+                resizeMode="contain"
+                style={[
+                  styles.categoryIcon,
+                  selectedCategory?.id === item.id && {tintColor: '#fff'},
+                ]}
+              />
+            ) : (
+              <Image
+                source={{uri: item?.images}}
+                resizeMode="contain"
+                style={[
+                  styles.categoryIcon,
+                  selectedCategory?.id === item.id && {tintColor: '#fff'},
+                ]}
+              />
+            )}
+            {/* <Image
               source={{uri: item?.images}}
               resizeMode="contain"
               style={[
                 styles.categoryIcon,
                 selectedCategory?.id === item.id && {tintColor: '#fff'},
               ]}
-            />
+            /> */}
           </TouchableOpacity>
         </LinearGradient>
         {/* <View style={{flex: 1, alignSelf: 'center', marginTop: hp(1)}}>
@@ -327,6 +353,12 @@ const Directory = props => {
                   fontStyle: 'italic',
                 }}>
                 {item?.posted_by}
+              </Text>
+              <Text style={{color: '#6B6B6B'}}>
+                {/* {directory?.Offer}  */}
+                {directory?.Offer?.length > 20
+                  ? directory?.Offer?.slice(0, 20) + '...'
+                  : directory?.Offer}
               </Text>
             </View>
           </TouchableOpacity>

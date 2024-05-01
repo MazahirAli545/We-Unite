@@ -262,7 +262,7 @@ const BusinessRegistration = props => {
           type: 'image/jpeg',
           uri: resizedImageURI.uri,
         });
-        handleInputs('profilePicture',  profilePicture);
+        handleInputs('profilePicture', profilePicture);
       }
     });
   };
@@ -294,7 +294,7 @@ const BusinessRegistration = props => {
         type: 'image/jpeg',
         uri: resizedImageURI.uri,
       });
-      handleInputs('profilePicture',  profilePicture);
+      handleInputs('profilePicture', profilePicture);
     } catch (error) {
       console.log(error);
     }
@@ -850,7 +850,6 @@ const BusinessRegistration = props => {
                 {MessageProvider.empty_businessImage}
               </Text>
             )}
-           
 
             <TextInput
               placeholder="BUSINESS NAME"
@@ -1122,7 +1121,7 @@ const BusinessRegistration = props => {
             )}
 
             <TextInput
-            multiline
+              multiline
               placeholder="BUSINESS DESCRIPTION"
               placeholderTextColor="#706F6F"
               textColor="#000"
@@ -1131,7 +1130,15 @@ const BusinessRegistration = props => {
                 handleInputs('description', text);
                 handleDescriptionChange(text);
               }}
-              style={[styles.inputContainer, {height:hp(25), borderRadius: wp(8), textAlignVertical: 'top', paddingVertical: hp(2)}]}
+              style={[
+                styles.inputContainer,
+                {
+                  height: hp(25),
+                  borderRadius: wp(8),
+                  textAlignVertical: 'top',
+                  paddingVertical: hp(2),
+                },
+              ]}
             />
             {error.description && (
               <Text
@@ -1268,7 +1275,7 @@ const BusinessRegistration = props => {
             )}
 
             <TextInput
-              placeholder="WEBSITE URL (PLEASE ENTER FULL LINK)"
+              placeholder="WEBSITE URL (PLEASE ENTER FULL URL)"
               placeholderTextColor="#706F6F"
               textColor="#000"
               value={website}

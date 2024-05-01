@@ -10,6 +10,8 @@ import {
   Alert,
   Switch,
   ScrollView,
+  TextInput,
+  ToastAndroid,
 } from 'react-native';
 import AuthHeader from '../component/AuthHeader';
 import FooterComponent from '../component/FooterComponent';
@@ -34,15 +36,26 @@ import {useIsFocused} from '@react-navigation/native';
 import ShimmerPlaceholder from 'react-native-shimmer-placeholder';
 import {FlatList} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
+import AppLoader from '../component/AppLoader';
 
 // create a component
 const Setting = props => {
   const {setMainRoute} = useContext(AuthContext);
   const [profile, setProfile] = useState([]);
+  console.log('pp', profile);
   const [isEnabled, setIsEnabled] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [manageModal, setManageModal] = useState(false);
+  const [offer, setOffer] = useState('');
+  const [loader, setLoader] = useState(false);
+
+  console.log('oo', offer);
 
   const focus = useIsFocused();
+
+  const handleManageChange = text => {
+    setOffer(text);
+  };
 
   const toggleSwitch = () => {
     handlerole();
@@ -130,6 +143,35 @@ const Setting = props => {
 
   const handlerole = () => {
     props.navigation.navigate('ChangeToBusinessProfile');
+  };
+
+  const handleSubmit = async () => {
+    const params = {
+      offer: offer,
+    };
+    setLoader(true);
+
+    makeRequest('edit_profile', params, true)
+      .then(result => {
+        setLoader(false);
+        const {Status} = result;
+        if (Status === true) {
+         setManageModal(false)
+          ToastAndroid.showWithGravity(
+            'Done',
+            ToastAndroid.LONG,
+            ToastAndroid.BOTTOM,
+          );
+        }
+      })
+      .catch(er => {
+        ToastAndroid.showWithGravity(
+          'Something went wrong! Please try again.',
+          ToastAndroid.LONG,
+          ToastAndroid.BOTTOM,
+        );
+        setLoader(false);
+      });
   };
 
   //  if (isEnabled === true) {
@@ -225,6 +267,7 @@ const Setting = props => {
   ) : (
     <View style={styles.container}>
       <AuthHeader title="Settings" />
+      <AppLoader loading={loader} />
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{flexGrow: 1, paddingBottom: hp(2)}}
@@ -304,38 +347,230 @@ const Setting = props => {
           </TouchableOpacity>
 
           {profile?.role === '2' ? (
+            <TouchableOpacity
+              onPress={() => {
+                if (manageModal === false) {
+                  setManageModal(true);
+                } else {
+                  setManageModal(false);
+                }
+              }}
+              style={{
+                marginHorizontal: wp(3),
+                marginBottom: manageModal === false ? hp(4) : hp(1),
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+              }}>
+              <View style={{flexDirection: 'row'}}>
+                <Image
+                  source={editIcon}
+                  style={{height: hp(3), width: hp(3)}}
+                />
+                <Text
+                  style={{
+                    color: '#706F6F',
+                    textTransform: 'uppercase',
+                    marginLeft: wp(2),
+                  }}>
+                  Manage Offers
+                </Text>
+              </View>
+              <View>
+                {manageModal === true ? (
+                  <View
+                    style={{
+                      backgroundColor: '#D60B52',
+                      borderRadius: wp(100),
+                      height: hp(3),
+                      aspectRatio: 1 / 1,
+                     alignItems: 'center',
+                     alignSelf: 'center'
+                      
+                    }}>
+                    <Text style={{color: '#fff', alignSelf: 'center'}}>x</Text>
+                  </View>
+                ) : (
+                  <Image
+                    source={arrowIcon}
+                    resizeMode="cover"
+                    style={{
+                      height: hp(2.5),
+                      aspectRatio: 1 / 1,
+                      borderRadius: wp(100),
+                    }}
+                  />
+                )}
+              </View>
+            </TouchableOpacity>
+          ) : null}
+
+          {manageModal == true && (
             <View
-            style={{
-              marginHorizontal: wp(3),
-              marginBottom: hp(4),
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-            }}>
-            <View style={{flexDirection: 'row'}}>
-              <Image source={editIcon} style={{height: hp(3), width: hp(3)}} />
-              <Text
+              style={{
+                marginHorizontal: wp(4),
+                backgroundColor: '#fff',
+                borderColor: '#ededed',
+                borderWidth: 1,
+                marginBottom: hp(2),
+                // paddingBottom: hp(3),
+                borderRadius: hp(1),
+                justifyContent: 'space-between',
+                elevation: 3,
+                // height: hp(9),
+              }}>
+              <View
                 style={{
-                  color: '#706F6F',
-                  textTransform: 'uppercase',
-                  marginLeft: wp(2),
+                  backgroundColor: '#fefefd',
+                  borderColor: '#ddd',
+                  borderWidth: 1,
+                  marginVertical: hp(1.5),
+                  paddingHorizontal: wp(3),
+                  borderRadius: hp(1),
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  height: hp(7),
+                  marginHorizontal: wp(3),
                 }}>
-                Manage Offers
-              </Text>
-            </View>
-            <View>
-              <Image
-                source={arrowIcon}
-                resizeMode="cover"
+                <TextInput
+                  placeholder={profile?.offer}
+                  placeholderTextColor="#000"
+                  value={offer}
+                  // maxLength={32345}
+                  onChangeText={text => handleManageChange(text)}
+                  style={{
+                    flex: 1,
+                    color: '#000',
+                    // fontFamily: Font.FontRegular,
+                    fontSize: wp(3.5),
+                  }}
+                />
+              </View>
+              <TouchableOpacity
+                onPress={handleSubmit}
                 style={{
-                  height: hp(2.5),
-                  aspectRatio: 1 / 1,
+                  // backgroundColor: color_font.colors.white,
+                  alignItems: 'center',
+                  paddingVertical: hp(1.5),
                   borderRadius: wp(100),
+                  marginHorizontal: wp(4),
+                  marginVertical: hp(1),
+                  borderWidth: 1,
+                  // borderColor: color_font.colors.red,
+                }}>
+                <Text
+                  style={
+                    {
+                      // color: color_font.colors.red,
+                      // fontFamily: color_font.fonts.roboto_Medium,
+                    }
+                  }>
+                  Manage Offers
+                </Text>
+              </TouchableOpacity>
+            </View>
+          )}
+          {/* <View 
+          style={{
+                marginHorizontal: wp(4),
+                backgroundColor: '#fff',
+                borderColor: '#ededed',
+                borderWidth: 1,
+                marginVertical: hp(1),
+                // paddingBottom: hp(3),
+                borderRadius: hp(1),
+
+                justifyContent: 'space-between',
+                // height: hp(9),
+              }}>
+                <TouchableOpacity
+              style={{
+                marginHorizontal: wp(3),
+                marginBottom: hp(4),
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+              }}>
+              <View style={{flexDirection: 'row'}}>
+                <Image
+                  source={editIcon}
+                  style={{height: hp(3), width: hp(3)}}
+                />
+                <Text
+                  style={{
+                    color: '#706F6F',
+                    textTransform: 'uppercase',
+                    marginLeft: wp(2),
+                  }}>
+                  Manage Offers
+                </Text>
+              </View>
+              <View>
+                <Image
+                  source={arrowIcon}
+                  resizeMode="cover"
+                  style={{
+                    height: hp(2.5),
+                    aspectRatio: 1 / 1,
+                    borderRadius: wp(100),
+                  }}
+                />
+              </View>
+            </TouchableOpacity>
+            <View
+              style={{
+                backgroundColor: '#fefefd',
+                borderColor: '#ddd',
+                borderWidth: 1,
+                marginVertical: hp(1.5),
+                paddingHorizontal: wp(3),
+                borderRadius: hp(1),
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                height: hp(7),
+                marginHorizontal: wp(3),
+              }}>
+              <TextInput
+                placeholder="Enter Your UPI"
+                placeholderTextColor="#000"
+                // value={upi}
+                // maxLength={32345}
+                // onChangeText={text => handleUpiChange(text)}
+                style={{
+                  flex: 1,
+                  color: '#000',
+                  // fontFamily: Font.FontRegular,
+                  fontSize: wp(4),
                 }}
               />
             </View>
-          </View>
-          ) : null}
-          
+            <TouchableOpacity
+              // onPress={() => {
+              //   setCheckUpi(!checkUpi);
+              //   handleSave();
+              //   getUpi();
+              // }}
+              style={{
+                // backgroundColor: color_font.colors.white,
+                alignItems: 'center',
+                paddingVertical: hp(1.5),
+                borderRadius: wp(100),
+                marginHorizontal: wp(4),
+                marginVertical: hp(1),
+                borderWidth: 1,
+                // borderColor: color_font.colors.red,
+              }}>
+              <Text
+                style={
+                  {
+                    // color: color_font.colors.red,
+                    // fontFamily: color_font.fonts.roboto_Medium,
+                  }
+                }>
+                Add UPI Id
+              </Text>
+            </TouchableOpacity>
+          </View> */}
 
           {/* {!isEnabled && ( */}
           <View
@@ -362,7 +597,11 @@ const Setting = props => {
               </Text>
             </View>
 
-            <View style={{borderRadius: wp(100), backgroundColor: isEnabled === false ? '#D90E55' : '#48BA68'}}>
+            <View
+              style={{
+                borderRadius: wp(100),
+                backgroundColor: isEnabled === false ? '#D90E55' : '#48BA68',
+              }}>
               <Switch
                 disabled={profile.role === '2'}
                 trackColor={{false: '#D90E55', true: '#48BA68'}}

@@ -1,12 +1,6 @@
 //import liraries
 import React, {Component, useState} from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ImageBackground,
-  Image,
-} from 'react-native';
+import {View, Text, StyleSheet, ImageBackground, Image} from 'react-native';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
@@ -34,29 +28,30 @@ const CreatePassword = props => {
           flex: 1,
           justifyContent: 'center',
         }}>
-          <Image
-            source={confirm}
-            resizeMode="center"
-            style={{height: hp(25), alignSelf: 'center', marginBottom: hp(2)}}
-          />
-          <Text style={{alignSelf: 'center', fontSize: wp(5), color: '#000'}}>
-            Password Changed
-          </Text>
-          <Text
-            style={{
-              alignSelf: 'center',
-              fontSize: wp(3.5),
-              color: '#000',
-              marginTop: hp(2),
-            }}>
-            You have successfully create new password.
-          </Text>
+        <Image
+          source={confirm}
+          resizeMode="center"
+          style={{height: hp(25), alignSelf: 'center', marginBottom: hp(2)}}
+        />
+        <Text style={{alignSelf: 'center', fontSize: wp(5), color: '#000'}}>
+          Successfully registeration
+        </Text>
+        <Text
+          style={{
+            alignSelf: 'center',
+            fontSize: wp(3.5),
+            color: '#000',
+            marginTop: hp(2),
+          }}>
+          You have successfully registered as a business. Please wait for the
+          admin's approval to log in to the app.
+        </Text>
 
-          <SubmitButton
-            title="BACK TO SIGN IN"
-            style={{marginTop: hp(15)}}
-            onPress={handleSignIn}
-          />
+        <SubmitButton
+          title="BACK TO SIGN IN"
+          style={{marginTop: hp(15)}}
+          onPress={handleSignIn}
+        />
       </View>
     </ImageBackground>
   );

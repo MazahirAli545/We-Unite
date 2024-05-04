@@ -63,12 +63,8 @@ const BusinessRegistration = props => {
     address: false,
     description: false,
     offer: false,
-    facebook: false,
-    instagram: false,
-    tiktok: false,
-    linkedin: false,
-    website: false,
   });
+  console.log('error', error);
 
   const [inputs, setInputs] = useState({
     businessName: '',
@@ -84,12 +80,8 @@ const BusinessRegistration = props => {
     address: '',
     description: '',
     offer: '',
-    facebook: '',
-    instagram: '',
-    tiktok: '',
-    linkedin: '',
-    website: '',
   });
+  console.log('inputs', inputs);
 
   const [businessName, setBusinessName] = useState('');
   const [ownerName, setOwnerName] = useState('');
@@ -118,6 +110,11 @@ const BusinessRegistration = props => {
   const [{cameraRef}, {takePicture}] = useCamera(null);
   const [loading, setLoading] = useState(true); // State to manage loading
   const [apiLoader, setApiLoader] = useState(false); // State to manage loading
+
+  useEffect(() => {
+    getBusinessCategory();
+    getCountry();
+  }, []);
 
   const handleBusinessNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
@@ -236,11 +233,6 @@ const BusinessRegistration = props => {
     setShowCamera(true);
   };
 
-  const handleShowCamera1 = () => {
-    setModalVisible1(false);
-    setShowCamera1(true);
-  };
-
   const handleProfilePicFileUpload = async () => {
     launchImageLibrary({mediaType: 'photo'}, async response => {
       if (!response.didCancel && !response.error) {
@@ -262,7 +254,15 @@ const BusinessRegistration = props => {
           type: 'image/jpeg',
           uri: resizedImageURI.uri,
         });
-        handleInputs('profilePicture', profilePicture);
+        setInputs({
+          ...inputs,
+          profilePicture: {
+            name: resizedImageURI.name,
+            type: 'image/jpeg',
+            uri: resizedImageURI.uri,
+          },
+        });
+        setError({...error, profilePicture: false});
       }
     });
   };
@@ -294,7 +294,15 @@ const BusinessRegistration = props => {
         type: 'image/jpeg',
         uri: resizedImageURI.uri,
       });
-      handleInputs('profilePicture', profilePicture);
+      setInputs({
+        ...inputs,
+        profilePicture: {
+          name: resizedImageURI.name,
+          type: 'image/jpeg',
+          uri: resizedImageURI.uri,
+        },
+      });
+      setError({...error, profilePicture: false});
     } catch (error) {
       console.log(error);
     }
@@ -342,7 +350,14 @@ const BusinessRegistration = props => {
           ...resizedImages.slice(0, 5 - businessImage.length),
           ...businessImage,
         ]);
-        handleInputs('businessImage', [...resizedImages]);
+        setInputs({
+          ...inputs,
+          businessImage: [
+            ...resizedImages.slice(0, 5 - businessImage.length),
+            ...businessImage,
+          ],
+        });
+        setError({...error, businessImage: false});
         setShowCamera1(false);
         setModalVisible1(false);
       }
@@ -387,11 +402,6 @@ const BusinessRegistration = props => {
     updatedImages.splice(index, 1);
     setbusinessImage(updatedImages);
   };
-
-  useEffect(() => {
-    getBusinessCategory();
-    getCountry();
-  }, []);
 
   const getBusinessCategory = async () => {
     setLoading(true);
@@ -525,11 +535,12 @@ const BusinessRegistration = props => {
 
     makeRequest('business_register', params, true)
       .then(result => {
+        console.log('result', result)
         setApiLoader(false);
         const {Status, message} = result;
         if (Status === true) {
           setLoading(false);
-          props.navigation.navigate('OtpScreen', {eMail: email});
+          props.navigation.navigate('OtpScreen', {eMail: email, sign: true});
         }
         ToastAndroid.showWithGravity(
           message,

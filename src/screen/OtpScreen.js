@@ -29,6 +29,8 @@ const OTP = ({route, navigation}) => {
   const {setMainRoute} = useContext(AuthContext);
   const email = route?.params?.eMail;
   console.log('eee', email);
+  const sign = route?.params?.sign;
+  console.log('sign', sign);
   const [otp, setOtp] = useState('');
   const [otpError, setOtpError] = useState(false);
   const [countdown, setCountdown] = useState(120);
@@ -64,7 +66,11 @@ const OTP = ({route, navigation}) => {
       .then(result => {
         const {Status, message} = result;
         if (Status === true) {
-          navigation.navigate('SignIn');
+          if (sign === false) {
+            navigation.navigate('SignIn');
+          } else {
+            navigation.navigate('PasswordSet');
+          }
         }
         setLoader(false);
         ToastAndroid.showWithGravity(

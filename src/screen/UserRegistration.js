@@ -56,7 +56,9 @@ const UserRegistration = props => {
     email: false,
     number: false,
     password: false,
+    profile: false
   });
+  console.log('error', error);
 
   const [inputs, setInputs] = useState({
     name: props.route?.params?.info?.givenName || '',
@@ -64,7 +66,9 @@ const UserRegistration = props => {
     email: props.route?.params?.info?.email || '',
     number: '',
     password: '',
+    profile: null
   });
+  console.log('inputs', inputs)
 
   const [loading, setLoading] = useState(true); // State to manage loading
 
@@ -79,7 +83,6 @@ const UserRegistration = props => {
   const [{cameraRef}, {takePicture}] = useCamera(null);
 
   const userInfo = props.route?.params?.info;
-  console.log('dat', userInfo);
 
   const handleNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
@@ -91,7 +94,7 @@ const UserRegistration = props => {
   const handleLastChange = text => {
     //  Remove non-alphabetic characters using a regular expression
     const sanitizedText = text.replace(/[^a-zA-Z\s]/g, '');
-    setError({...error, name: false});
+    setError({...error, lastName: false});
     setLastName(sanitizedText);
   };
 
@@ -154,7 +157,15 @@ const UserRegistration = props => {
           type: 'image/jpeg',
           uri: resizedImageURI.uri,
         });
-        handleInputs('profilePicture',  profilePicture);
+        setInputs({
+          ...inputs,
+          profile: {
+            name: resizedImageURI.name,
+            type: 'image/jpeg',
+            uri: resizedImageURI.uri,
+          },
+        });
+        setError({...error, profile: false});
       }
     });
   };
@@ -184,7 +195,15 @@ const UserRegistration = props => {
         type: 'image/jpeg',
         uri: resizedImageURI.uri,
       });
-      handleInputs('profilePicture',  profilePicture);
+      setInputs({
+        ...inputs,
+        profile: {
+          name: resizedImageURI.name,
+          type: 'image/jpeg',
+          uri: resizedImageURI.uri,
+        },
+      });
+      setError({...error, profile: false});
     } catch (error) {
       console.log(error);
     }
@@ -199,9 +218,11 @@ const UserRegistration = props => {
   const handleSignIn = () => {
     props.navigation.navigate('SignIn');
   };
+
   const handleTerm = () => {
     props.navigation.navigate('Terms');
   };
+
   const handlePrivacy = () => {
     props.navigation.navigate('PrivacyPolicy');
   };
@@ -243,9 +264,10 @@ const UserRegistration = props => {
     setLoading(true);
     makeRequest('user_register', params, true)
       .then(async result => {
+        console.log('res', result);
         if (result) {
           if (result.Status === true) {
-            props.navigation.navigate('OtpScreen', {eMail: inputs.email});
+            props.navigation.navigate('OtpScreen', {eMail: inputs.email,  sign: false});
           }
           ToastAndroid.showWithGravity(
             result.message,
@@ -548,7 +570,7 @@ const UserRegistration = props => {
               </View>
             )}
           </TouchableOpacity>
-          {error.profilePicture && (
+          {error.profile && (
             <Text
               style={{
                 color: '#D70000',

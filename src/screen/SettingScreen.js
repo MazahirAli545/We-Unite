@@ -41,7 +41,7 @@ import AppLoader from '../component/AppLoader';
 // create a component
 const Setting = props => {
   const {setMainRoute} = useContext(AuthContext);
-  const [profile, setProfile] = useState([]);
+  const [profile, setProfile] = useState({});
   console.log('pp', profile);
   const [isEnabled, setIsEnabled] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -156,12 +156,14 @@ const Setting = props => {
         setLoader(false);
         const {Status} = result;
         if (Status === true) {
-         setManageModal(false)
+          setManageModal(false);
           ToastAndroid.showWithGravity(
             'Done',
             ToastAndroid.LONG,
             ToastAndroid.BOTTOM,
           );
+          setOffer('');
+          getDetail();
         }
       })
       .catch(er => {
@@ -353,6 +355,7 @@ const Setting = props => {
                   setManageModal(true);
                 } else {
                   setManageModal(false);
+                  setOffer('');
                 }
               }}
               style={{
@@ -383,9 +386,8 @@ const Setting = props => {
                       borderRadius: wp(100),
                       height: hp(3),
                       aspectRatio: 1 / 1,
-                     alignItems: 'center',
-                     alignSelf: 'center'
-                      
+                      alignItems: 'center',
+                      alignSelf: 'center',
                     }}>
                     <Text style={{color: '#fff', alignSelf: 'center'}}>x</Text>
                   </View>
@@ -421,20 +423,31 @@ const Setting = props => {
               <View
                 style={{
                   backgroundColor: '#fefefd',
-                  borderColor: '#ddd',
-                  borderWidth: 1,
-                  marginVertical: hp(1.5),
-                  paddingHorizontal: wp(3),
-                  borderRadius: hp(1),
-                  flexDirection: 'row',
-                  alignItems: 'center',
+
+                  // borderWidth: 1,
+                  marginTop: hp(1.5),
+
+                  // flexDirection: 'row',
+                  // alignItems: 'center',
                   justifyContent: 'space-between',
-                  height: hp(7),
+                  // height: hp(7),
                   marginHorizontal: wp(3),
                 }}>
+                <View style={{flexDirection: 'row', flex: 1, borderWidth: 1}}>
+                  <Text style={{marginBottom: hp(1.5), color: '#000'}}>
+                    Current Offer :-
+                  </Text>
+                  <View style={{}}>
+                  <Text style={{marginBottom: hp(1.5), color: '#000',}}>
+                    {/* {profile?.offer} */} asdfghgjf asdfg asdfg zsdfg asdrfg
+                    asdfrtg asderftgh asdertg sdf
+                  </Text>
+                  </View>
+                </View>
+
                 <TextInput
-                  placeholder={profile?.offer}
-                  placeholderTextColor="#000"
+                  placeholder="Offer"
+                  placeholderTextColor="rgba(0,0,0,0.5"
                   value={offer}
                   // maxLength={32345}
                   onChangeText={text => handleManageChange(text)}
@@ -443,10 +456,15 @@ const Setting = props => {
                     color: '#000',
                     // fontFamily: Font.FontRegular,
                     fontSize: wp(3.5),
+                    borderWidth: 1,
+                    borderColor: '#ddd',
+                    borderRadius: hp(1),
+                    paddingHorizontal: wp(3),
                   }}
                 />
               </View>
-              <TouchableOpacity
+
+              {/* <TouchableOpacity
                 onPress={handleSubmit}
                 style={{
                   // backgroundColor: color_font.colors.white,
@@ -467,7 +485,10 @@ const Setting = props => {
                   }>
                   Manage Offers
                 </Text>
-              </TouchableOpacity>
+              </TouchableOpacity> */}
+              <View style={{marginBottom: hp(1.5)}}>
+                <SubmitButton title="Manage Offers" onPress={handleSubmit} />
+              </View>
             </View>
           )}
           {/* <View 
@@ -572,47 +593,85 @@ const Setting = props => {
             </TouchableOpacity>
           </View> */}
 
-          {/* {!isEnabled && ( */}
-          <View
-            disabled={profile.role === '2'}
-            // onPress={toggleSwitch}
-            style={{
-              marginHorizontal: wp(3),
-              marginBottom: hp(4),
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-            }}>
-            <View style={{flexDirection: 'row'}}>
-              <Image
-                source={changeRoleIcon}
-                style={{height: hp(3), width: hp(3)}}
-              />
-              <Text
-                style={{
-                  color: '#706F6F',
-                  textTransform: 'uppercase',
-                  marginLeft: wp(2),
-                }}>
-                Change to Business Profile
-              </Text>
-            </View>
-
+          {profile.role === '4' ? (
             <View
               style={{
-                borderRadius: wp(100),
-                backgroundColor: isEnabled === false ? '#D90E55' : '#48BA68',
+                marginHorizontal: wp(3),
+                marginBottom: hp(4),
+                flexDirection: 'row',
+                justifyContent: 'space-between',
               }}>
-              <Switch
-                disabled={profile.role === '2'}
-                trackColor={{false: '#D90E55', true: '#48BA68'}}
-                thumbColor={isEnabled ? '#f4f3f4' : '#f4f3f4'}
-                ios_backgroundColor="#3e3e3e"
-                onValueChange={toggleSwitch}
-                value={isEnabled}
-              />
+              <View style={{flexDirection: 'row'}}>
+                <Image
+                  source={changeRoleIcon}
+                  style={{height: hp(3), width: hp(3), tintColor: 'grey'}}
+                />
+                <Text
+                  style={{
+                    color: '#706F6F',
+                    textTransform: 'uppercase',
+                    marginLeft: wp(2),
+                  }}>
+                  Change to Business Profile
+                </Text>
+              </View>
+
+              <View
+                style={{
+                  borderRadius: wp(100),
+                  backgroundColor: 'grey',
+                }}>
+                <Switch
+                  disabled={true}
+                  trackColor={{false: 'grey', true: 'grey'}}
+                  thumbColor={isEnabled ? 'grey' : '#f4f3f4'}
+                  ios_backgroundColor="#3e3e3e"
+                  // onValueChange={toggleSwitch}
+                  value={true}
+                />
+              </View>
             </View>
-          </View>
-          {/* )} */}
+          ) : (
+            <View
+              disabled={profile.role === '2'}
+              // onPress={toggleSwitch}
+              style={{
+                marginHorizontal: wp(3),
+                marginBottom: hp(4),
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+              }}>
+              <View style={{flexDirection: 'row'}}>
+                <Image
+                  source={changeRoleIcon}
+                  style={{height: hp(3), width: hp(3)}}
+                />
+                <Text
+                  style={{
+                    color: '#706F6F',
+                    textTransform: 'uppercase',
+                    marginLeft: wp(2),
+                  }}>
+                  Change to Business Profile
+                </Text>
+              </View>
+
+              <View
+                style={{
+                  borderRadius: wp(100),
+                  backgroundColor: isEnabled === false ? '#D90E55' : '#48BA68',
+                }}>
+                <Switch
+                  disabled={profile.role === '2'}
+                  trackColor={{false: '#D90E55', true: '#48BA68'}}
+                  thumbColor={isEnabled ? '#f4f3f4' : '#f4f3f4'}
+                  ios_backgroundColor="#3e3e3e"
+                  onValueChange={toggleSwitch}
+                  value={isEnabled}
+                />
+              </View>
+            </View>
+          )}
 
           <View
             style={{

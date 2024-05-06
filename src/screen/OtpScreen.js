@@ -69,7 +69,7 @@ const OTP = ({route, navigation}) => {
           if (sign === false) {
             navigation.navigate('SignIn');
           } else {
-            navigation.navigate('PasswordSet');
+            navigation.navigate('PasswordSet', {convert: false});
           }
         }
         setLoader(false);

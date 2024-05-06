@@ -79,6 +79,7 @@ const LoginNavigator = () => {
       <Stack.Screen name="Terms" component={Terms} />
       <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
       <Stack.Screen name="About" component={About} />
+      <Stack.Screen name="PasswordSet" component={PasswordSet} />
     </Stack.Navigator>
   );
 };

@@ -42,6 +42,7 @@ import {CategoryContext, CountryContext} from '../provider/Context';
 
 import Video from 'react-native-video';
 import {Icon} from '@rneui/themed';
+import { StatusBar } from 'react-native';
 
 // create a component
 const HomeScreen = props => {
@@ -68,7 +69,7 @@ const HomeScreen = props => {
 
   const getDetail = async () => {
     try {
-      setLoading(true);
+      // setLoading(true);
       const response = await makeRequest('get_profile');
 
       if (response) {
@@ -77,10 +78,10 @@ const HomeScreen = props => {
         if (Status === true) {
           setProfile(Data);
           console.log(Data);
-          setLoading(false);
+          // setLoading(false);
         }
       }
-      setLoading(false);
+      // setLoading(false);
     } catch (error) {
       console.log(error.message);
     }
@@ -439,6 +440,10 @@ const HomeScreen = props => {
     </View>
   ) : (
     <SafeAreaView style={styles.container}>
+      <StatusBar
+        backgroundColor='#fff'
+        barStyle="dark-content"
+      />
       <Image
         source={backgroundDesign_1}
         style={{height: hp(25), aspectRatio: 1 / 1, alignSelf: 'flex-end'}}

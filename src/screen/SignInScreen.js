@@ -58,6 +58,7 @@ const SignInScreen = props => {
     email: '',
     password: '',
   });
+  console.log('inputs', inputs);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -154,12 +155,10 @@ const SignInScreen = props => {
     }
   };
 
-  useHardwareBackPress(() => {
-    props.navigation.navigate('ForgetPassword');
-  });
-
   const handleBack = () => {
     props.navigation.navigate('SignUP');
+    setEmail('');
+    setPassword('');
   };
 
   return loading ? (

@@ -13,9 +13,7 @@ import confirm from '../provider/local_Image_Provider/png/confirm.png';
 
 // create a component
 const CreatePassword = props => {
-  const handleSignIn = () => {
-    props.navigation.navigate('SignIn');
-  };
+  const check = props.route?.params?.convert;
 
   return (
     <ImageBackground
@@ -33,8 +31,15 @@ const CreatePassword = props => {
           resizeMode="center"
           style={{height: hp(25), alignSelf: 'center', marginBottom: hp(2)}}
         />
-        <Text style={{alignSelf: 'center', fontSize: wp(5), color: '#000'}}>
-          Successfully registeration
+        <Text
+          style={{
+            alignSelf: 'center',
+            fontSize: wp(5),
+            color: '#000',
+            marginHorizontal: wp(7),
+            textAlign: 'center',
+          }}>
+          Successfully Registered
         </Text>
         <Text
           style={{
@@ -42,15 +47,24 @@ const CreatePassword = props => {
             fontSize: wp(3.5),
             color: '#000',
             marginTop: hp(2),
+            textAlign: 'center',
+            marginHorizontal: wp(7),
           }}>
-          You have successfully registered as a business. Please wait for the
-          admin's approval to log in to the app.
+            {check === false ? `You have successfully registered as a business. Please wait for the admin's approval to log in to the app.` : `You have successfully registered as a business. Please wait for the admin's approval to log in to the app as a business user`}
+          
         </Text>
 
         <SubmitButton
-          title="BACK TO SIGN IN"
+          // title="BACK TO SIGN IN"
+          title={check === false ? 'BACK TO SIGN IN' : 'BACK'}
           style={{marginTop: hp(15)}}
-          onPress={handleSignIn}
+          onPress={() => {
+            if (check === false) {
+              props.navigation.navigate('SignIn');
+            } else {
+              props.navigation.navigate('Setting');
+            }
+          }}
         />
       </View>
     </ImageBackground>

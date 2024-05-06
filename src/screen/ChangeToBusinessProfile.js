@@ -25,6 +25,8 @@ import {useCamera} from 'react-native-camera-hooks';
 import ImageResizer from 'react-native-image-resizer';
 import Modal from 'react-native-modal';
 
+import isUrl from 'is-url';
+
 import {MessageProvider} from '..//provider/message_Provider/MessageProvider';
 import SubmitButton from '../component/SubmitButton';
 import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
@@ -49,6 +51,8 @@ import {FlatList} from 'react-native';
 const BusinessRegistration = props => {
   const [error, setError] = useState({
     businessName: false,
+    businessImage: false,
+    profilePicture: false,
     ownerName: false,
     lastName: false,
     email: false,
@@ -59,9 +63,12 @@ const BusinessRegistration = props => {
     description: false,
     offer: false,
   });
+  console.log('error', error);
 
   const [inputs, setInputs] = useState({
     businessName: '',
+    businessImage: [],
+    profilePicture: null,
     ownerName: '',
     lastName: '',
     email: '',
@@ -72,6 +79,7 @@ const BusinessRegistration = props => {
     description: '',
     offer: '',
   });
+  console.log('inputs', inputs);
 
   const [businessName, setBusinessName] = useState('');
   const [ownerName, setOwnerName] = useState('');
@@ -99,6 +107,11 @@ const BusinessRegistration = props => {
   const [{cameraRef}, {takePicture}] = useCamera(null);
   const [loading, setLoading] = useState(true); // State to manage loading
   const [apiLoader, setApiLoader] = useState(false); // State to manage loading
+
+  useEffect(() => {
+    getBusinessCategory();
+    getCountry();
+  }, []);
 
   const handleBusinessNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
@@ -238,6 +251,15 @@ const BusinessRegistration = props => {
           type: 'image/jpeg',
           uri: resizedImageURI.uri,
         });
+        setInputs({
+          ...inputs,
+          profilePicture: {
+            name: resizedImageURI.name,
+            type: 'image/jpeg',
+            uri: resizedImageURI.uri,
+          },
+        });
+        setError({...error, profilePicture: false});
       }
     });
   };
@@ -269,6 +291,15 @@ const BusinessRegistration = props => {
         type: 'image/jpeg',
         uri: resizedImageURI.uri,
       });
+      setInputs({
+        ...inputs,
+        profilePicture: {
+          name: resizedImageURI.name,
+          type: 'image/jpeg',
+          uri: resizedImageURI.uri,
+        },
+      });
+      setError({...error, profilePicture: false});
     } catch (error) {
       console.log(error);
     }
@@ -316,6 +347,14 @@ const BusinessRegistration = props => {
           ...resizedImages.slice(0, 5 - businessImage.length),
           ...businessImage,
         ]);
+        setInputs({
+          ...inputs,
+          businessImage: [
+            ...resizedImages.slice(0, 5 - businessImage.length),
+            ...businessImage,
+          ],
+        });
+        setError({...error, businessImage: false});
         setShowCamera1(false);
         setModalVisible1(false);
       }
@@ -361,11 +400,6 @@ const BusinessRegistration = props => {
     setbusinessImage(updatedImages);
   };
 
-  useEffect(() => {
-    getBusinessCategory();
-    getCountry();
-  }, []);
-
   const getBusinessCategory = async () => {
     try {
       setLoading(true);
@@ -381,6 +415,11 @@ const BusinessRegistration = props => {
       setLoading(false);
     } catch (error) {
       setLoading(false);
+      ToastAndroid.showWithGravity(
+        'Something went wrong! Please try again',
+        ToastAndroid.LONG,
+        ToastAndroid.BOTTOM,
+      );
       console.log(error.message);
     }
   };
@@ -400,19 +439,39 @@ const BusinessRegistration = props => {
       setLoading(false);
     } catch (error) {
       setLoading(false);
+      ToastAndroid.showWithGravity(
+        'Something went wrong! Please try again',
+        ToastAndroid.LONG,
+        ToastAndroid.BOTTOM,
+      );
       console.log(error.message);
     }
   };
 
-  
   const handleSubmit = async () => {
     const newErrors = {};
     let foundError = false;
 
     for (let key in inputs) {
-      if (!inputs[key]?.toString()?.trim()) {
+      if (
+        key === 'facebook' ||
+        key === 'instagram' ||
+        key === 'linkedin' ||
+        key === 'website' ||
+        key === 'tiktok'
+      ) {
+        if (inputs[key]?.toString()?.trim() && !isUrl(inputs[key])) {
+          newErrors[key] = true;
+          foundError = true;
+        }
+      } else if (!inputs[key]?.toString()?.trim()) {
         newErrors[key] = true;
         foundError = true;
+      } else if (key === 'number') {
+        if (inputs[key].length < 9) {
+          newErrors[key] = true;
+          foundError = true;
+        }
       }
       //  else if (key === 'email' && !isEmailAddress(inputs[key])) {
       //   newErrors[key] = true;
@@ -423,9 +482,15 @@ const BusinessRegistration = props => {
     setError(newErrors);
     if (foundError) return; // Prevent navigation if there are errors
 
+    if (businessImage === null) {
+      alert('Please upload a business image!');
+      return;
+    }
+
     const params = {
       business_name: inputs.businessName,
       owner_name: inputs.ownerName,
+      last_name: inputs.lastName,
       mobile: inputs.number,
       business_category: inputs.selectedCategory,
       country: inputs.selectedCountry,
@@ -453,7 +518,7 @@ const BusinessRegistration = props => {
         const {Status, message} = result;
         if (Status === true) {
           setLoading(false);
-          props.navigation.navigate('Setting');
+          props.navigation.navigate('PasswordSet', {convert: true});
         }
         ToastAndroid.showWithGravity(
           message,
@@ -616,6 +681,18 @@ const BusinessRegistration = props => {
                 />
               </TouchableOpacity>
             )}
+            {error.profilePicture && (
+              <Text
+                style={{
+                  color: '#D70000',
+                  fontSize: wp(3),
+                  fontWeight: '500',
+                  top: 5,
+                  marginHorizontal: wp(8),
+                }}>
+                {MessageProvider.empty_profile}
+              </Text>
+            )}
 
             <Modal
               style={{margin: 0}}
@@ -750,7 +827,18 @@ const BusinessRegistration = props => {
                 </Text>
               </View>
             </TouchableOpacity>
-            {/* )} */}
+            {error.businessImage && (
+              <Text
+                style={{
+                  color: '#D70000',
+                  fontSize: wp(3),
+                  fontWeight: '500',
+                  top: 5,
+                  marginHorizontal: wp(8),
+                }}>
+                {MessageProvider.empty_businessImage}
+              </Text>
+            )}
 
             <TextInput
               placeholder="BUSINESS NAME"
@@ -811,7 +899,7 @@ const BusinessRegistration = props => {
               }}
               style={styles.inputContainer}
             />
-            {error.ownerName && (
+            {error.lastName && (
               <Text
                 style={{
                   color: '#D70000',
@@ -820,7 +908,7 @@ const BusinessRegistration = props => {
                   top: 5,
                   marginHorizontal: wp(8),
                 }}>
-                {MessageProvider.empty_name}
+                {MessageProvider.empty_last}
               </Text>
             )}
 
@@ -990,7 +1078,7 @@ const BusinessRegistration = props => {
               </Text>
             )}
 
-<TextInput
+            <TextInput
               multiline
               placeholder="BUSINESS DESCRIPTION"
               placeholderTextColor="#706F6F"

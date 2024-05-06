@@ -17,123 +17,122 @@ import Home from '../provider/local_Image_Provider/png/Home.png';
 import Directory from '../provider/local_Image_Provider/png/Directory.png';
 import Events from '../provider/local_Image_Provider/png/Events.png';
 import Profile from '../provider/local_Image_Provider/png/Profile.png';
+import LinearGradient from 'react-native-linear-gradient';
 
 const TabView = props => {
   const navigation = useNavigation();
   const {title} = props;
 
   return (
-    <View style={styles.container}>
-      <Svg
-        style={{position: 'absolute', bottom: 0}}
-        xmlns="http://www.w3.org/2000/svg"
-        width="100%"
-        height="66"
-        viewBox="0 0 346 60">
-        {/* <Path
-          d="M788.5,526.5h346.6V456.446H998.24v2.372l-.344.941v.785h0v1.648l-.392.628v1.648l-.392.706v.941l-.392,1.02-.549,1.961-1.255,2.589-1.334,2.668-2.118,3.217-2.9,3.452-2.668,2.668-2.746,2.04-3.138,1.961-3.374,1.726-3.3,1.255-3.609,1.02-4,.706h-8.395l-.941-.314-2.589-.392-3.531-1.02-2.432-.941-2.668-1.255-3.138-1.8-3.3-2.589-2.746-2.432-2.2-2.511-2.511-3.374-2.275-4.08-1.726-4.237-1.1-4.629-.628-3.452v-3.3l-137.01.372Z"
-          transform="translate(-788.5 -456.071)"
-          fill={'#f1f1f1'}
-        /> */}
-      </Svg>
+    <View>
+      <LinearGradient
+        start={{x: 0, y: 0}}
+        end={{x: 1, y: 1}}
+        colors={['#FFF', '#FFF']}
+        style={styles.container}>
+        <TouchableOpacity
+          style={{alignItems: 'center'}}
+          onPress={() => navigation.navigate('Home')}>
+          <Image
+            source={Home}
+            resizeMode="cover"
+            style={[
+              styles.iconStyle,
+              {tintColor: title === 'Home' ? '#D60B52' : '#929291'},
+            ]}
+          />
 
-      <TouchableOpacity
-        style={{alignItems: 'center'}}
-        onPress={() => navigation.navigate('Home')}>
-        <Image
-          source={Home}
-          resizeMode="cover"
-          style={[
-            styles.iconStyle,
-            {tintColor: title === 'Home' ? '#D60B52' : '#929291'},
-          ]}
-        />
+          <Text
+            style={[
+              styles.footerText,
+              {
+                color: title === 'Home' ? '#D60B52' : '#929291',
+                // fontFamily: title === 'Home' ? 'Roboto-Bold' : 'Roboto-Regular',
+                fontWeight: title === "Home" ? '700' : '400',
+              },
+            ]}>
+            Home
+          </Text>
+        </TouchableOpacity>
 
-        <Text
-          style={[
-            styles.footerText,
-            {
-              color: title === 'Home' ? '#D60B52' : '#929291',
-              fontFamily: title === 'Home' ? 'Roboto-Bold' : 'Roboto-Regular',
-            },
-          ]}>
-          Home
-        </Text>
-      </TouchableOpacity>
+        <TouchableOpacity
+          style={{alignItems: 'center'}}
+          onPress={() => navigation.navigate('Directory')}>
+          <Image
+            source={Directory}
+            resizeMode="cover"
+            style={[
+              styles.iconStyle,
+              {tintColor: title === 'Directory' ? '#D60B52' : '#929291'},
+            ]}
+          />
 
-      <TouchableOpacity
-        style={{alignItems: 'center'}}
-        onPress={() => navigation.navigate('Directory')}>
-        <Image
-          source={Directory}
-          resizeMode="cover"
-          style={[
-            styles.iconStyle,
-            {tintColor: title === 'Directory' ? '#D60B52' : '#929291'},
-          ]}
-        />
+          <Text
+            style={[
+              styles.footerText,
+              {
+                color: title === 'Directory' ? '#D60B52' : '#929291',
+                // fontFamily:
+                  // title === 'Directory' ? 'Roboto-Bold' : 'Roboto-Regular',
+                  fontWeight: title === "Directory" ? '700' : '400',
+              },
+            ]}>
+            Directory
+          </Text>
+        </TouchableOpacity>
 
-        <Text
-          style={[
-            styles.footerText,
-            {
-              color: title === 'Directory' ? '#D60B52' : '#929291',
-              fontFamily:
-                title === 'Directory' ? 'Roboto-Bold' : 'Roboto-Regular',
-            },
-          ]}>
-          Directory
-        </Text>
-      </TouchableOpacity>
+        <TouchableOpacity
+          style={{alignItems: 'center'}}
+          onPress={() => navigation.navigate('Events')}>
+          <Image
+            source={Events}
+            resizeMode="cover"
+            style={[
+              styles.iconStyle,
+              {tintColor: title === 'Events' ? '#D60B52' : '#929291'},
+            ]}
+          />
 
-      <TouchableOpacity
-        style={{alignItems: 'center'}}
-        onPress={() => navigation.navigate('Events')}>
-        <Image
-          source={Events}
-          resizeMode="cover"
-          style={[
-            styles.iconStyle,
-            {tintColor: title === 'Events' ? '#D60B52' : '#929291'},
-          ]}
-        />
+          <Text
+            style={[
+              styles.footerText,
+              {
+                color: title === 'Events' ? '#D60B52' : '#929291',
+                // fontFamily:
+                //   title === 'Events' ? 'Roboto-Bold' : 'Roboto-Regular',
+                fontWeight: title === "Events" ? '700' : '400',
+              },
+            ]}>
+            Events
+          </Text>
+        </TouchableOpacity>
 
-        <Text
-          style={[
-            styles.footerText,
-            {
-              color: title === 'Events' ? '#D60B52' : '#929291',
-              fontFamily: title === 'Events' ? 'Roboto-Bold' : 'Roboto-Regular',
-            },
-          ]}>
-          Events
-        </Text>
-      </TouchableOpacity>
+        <TouchableOpacity
+          style={{alignItems: 'center'}}
+          onPress={() => navigation.navigate('Setting')}>
+          <Image
+            source={Profile}
+            resizeMode="cover"
+            style={[
+              styles.iconStyle,
+              {tintColor: title === 'Profile' ? '#D60B52' : '#929291'},
+            ]}
+          />
 
-      <TouchableOpacity
-        style={{alignItems: 'center'}}
-        onPress={() => navigation.navigate('Setting')}>
-        <Image
-          source={Profile}
-          resizeMode="cover"
-          style={[
-            styles.iconStyle,
-            {tintColor: title === 'Profile' ? '#D60B52' : '#929291'},
-          ]}
-        />
-
-        <Text
-          style={[
-            styles.footerText,
-            {
-              color: title === 'Profile' ? '#D60B52' : '#929291',
-              fontFamily:
-                title === 'Profile' ? 'Roboto-Bold' : 'Roboto-Regular',
-            },
-          ]}>
-          Profile
-        </Text>
-      </TouchableOpacity>
+          <Text
+            style={[
+              styles.footerText,
+              {
+                color: title === 'Profile' ? '#D60B52' : '#929291',
+                // fontFamily:
+                //   title === 'Profile' ? 'Roboto-Bold' : 'Roboto-Regular',
+                fontWeight: title === "Profile" ? '700' : '400',
+              },
+            ]}>
+            Profile
+          </Text>
+        </TouchableOpacity>
+      </LinearGradient>
     </View>
   );
 };
@@ -144,14 +143,17 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: wp(8),
-    paddingVertical: wp(3),
-    // marginHorizontal: wp(3),
+    paddingHorizontal: wp(5),
+    paddingVertical: wp(1.5),
+    elevation: 4,
+    shadowColor: '#000',
+    borderTopWidth: 0.3,
+    borderTopColor: '#ccc'
   },
   iconStyle: {
-    height: hp(3),
-    // aspectRatio: 1 / 1,
-    width: hp(2.3),
+    height: hp(4),
+    aspectRatio: 1 / 1,
+    marginTop: hp(1),
   },
   footerText: {
     fontSize: wp(3.5),

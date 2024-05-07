@@ -10,6 +10,7 @@ import OtpScreen from '../screen/OtpScreen';
 import ForgetOTP from '../screen/ForgetOTP';
 import CreatePassword from '../screen/CreatePassword';
 import PasswordSet from '../screen/PasswordSet';
+import RegisteredSuccess from '../screen/RegisteredSuccess';
 import HomeScreen from '../screen/HomeScreen';
 import DirectoryScreen from '../screen/DirectoryScreen';
 import EventsScreen from '../screen/EventsScreen';
@@ -47,6 +48,7 @@ const LogoutNavigator = () => {
       <Stack.Screen name="OtpScreen" component={OtpScreen} />
       <Stack.Screen name="ForgetOTP" component={ForgetOTP} />
       <Stack.Screen name="CreatePassword" component={CreatePassword} />
+      <Stack.Screen name="RegisteredSuccess" component={RegisteredSuccess} />
       <Stack.Screen name="PasswordSet" component={PasswordSet} />
       <Stack.Screen name="Terms" component={Terms} />
       <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
@@ -79,7 +81,7 @@ const LoginNavigator = () => {
       <Stack.Screen name="Terms" component={Terms} />
       <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
       <Stack.Screen name="About" component={About} />
-      <Stack.Screen name="PasswordSet" component={PasswordSet} />
+      <Stack.Screen name="RegisteredSuccess" component={RegisteredSuccess} />
     </Stack.Navigator>
   );
 };

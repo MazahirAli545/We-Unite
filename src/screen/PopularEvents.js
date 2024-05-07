@@ -20,65 +20,19 @@ import homePostCard from '../provider/local_Image_Provider/png/homePostCard.png'
 import Design from '../provider/local_Image_Provider/png/Design.png';
 import popularDirectory from '../provider/local_Image_Provider/png/popularDirectory.png';
 import {makeRequest} from '../api/ApiInfo';
+import AppLoader from '../component/AppLoader';
 
 // create a component
 const PopularEvents = props => {
-  const [popular, setPopular] = useState([
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-    {
-      id: 1,
-      name: 'Festival Chinatown',
-      date: '12 june',
-      location: 'Pontianak, Indonesia',
-      country: 'UAE',
-      image: 'image_url',
-    },
-  ]);
+  const [popular, setPopular] = useState([]);
+  const [loader, setLoader] = useState(false);
 
   useEffect(() => {
     getEvent();
   }, []);
 
   const getEvent = async () => {
+    setLoader(true);
     try {
       const response = await makeRequest('event_listing');
 
@@ -91,10 +45,13 @@ const PopularEvents = props => {
               item => item.status === 'on' && item.event_status === 'Upcoming',
             ),
           );
+          setLoader(false);
         }
       }
+      setLoader(false);
     } catch (error) {
       console.log(error.message);
+      setLoader(false);
     }
   };
 
@@ -106,12 +63,11 @@ const PopularEvents = props => {
     return (
       <View style={{}}>
         <TouchableOpacity
-         onPress={() => handleDetails(item?.id)}
+          onPress={() => handleDetails(item?.id)}
           style={{
             paddingVertical: hp(2.5),
             paddingHorizontal: wp(4),
             flexDirection: 'row',
-            // borderRadius: wp(6),
             marginVertical: hp(1),
             backgroundColor: '#F9F9F9',
             // borderWidth: 1,
@@ -140,7 +96,7 @@ const PopularEvents = props => {
           <View style={{flex: 1}}>
             <View
               style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-              <View style={{alignSelf: 'center'}}>
+              <View style={{alignSelf: 'center', flex: 1}}>
                 <Text
                   style={{
                     color: '#D60B52',
@@ -166,6 +122,7 @@ const PopularEvents = props => {
                   paddingHorizontal: wp(2),
                   alignItems: 'center',
                   borderRadius: wp(100),
+                  justifyContent: 'center'
                 }}>
                 <Text
                   style={{
@@ -175,44 +132,10 @@ const PopularEvents = props => {
                   }}>
                   {/* 12{'\n'} */}
                   {item?.month} {'\n'}
-                  <Text>
-                  {item?.new_date}
-                  </Text>
+                  <Text>{item?.new_date}</Text>
                 </Text>
               </View>
             </View>
-
-            {/* <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                marginTop: hp(1),
-              }}>
-              <TouchableOpacity>
-                <Text
-                  style={{
-                    color: '#6C3082',
-                    fontSize: wp(4),
-                    //   fontStyle: 'italic',
-                    marginTop: hp(1),
-                    textTransform: 'uppercase',
-                  }}>
-                  Read More
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity>
-                <Text
-                  style={{
-                    color: '#6C3082',
-                    fontSize: wp(4),
-                    //   fontStyle: 'italic',
-                    marginTop: hp(1),
-                    textTransform: 'uppercase',
-                  }}>
-                  Add to Calender
-                </Text>
-              </TouchableOpacity>
-            </View> */}
           </View>
         </TouchableOpacity>
       </View>
@@ -222,6 +145,7 @@ const PopularEvents = props => {
   return (
     <View style={styles.container}>
       <AuthHeader title="All Events" />
+      <AppLoader loading={loader} />
 
       <View style={{marginHorizontal: wp(6), marginVertical: hp(2)}}>
         <Text

@@ -71,23 +71,6 @@ const BusinessProfile = props => {
   });
 
   const [inputs, setInputs] = useState({
-    first_name: 'Arpit',
-    last_name: null,
-    email: 'arpitpremad@gmail.com',
-    mobile: '97990849000',
-    business_name: null,
-    country: null,
-    address: null,
-    business_description: null,
-    profile:
-      'https://13198102.com/public/uploads/profile/17104945962218_profile_pic.jpeg',
-    facebook: null,
-    instagram: null,
-    role: '3',
-    tiktok: null,
-    linkedIn: null,
-    dob: null,
-    images: [],
   });
   console.log('db', inputs);
 
@@ -346,6 +329,7 @@ const BusinessProfile = props => {
       });
   };
 
+
   const handleSubmit = async () => {
     const params = {
       name: inputs.first_name,
@@ -488,7 +472,7 @@ const BusinessProfile = props => {
           contentContainerStyle={{flex: 1}}> */}
         <ScrollView>
           <View style={{flex: 1, justifyContent: 'center'}}>
-            {!inputs?.profile.uri ? (
+            {!inputs?.profile?.uri ? (
               <TouchableOpacity
                 onPress={handleCombinedUpload}
                 style={{alignSelf: 'center', marginBottom: hp(2)}}>

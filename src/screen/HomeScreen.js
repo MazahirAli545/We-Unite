@@ -343,7 +343,7 @@ const HomeScreen = props => {
                 alignSelf: 'center',
                 textAlign: 'justify',
               }}>
-              {item.description}
+              {item.description} 
             </Text>
           </View>
         </View>
@@ -471,6 +471,7 @@ const HomeScreen = props => {
               fontWeight: '500',
               // fontStyle: 'italic',
               fontFamily: 'Lobster-Regular',
+              flex: 1
             }}>
             Hey {profile?.first_name}, how are you?
           </Text>

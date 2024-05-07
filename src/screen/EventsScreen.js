@@ -234,6 +234,7 @@ const Events = props => {
                 marginBottom: hp(1),
                 textTransform: 'uppercase',
                 fontSize: wp(3.5),
+                textAlign: 'center'
               }}>
               {item?.name}
             </Text>
@@ -242,8 +243,9 @@ const Events = props => {
                 color: '#8F959D',
                 fontSize: wp(3.5),
                 fontStyle: 'italic',
+                textAlign: 'center'
               }}>
-              {item?.location}
+              {item?.location} 
             </Text>
           </View>
         </View>
@@ -288,14 +290,14 @@ const Events = props => {
           <View style={{flex: 1}}>
             <View
               style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-              <View style={{alignSelf: 'center'}}>
+              <View style={{alignSelf: 'center', flex: 1}}>
                 <Text
                   style={{
                     color: '#D60B52',
                     fontSize: wp(4.5),
                     textTransform: 'uppercase',
                   }}>
-                  {item?.name}
+                  {item?.name} 
                 </Text>
                 <Text
                   style={{
@@ -314,6 +316,7 @@ const Events = props => {
                   paddingHorizontal: wp(2),
                   alignItems: 'center',
                   borderRadius: wp(100),
+                  justifyContent: 'center'
                 }}>
                 <Text
                   style={{
@@ -493,9 +496,9 @@ const Events = props => {
                 fontSize: wp(4.5),
                 fontWeight: '500',
                 fontFamily: 'Lobster-Regular',
+                flex: 1
               }}>
-              Hey {profile.first_name}, what are you {'\n'}exploring today,
-              Lovely?
+              Hey {profile.first_name}, what are you {'\n'}exploring today, Lovely?
             </Text>
 
             <View style={{flexDirection: 'row'}}>

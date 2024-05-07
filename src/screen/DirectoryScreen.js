@@ -340,9 +340,9 @@ const Directory = props => {
             <Image
               source={{uri: item?.image}}
               resizeMode="cover"
-              style={{width: wp(25), aspectRatio: 12 / 10}}
+              style={{width: wp(25), aspectRatio: 12 / 10, alignSelf: 'center'}}
             />
-            <View style={{marginLeft: wp(4), alignSelf: 'center'}}>
+            <View style={{marginLeft: wp(4), alignSelf: 'center', flex: 1}}>
               <Text style={{color: '#D60B52', fontSize: wp(4.5)}}>
                 {item?.title}
               </Text>
@@ -355,10 +355,10 @@ const Directory = props => {
                 {item?.posted_by}
               </Text>
               <Text style={{color: '#6B6B6B'}}>
-                {/* {directory?.Offer}  */}
-                {directory?.Offer?.length > 20
+                {directory?.Offer}
+                {/* {directory?.Offer?.length > 20
                   ? directory?.Offer?.slice(0, 20) + '...'
-                  : directory?.Offer}
+                  : directory?.Offer} */}
               </Text>
             </View>
           </TouchableOpacity>
@@ -488,10 +488,10 @@ const Directory = props => {
               fontSize: wp(4.5),
               fontWeight: '500',
               fontFamily: 'Lobster-Regular',
+              flex: 1,
               // fontStyle: 'italic',
             }}>
-            Hey {profile.first_name}, what are you {'\n'}exploring today,
-            Lovely?
+            Hey {profile.first_name}, what are you {'\n'}exploring today, Lovely?
           </Text>
 
           <View style={{flexDirection: 'row'}}>

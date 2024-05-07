@@ -67,31 +67,8 @@ const BusinessProfile = props => {
     linkedin: false,
     website: false,
   });
-
-  const [inputs, setInputs] = useState({
-    first_name: 'Arpit',
-    last_name: null,
-    email: 'arpitpremad@gmail.com',
-    mobile: '97990849000',
-    business_name: null,
-    business_category: null,
-    country: null,
-    address: null,
-    business_description: null,
-    profile: {
-      uri: 'https://13198102.com/public/uploads/profile/17104945962218_profile_pic.jpeg',
-    },
-    facebook: null,
-    instagram: null,
-    role: '3',
-    tiktok: null,
-    linkedIn: null,
-    website: null,
-    dob: null,
-    images: [],
-  });
-
-  console.log('pro', inputs.profile);
+  const [inputs, setInputs] = useState({});
+  console.log('inputs', inputs);
 
   const [businessName, setBusinessName] = useState('');
   const [ownerName, setOwnerName] = useState('');
@@ -100,6 +77,7 @@ const BusinessProfile = props => {
   const [number, setNumber] = useState('');
   const [category, setCategory] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('');
+  console.log('sc', selectedCategory);
   const [country, setCountry] = useState([]);
   const [selectedCountry, setSelectedCountry] = useState('');
   const [password, setPassword] = useState('');
@@ -410,6 +388,25 @@ const BusinessProfile = props => {
     props.navigation.navigate('SignIn');
   };
 
+  console.log('aaa', {
+    business_name: inputs.business_name,
+    name: inputs.first_name,
+    last_name: inputs.last_name,
+    mobile: inputs.mobile,
+    business_category: inputs.business_category,
+    country: inputs.country,
+    email: inputs.email,
+    address: inputs.address,
+    business_description: inputs.business_description,
+    offer: inputs.offer,
+    // profile: inputs.profile,
+    facebook: inputs.facebook,
+    instagram: inputs.instagram,
+    tiktok: inputs.tiktok,
+    linkedIn: inputs.linkedIn,
+    website: inputs.website,
+  });
+
   const handleSubmit = async () => {
     // const newErrors = {};
     // let foundError = false;
@@ -449,8 +446,8 @@ const BusinessProfile = props => {
       name: inputs.first_name,
       last_name: inputs.last_name,
       mobile: inputs.mobile,
-      business_category: inputs.business_category,
-      country: inputs.country,
+      business_category: selectedCategory,
+      country: selectedCountry,
       email: inputs.email,
       address: inputs.address,
       business_description: inputs.business_description,
@@ -753,7 +750,7 @@ const BusinessProfile = props => {
             </ScrollView>
 
             <TouchableOpacity
-              disabled={inputs.images.length >= 5}
+              disabled={inputs.images?.length >= 5}
               onPress={handleBusinessFileUpload}
               activeOpacity={0.8}
               style={[
@@ -940,7 +937,7 @@ const BusinessProfile = props => {
               // onBlur={() => setIsFocus(false)}
               onChange={item => {
                 handleInputs({...inputs, business_category: item.id});
-                // setIsFocus(false);
+                setSelectedCategory(item.id);
               }}
             />
 
@@ -971,6 +968,7 @@ const BusinessProfile = props => {
               value={inputs.country}
               onChange={item => {
                 handleInputs({...inputs, country: item.id});
+                setSelectedCountry(item.id);
               }}
             />
 

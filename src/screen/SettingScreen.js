@@ -433,14 +433,13 @@ const Setting = props => {
                   // height: hp(7),
                   marginHorizontal: wp(3),
                 }}>
-                <View style={{flexDirection: 'row', flex: 1, borderWidth: 1}}>
+                <View style={{flexDirection: 'row', flex: 1}}>
                   <Text style={{marginBottom: hp(1.5), color: '#000'}}>
-                    Current Offer :-
+                    Current Offer :- {' '}
                   </Text>
-                  <View style={{}}>
+                  <View style={{flex: 1}}>
                   <Text style={{marginBottom: hp(1.5), color: '#000',}}>
-                    {/* {profile?.offer} */} asdfghgjf asdfg asdfg zsdfg asdrfg
-                    asdfrtg asderftgh asdertg sdf
+                    {profile?.offer} 
                   </Text>
                   </View>
                 </View>

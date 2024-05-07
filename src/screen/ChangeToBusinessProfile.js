@@ -518,7 +518,7 @@ const BusinessRegistration = props => {
         const {Status, message} = result;
         if (Status === true) {
           setLoading(false);
-          props.navigation.navigate('PasswordSet', {convert: true});
+          props.navigation.navigate('RegisteredSuccess', {convert: true});
         }
         ToastAndroid.showWithGravity(
           message,

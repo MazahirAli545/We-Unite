@@ -39,7 +39,7 @@ const CreatePassword = props => {
             marginHorizontal: wp(7),
             textAlign: 'center',
           }}>
-          Successfully Registered
+          Password Changed
         </Text>
         <Text
           style={{
@@ -50,21 +50,14 @@ const CreatePassword = props => {
             textAlign: 'center',
             marginHorizontal: wp(7),
           }}>
-            {check === false ? `You have successfully registered as a business. Please wait for the admin's approval to log in to the app.` : `You have successfully registered as a business. Please wait for the admin's approval to log in to the app as a business user`}
-          
+            You have successfully create new password.
         </Text>
 
         <SubmitButton
           // title="BACK TO SIGN IN"
-          title={check === false ? 'BACK TO SIGN IN' : 'BACK'}
+          title='BACK TO SIGN IN'
           style={{marginTop: hp(15)}}
-          onPress={() => {
-            if (check === false) {
-              props.navigation.navigate('SignIn');
-            } else {
-              props.navigation.navigate('Setting');
-            }
-          }}
+          onPress={() => props.navigation.navigate('SignIn')}
         />
       </View>
     </ImageBackground>

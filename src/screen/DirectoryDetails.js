@@ -35,40 +35,7 @@ const DirectoryDetails = props => {
 
   const id = props.route?.params?.id;
 
-  const [image, setImage] = useState([
-    {
-      image: PostImage,
-    },
-    {
-      image: PostImage,
-    },
-    {
-      image: PostImage,
-    },
-    {
-      image: PostImage,
-    },
-  ]);
-  const [directory, setDirectory] = useState({
-    posted_by: 'Arbaz',
-    title: 'shree ram',
-    email: 'thepremad@gmail.com',
-    website: 'jhytrertyu',
-    facebook: 'jhgfrt6yui',
-    instagram: 'jhgtfrertyu',
-    cetogry: 'Select Categories',
-    linkedIn: 'jhgfdertyhjk',
-    tiktok: 'jhgftyu',
-    description: 'kjhgfrewertyui',
-    Offer: '10',
-    images: [
-      {
-        image:
-          'https://staging.premad.in/weunite/public/uploads/profile/1709398535_151221209ba30f4acb70e49b7ae03a64cfce993a7.png',
-      },
-    ],
-  });
-  console.log('detail', directory);
+  const [directory, setDirectory] = useState({});
 
   useEffect(() => {
     getDirectory();
@@ -262,8 +229,8 @@ const DirectoryDetails = props => {
     <View style={styles.container}>
       <AuthHeader title={directory?.title} />
 
-      <ScrollView showsVerticalScrollIndicator={false}>
-        <View style={{marginHorizontal: wp(6)}}>
+      <ScrollView style={{flex: 1}} showsVerticalScrollIndicator={false}>
+        <View style={{marginHorizontal: wp(6), flex: 1}}>
           <FlatList
             data={directory?.images}
             horizontal={true}
@@ -372,6 +339,7 @@ const DirectoryDetails = props => {
             }}>
             About My Business
           </Text>
+
           <Text
             style={{color: '#706F6F', marginVertical: hp(1), fontSize: wp(4)}}>
             {directory?.description}
@@ -428,13 +396,10 @@ const DirectoryDetails = props => {
               justifyContent: 'space-between',
               marginVertical: hp(2),
             }}>
-            <View>
+            <View style={{flex: 1}}>
               <Text style={{color: '#6C3082'}}>WE OFFER YOU:</Text>
-              <Text style={{color: '#6B6B6B'}}>
-                {/* {directory?.Offer}  */}
-                {directory?.Offer?.length > 20
-                  ? directory?.Offer?.slice(0, 20) + '...'
-                  : directory?.Offer}
+              <Text numberOfLines={2} style={{color: '#6B6B6B'}}>
+                {directory?.Offer} 
               </Text>
             </View>
             <LinearGradient

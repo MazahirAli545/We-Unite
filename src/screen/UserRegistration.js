@@ -227,6 +227,15 @@ const UserRegistration = props => {
     props.navigation.navigate('PrivacyPolicy');
   };
 
+  console.log({
+    name: inputs.name,
+    last_name: inputs.lastName,
+    email: inputs.email,
+    mobile: inputs.number,
+    password: inputs.password,
+    profile: profilePicture,
+  })
+
   const handleSubmit = () => {
     const newErrors = {};
     let foundError = false;
@@ -375,7 +384,7 @@ const UserRegistration = props => {
             placeholder="FIRST NAME"
             placeholderTextColor="#706F6F"
             textColor="#000"
-            value={inputs.name}
+            value={name}
             onChangeText={text => {
               handleInputs('name', text);
               handleNameChange(text);
@@ -398,7 +407,7 @@ const UserRegistration = props => {
             placeholder="LAST NAME"
             placeholderTextColor="#706F6F"
             textColor="#000"
-            value={inputs.lastName}
+            value={lastName}
             onChangeText={text => {
               handleInputs('lastName', text);
               handleLastChange(text);

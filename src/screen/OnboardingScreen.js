@@ -19,6 +19,7 @@ import OnBoarding_Image from '../provider/local_Image_Provider/png/OnBoarding_Im
 import logo from '../provider/local_Image_Provider/png/logo.png';
 
 import SubmitButton from '../component/SubmitButton';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 // create a component
 const Onboarding = props => {
@@ -31,109 +32,111 @@ const Onboarding = props => {
   };
 
   return (
-    <ImageBackground
-      source={OnBoarding_Image}
-      resizeMode="cover"
-      style={styles.container}>
-      <LinearGradient
-        colors={[
-          'rgba(255, 255, 255, 0)',
-          'rgba(255, 255, 255, 0)',
-          'rgba(255, 255, 255, 0.5)',
-          'rgba(255, 255, 255, 0.9)',
-          'rgba(255, 255, 255, 0.9)',
-          'rgba(255, 255, 255, 0.9)',
-          'rgba(255, 255, 255, 0.9)',
-          'rgba(255, 255, 255, 0.9)',
-        ]}
-        style={{
-          height: '90%',
-          justifyContent: 'flex-end',
-        }}>
-        <View
+    <SafeAreaView style={{flex: 1}}>
+      <ImageBackground
+        source={OnBoarding_Image}
+        resizeMode="cover"
+        style={styles.container}>
+        <LinearGradient
+          colors={[
+            'rgba(255, 255, 255, 0)',
+            'rgba(255, 255, 255, 0)',
+            'rgba(255, 255, 255, 0.5)',
+            'rgba(255, 255, 255, 0.9)',
+            'rgba(255, 255, 255, 0.9)',
+            'rgba(255, 255, 255, 0.9)',
+            'rgba(255, 255, 255, 0.9)',
+            'rgba(255, 255, 255, 0.9)',
+          ]}
           style={{
-            // alignItems: 'center',
-            // justifyContent: 'center',
-            marginTop: hp(25),
-            // flexDirection: 'column',
+            height: '90%',
+            justifyContent: 'flex-end',
           }}>
-          <Image
-            source={logo}
-            resizeMode="center"
-            style={{
-              height: hp(20),
-              aspectRatio: 1.3 / 1,
-              //   marginVertical: hp(1),
-              alignSelf: 'center',
-            }}
-          />
-          <Text
-            style={{
-              fontSize: wp(6),
-              letterSpacing: wp(3),
-              color: '#6C3082',
-              fontWeight: '700',
-              // marginVertical: hp(2),
-              alignSelf: 'center',
-              marginBottom: hp(6),
-              fontFamily: 'Poppins-Medium',
-            }}>
-            WELCOME
-          </Text>
-          <Text
-            style={{
-              fontSize: wp(3.8),
-              fontWeight: '400',
-              color: '#706F6F',
-              marginVertical: hp(1),
-              alignSelf: 'center',
-              fontStyle: 'italic',
-              fontFamily: 'Poppins-LightItalic',
-            }}>
-            Where Networking Starts For Women.
-          </Text>
-
-          <SubmitButton
-            title="GET STARTED"
-            onPress={handleStarted}
-            style={{
-              marginTop: hp(3),
-            }}
-          />
-
           <View
             style={{
-              alignSelf: 'center',
-              flexDirection: 'row',
-              marginTop: hp(3),
-              marginVertical: hp(1),
+              // alignItems: 'center',
+              // justifyContent: 'center',
+              marginTop: hp(25),
+              // flexDirection: 'column',
             }}>
+            <Image
+              source={logo}
+              resizeMode="center"
+              style={{
+                height: hp(20),
+                aspectRatio: 1.3 / 1,
+                //   marginVertical: hp(1),
+                alignSelf: 'center',
+              }}
+            />
             <Text
               style={{
-                fontSize: wp(3),
-                color: '#706F6F',
-                fontFamily: 'Poppins-Light',
-                fontWeight: '400',
+                fontSize: wp(6),
+                letterSpacing: wp(3),
+                color: '#6C3082',
+                fontWeight: '700',
+                // marginVertical: hp(2),
+                alignSelf: 'center',
+                marginBottom: hp(6),
+                fontFamily: 'Poppins-Medium',
               }}>
-              Already have an account?
+              WELCOME
             </Text>
-            <TouchableOpacity
-              style={{marginLeft: wp(1)}}
-              onPress={handleSignIn}>
+            <Text
+              style={{
+                fontSize: wp(3.8),
+                fontWeight: '400',
+                color: '#706F6F',
+                marginVertical: hp(1),
+                alignSelf: 'center',
+                fontStyle: 'italic',
+                fontFamily: 'Poppins-LightItalic',
+              }}>
+              Where Networking Starts For Women.
+            </Text>
+
+            <SubmitButton
+              title="GET STARTED"
+              onPress={handleStarted}
+              style={{
+                marginTop: hp(3),
+              }}
+            />
+
+            <View
+              style={{
+                alignSelf: 'center',
+                flexDirection: 'row',
+                marginTop: hp(3),
+                marginVertical: hp(1),
+              }}>
               <Text
                 style={{
-                  color: '#D60B52',
                   fontSize: wp(3),
-                  fontWeight: '700',
-                  fontFamily: 'Poppins-Medium',
+                  color: '#706F6F',
+                  fontFamily: 'Poppins-Light',
+                  fontWeight: '400',
                 }}>
-                SIGN IN
+                Already have an account?
               </Text>
-            </TouchableOpacity>
+              <TouchableOpacity
+                style={{marginLeft: wp(1)}}
+                onPress={handleSignIn}>
+                <Text
+                  style={{
+                    color: '#D60B52',
+                    fontSize: wp(3),
+                    fontWeight: '700',
+                    fontFamily: 'Poppins-Medium',
+                  }}>
+                  SIGN IN
+                </Text>
+              </TouchableOpacity>
+            </View>
           </View>
-        </View>
-      </LinearGradient>
-    </ImageBackground>
+        </LinearGradient>
+      </ImageBackground>
+    </SafeAreaView>
   );
 };
 

@@ -11,6 +11,7 @@ import {
   TouchableOpacity,
   ToastAndroid,
   Alert,
+  Platform,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -31,6 +32,7 @@ import ic_show from '../provider/local_Image_Provider/png/ic_show.png';
 import ic_hide from '../provider/local_Image_Provider/png/ic_hide.png';
 import AppLoader from '../component/AppLoader';
 import {makeRequest} from '../api/ApiInfo';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 // create a component
 const SignInScreen = ({navigation}) => {
@@ -73,11 +75,11 @@ const SignInScreen = ({navigation}) => {
             navigation.navigate('ForgetOTP', {email});
           }
           setLoader(false);
-          ToastAndroid.showWithGravity(
-            message,
-            ToastAndroid.LONG,
-            ToastAndroid.BOTTOM,
-          );
+          // ToastAndroid.showWithGravity(
+          //   message,
+          //   ToastAndroid.LONG,
+          //   ToastAndroid.BOTTOM,
+          // );
         })
         .catch(e => {
           ToastAndroid.showWithGravity(
@@ -98,82 +100,87 @@ const SignInScreen = ({navigation}) => {
   };
 
   return (
-    <ImageBackground
-      source={BackgroundImage_1}
-      resizeMode="cover"
-      style={styles.container}>
-      <View
-        style={{
-          backgroundColor: 'rgba(255, 255, 255, 0.95 )',
-          flex: 1,
-        }}>
-        <AppLoader loading={loader} />
-        <AuthHeader title="FORGOT YOUR PASSWORD" />
-        <KeyboardAwareScrollView
-          keyboardShouldPersistTaps="handled"
-          style={{flex: 1}}
-          contentContainerStyle={{flex: 1}}>
-          <View style={{flex: 1, justifyContent: 'center'}}>
-            <Text
-              style={{
-                fontSize: wp(6),
-                color: '#6C3082',
-                fontWeight: '600',
-                marginVertical: hp(2),
-                alignSelf: 'center',
-                textAlign: 'center',
-                letterSpacing: 2,
-                fontFamily: 'Poppins-Medium',
-              }}>
-              ENTER YOUR EMAIL
-            </Text>
-            <TextInput
-              placeholder="EMAIL"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              // value={name}
-              onChangeText={text => {
-                handleInputs('email', text);
-                handleEmailChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-            {error.email && (
+    <SafeAreaView style={{flex: 1}}>
+      <ImageBackground
+        source={BackgroundImage_1}
+        resizeMode="cover"
+        style={styles.container}>
+        <View
+          style={{
+            backgroundColor: 'rgba(255, 255, 255, 0.95 )',
+            flex: 1,
+          }}>
+          <AppLoader loading={loader} />
+          <AuthHeader title="FORGOT YOUR PASSWORD" />
+          <KeyboardAwareScrollView
+            keyboardShouldPersistTaps="handled"
+            style={{flex: 1}}
+            contentContainerStyle={{flex: 1}}>
+            <View style={{flex: 1, justifyContent: 'center'}}>
               <Text
                 style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(5),
+                  fontSize: wp(6),
+                  color: '#6C3082',
+                  fontWeight: '600',
                   marginVertical: hp(2),
+                  alignSelf: 'center',
+                  textAlign: 'center',
+                  letterSpacing: 2,
+                  fontFamily: 'Poppins-Medium',
                 }}>
-                {MessageProvider.valid_email}
+                ENTER YOUR EMAIL
               </Text>
-            )}
+              <TextInput
+                placeholder="EMAIL"
+                placeholderTextColor="#706F6F"
+                textColor="#000"
+                // value={name}
+                onChangeText={text => {
+                  handleInputs('email', text);
+                  handleEmailChange(text);
+                }}
+                style={Platform.select({
+                  ios: [styles.inputContainer, {paddingVertical: hp(2)}],
+                  android: styles.inputContainer,
+                })}
+              />
+              {error.email && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(5),
+                    marginVertical: hp(2),
+                  }}>
+                  {MessageProvider.valid_email}
+                </Text>
+              )}
 
-            <Text
-              style={{
-                textAlign: 'center',
-                alignSelf: 'center',
-                marginHorizontal: wp(8),
-                fontSize: wp(3.5),
-                color: '#828282',
-                fontFamily: 'Poppins-Regular',
-              }}>
-              Please check your Inbox, if you are not seeing {'\n'} the email,
-              please check your Junk folder.
-            </Text>
+              <Text
+                style={{
+                  textAlign: 'center',
+                  alignSelf: 'center',
+                  marginHorizontal: wp(8),
+                  fontSize: wp(3.5),
+                  color: '#828282',
+                  fontFamily: 'Poppins-Regular',
+                }}>
+                Please check your Inbox, if you are not seeing {'\n'} the email,
+                please check your Junk folder.
+              </Text>
 
-            <SubmitButton
-              title="SEND OTP"
-              style={{marginTop: hp(20)}}
-              onPress={handleSent}
-            />
-          </View>
-        </KeyboardAwareScrollView>
-      </View>
-    </ImageBackground>
+              <SubmitButton
+                title="SEND OTP"
+                style={{marginTop: hp(20)}}
+                onPress={handleSent}
+              />
+            </View>
+          </KeyboardAwareScrollView>
+        </View>
+      </ImageBackground>
+    </SafeAreaView>
   );
 };
 

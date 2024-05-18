@@ -23,6 +23,7 @@ import BackgroundImage_1 from '../provider/local_Image_Provider/png/BackgroundIm
 import {AuthContext} from '../provider/Context';
 import {makeRequest} from '../api/ApiInfo';
 import {NavigationContainer} from '@react-navigation/native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 // create a component
 const ForgetOTP = ({route, navigation}) => {
@@ -88,79 +89,81 @@ const ForgetOTP = ({route, navigation}) => {
   };
 
   return (
-    <ImageBackground
-      source={BackgroundImage_1}
-      resizeMode="cover"
-      style={styles.container}>
-      <View
-        style={{
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          flex: 1,
-        }}>
-        <AppLoader loading={loader} />
-        <AuthHeader title="EMAIL VERFICATION" />
-        <KeyboardAwareScrollView
-          style={{flex: 1}}
-          keyboardShouldPersistTaps="handled">
-          <Text
-            style={{
-              fontWeight: '500',
-              fontSize: wp(6),
-              alignSelf: 'center',
-              letterSpacing: wp(1),
-              color: '#6C3082',
-              marginHorizontal: wp(5),
-              marginTop: hp(6),
-              marginBottom: hp(4),
-              textAlign: 'center',
-              textTransform: 'uppercase',
-              lineHeight: hp(6),
-            }}>
-            Enter 4-digit {'\n'}
-            <Text>Verification code</Text>
-          </Text>
+    <SafeAreaView style={{flex: 1}}>
+      <ImageBackground
+        source={BackgroundImage_1}
+        resizeMode="cover"
+        style={styles.container}>
+        <View
+          style={{
+            backgroundColor: 'rgba(255, 255, 255, 0.95)',
+            flex: 1,
+          }}>
+          <AppLoader loading={loader} />
+          <AuthHeader title="EMAIL VERFICATION" />
+          <KeyboardAwareScrollView
+            style={{flex: 1}}
+            keyboardShouldPersistTaps="handled">
+            <Text
+              style={{
+                fontWeight: '500',
+                fontSize: wp(6),
+                alignSelf: 'center',
+                letterSpacing: wp(1),
+                color: '#6C3082',
+                marginHorizontal: wp(5),
+                marginTop: hp(6),
+                marginBottom: hp(4),
+                textAlign: 'center',
+                textTransform: 'uppercase',
+                lineHeight: hp(6),
+              }}>
+              Enter 4-digit {'\n'}
+              <Text>Verification code</Text>
+            </Text>
 
-          <Text
-            style={{
-              marginHorizontal: wp(8),
-              color: '#828282',
-              alignSelf: 'center',
-              textAlign: 'center',
-              lineHeight: hp(4),
-            }}>
-            Code has been sent to your email. This code will expired in{' '}
-            {formatTime(countdown)}
-          </Text>
+            <Text
+              style={{
+                marginHorizontal: wp(8),
+                color: '#828282',
+                alignSelf: 'center',
+                textAlign: 'center',
+                lineHeight: hp(4),
+              }}>
+              Code has been sent to your email. This code will expired in{' '}
+              {formatTime(countdown)}
+            </Text>
 
-          <View style={styles.otpContainer}>
-            <OTPInput
-              code={otp}
-              setCode={setOtp}
-              maximumLength={4}
-              setOtpError={setOtpError}
-            />
-          </View>
+            <View style={styles.otpContainer}>
+              <OTPInput
+                code={otp}
+                setCode={setOtp}
+                maximumLength={4}
+                setOtpError={setOtpError}
+              />
+            </View>
 
-          <Text
-            style={{
-              color: '#D70000',
-              fontSize: wp(3),
-              fontWeight: '500',
-              marginHorizontal: wp(5),
-            }}>
-            {/* {otpError
+            <Text
+              style={{
+                color: '#D70000',
+                fontSize: wp(3),
+                fontWeight: '500',
+                marginHorizontal: wp(5),
+              }}>
+              {/* {otpError
               ? `The code that you've entered is incorrect please try again.`
               : ''} */}
-          </Text>
+            </Text>
 
-          <SubmitButton
-            title="Submit"
-            style={{marginTop: hp(10)}}
-            onPress={submit}
-          />
-        </KeyboardAwareScrollView>
-      </View>
-    </ImageBackground>
+            <SubmitButton
+              title="Submit"
+              style={{marginTop: hp(10)}}
+              onPress={submit}
+            />
+          </KeyboardAwareScrollView>
+        </View>
+      </ImageBackground>
+    </SafeAreaView>
   );
 };
 

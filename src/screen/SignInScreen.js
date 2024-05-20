@@ -11,6 +11,7 @@ import {
   TouchableOpacity,
   ToastAndroid,
   FlatList,
+  Platform,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -45,6 +46,7 @@ import ShimmerPlaceholder from 'react-native-shimmer-placeholder';
 import google from '../provider/local_Image_Provider/png/google.png';
 import AuthHeader from '../component/AuthHeader';
 import UserRegistration from './eeee';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 // create a component
 const SignInScreen = props => {
@@ -95,7 +97,7 @@ const SignInScreen = props => {
       const usrInfo = await GoogleSignin.signIn();
 
       props.navigation.navigate('UserRegistration', {info: usrInfo.user});
-      console.log(usrInfo);
+      console.log('usrInfo', usrInfo);
     } catch (error) {
       console.log(error);
     }
@@ -142,11 +144,15 @@ const SignInScreen = props => {
 
           setMainRoute('LoginStack');
         }
-        ToastAndroid.showWithGravity(
-          message,
-          ToastAndroid.LONG,
-          ToastAndroid.TOP,
-        );
+        if (Platform.OS == 'ios') {
+          alert(message);
+        } else {
+          ToastAndroid.showWithGravity(
+            message,
+            ToastAndroid.LONG,
+            ToastAndroid.TOP,
+          );
+        }
       }
       setLoading(false);
     } catch (error) {
@@ -205,205 +211,209 @@ const SignInScreen = props => {
       />
     </View>
   ) : (
-    <ImageBackground
-      source={BackgroundImage_1}
-      resizeMode="cover"
-      style={styles.container}>
-      <View
-        style={{
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          flex: 1,
-        }}>
+    <SafeAreaView style={{flex: 1}}>
+      <ImageBackground
+        source={BackgroundImage_1}
+        resizeMode="cover"
+        style={styles.container}>
         <View
           style={{
-            paddingHorizontal: wp(7),
-            marginTop: hp(4),
+            backgroundColor: 'rgba(255, 255, 255, 0.95)',
+            flex: 1,
           }}>
-          <View style={styles.homeContainer}>
-            <TouchableOpacity onPress={handleBack}>
-              <Image
-                source={back_button}
-                style={[
-                  styles.backIconContainer,
-                  {height: hp(2.7), aspectRatio: 1 / 1},
-                ]}
-              />
-            </TouchableOpacity>
-            <Text
-              style={{
-                fontWeight: '500',
-                color: '#6C3082',
-                fontSize: wp(4.5),
-                textTransform: 'uppercase',
-                marginLeft: wp(30),
-              }}>
-              Sign In
-            </Text>
-          </View>
-        </View>
-        <KeyboardAwareScrollView
-          keyboardShouldPersistTaps="handled"
-          style={{flex: 1}}
-          contentContainerStyle={{flexGrow: 1, paddingBottom: hp(2)}}>
-          <View style={{flex: 1}}>
-            <Text
-              style={{
-                color: '#6C3082',
-                textAlign: 'center',
-                fontSize: wp(6),
-                fontFamily: 'Lobster-Regular',
-              }}>
-              So glad you’re back, Habibti!
-            </Text>
-
-            <Text
-              style={{
-                fontSize: wp(3.7),
-                fontWeight: '400',
-                color: '#706F6F',
-                marginTop: hp(2),
-                alignSelf: 'center',
-                textAlign: 'center',
-                fontStyle: 'italic',
-                fontFamily: 'Poppins-Italic',
-              }}>
-              Enhance your search experience by remaining {'\n'} signed in to
-              your account
-            </Text>
-
-            <View style={{marginHorizontal: wp(8)}}>
-              <TextInput
-                placeholder="EMAIL"
-                placeholderTextColor="#706F6F"
-                textColor="#000"
-                value={email}
-                onChangeText={text => {
-                  handleInputs('email', text);
-                  handleEmailChange(text);
-                }}
-                style={styles.inputContainer}
-              />
-              {error.email && (
-                <Text
-                  style={{
-                    color: '#D70000',
-                    fontSize: wp(3),
-                    fontWeight: '500',
-                    top: 5,
-                    marginHorizontal: wp(8),
-                  }}>
-                  {MessageProvider.valid_email}
-                </Text>
-              )}
-
-              <View style={styles.inputContainer}>
-                <TextInput
-                  placeholder="PASSWORD"
-                  placeholderTextColor={'#706F6F'}
-                  textColor="#000"
-                  style={styles.formText}
-                  value={password}
-                  secureTextEntry={hidePassword}
-                  onChangeText={text => {
-                    handleInputs('password', text);
-                    handlePasswordChange(text);
-                  }}
+          <View
+            style={{
+              paddingHorizontal: wp(7),
+              marginTop: hp(4),
+            }}>
+            <View style={styles.homeContainer}>
+              <TouchableOpacity onPress={handleBack}>
+                <Image
+                  source={back_button}
+                  style={[
+                    styles.backIconContainer,
+                    {height: hp(2.7), aspectRatio: 1 / 1},
+                  ]}
                 />
+              </TouchableOpacity>
+              <Text
+                style={{
+                  fontWeight: '500',
+                  color: '#6C3082',
+                  fontSize: wp(4.5),
+                  textTransform: 'uppercase',
+                  marginLeft: wp(30),
+                }}>
+                Sign In
+              </Text>
+            </View>
+          </View>
+          <KeyboardAwareScrollView
+            keyboardShouldPersistTaps="handled"
+            style={{flex: 1}}
+            contentContainerStyle={{flexGrow: 1, paddingBottom: hp(2)}}>
+            <View style={{flex: 1}}>
+              <Text
+                style={{
+                  color: '#6C3082',
+                  textAlign: 'center',
+                  fontSize: wp(6),
+                  fontFamily: 'Lobster-Regular',
+                }}>
+                So glad you’re back, Habibti!
+              </Text>
 
-                <TouchableOpacity
-                  activeOpacity={0.8}
-                  style={styles.touchAbleButton}
-                  onPress={setPasswordVisibility}>
-                  <Image
-                    source={hidePassword ? ic_hide : ic_show}
-                    style={[styles.buttonImage, {tintColor: '#ABB3BB'}]}
+              <Text
+                style={{
+                  fontSize: wp(3.7),
+                  fontWeight: '400',
+                  color: '#706F6F',
+                  marginTop: hp(2),
+                  alignSelf: 'center',
+                  textAlign: 'center',
+                  fontStyle: 'italic',
+                  fontFamily: 'Poppins-Italic',
+                }}>
+                Enhance your search experience by remaining {'\n'} signed in to
+                your account
+              </Text>
+
+              <View style={{marginHorizontal: wp(8)}}>
+                <TextInput
+                  placeholder="EMAIL"
+                  placeholderTextColor="#706F6F"
+                  textColor="#000"
+                  value={email}
+                  onChangeText={text => {
+                    handleInputs('email', text);
+                    handleEmailChange(text);
+                  }}
+                  style={Platform.select({
+                    ios: [styles.inputContainer, {paddingVertical: hp(2)}],
+                    android: styles.inputContainer,
+                  })}
+                />
+                {error.email && (
+                  <Text
+                    style={{
+                      color: '#D70000',
+                      fontSize: wp(3),
+                      fontWeight: '500',
+                      top: 5,
+                      marginHorizontal: wp(8),
+                    }}>
+                    {MessageProvider.valid_email}
+                  </Text>
+                )}
+
+                <View style={styles.inputContainer}>
+                  <TextInput
+                    placeholder="PASSWORD"
+                    placeholderTextColor={'#706F6F'}
+                    textColor="#000"
+                    style={styles.formText}
+                    value={password}
+                    secureTextEntry={hidePassword}
+                    onChangeText={text => {
+                      handleInputs('password', text);
+                      handlePasswordChange(text);
+                    }}
                   />
+
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    style={styles.touchAbleButton}
+                    onPress={setPasswordVisibility}>
+                    <Image
+                      source={hidePassword ? ic_hide : ic_show}
+                      style={[styles.buttonImage, {tintColor: '#ABB3BB'}]}
+                    />
+                  </TouchableOpacity>
+                </View>
+                {error.password && (
+                  <Text
+                    style={{
+                      color: '#D70000',
+                      fontSize: wp(3),
+                      fontWeight: '500',
+                      top: 5,
+                      marginHorizontal: wp(8),
+                    }}>
+                    {MessageProvider.password}
+                  </Text>
+                )}
+
+                <TouchableOpacity onPress={handleForget}>
+                  <Text
+                    style={{
+                      color: '#D70000',
+                      fontSize: wp(4),
+                      fontWeight: '500',
+                      alignSelf: 'flex-end',
+                      marginTop: hp(2),
+                      fontFamily: 'Poppins-Regular',
+                    }}>
+                    Forgot Password?
+                  </Text>
                 </TouchableOpacity>
               </View>
-              {error.password && (
-                <Text
-                  style={{
-                    color: '#D70000',
-                    fontSize: wp(3),
-                    fontWeight: '500',
-                    top: 5,
-                    marginHorizontal: wp(8),
-                  }}>
-                  {MessageProvider.password}
-                </Text>
-              )}
 
-              <TouchableOpacity onPress={handleForget}>
-                <Text
-                  style={{
-                    color: '#D70000',
-                    fontSize: wp(4),
-                    fontWeight: '500',
-                    alignSelf: 'flex-end',
-                    marginTop: hp(2),
-                    fontFamily: 'Poppins-Regular',
-                  }}>
-                  Forgot Password?
-                </Text>
-              </TouchableOpacity>
-            </View>
-
-            <SubmitButton
-              title="SIGN IN"
-              style={{marginTop: hp(4)}}
-              onPress={handleHome}
-            />
-
-            <View
-              style={{
-                flexDirection: 'row',
-                alignSelf: 'center',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                marginHorizontal: wp(8),
-                marginVertical: hp(2),
-                marginTop: hp(4),
-              }}>
-              <View style={styles.verticalLine} />
-              <Text style={{color: '#ABB3BB'}}>Or</Text>
-              <View style={styles.verticalLine} />
-            </View>
-
-            {/* <NormalButton title="CONTINUE WITH GOOGLE" /> */}
-
-            <TouchableOpacity
-              onPress={signIn}
-              style={[
-                {
-                  paddingVertical: hp(2.5),
-                  borderColor: '#D0D0D0',
-                  borderWidth: 1,
-                  borderRadius: wp(100),
-                  marginHorizontal: hp(5),
-                  marginTop: hp(2),
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexDirection: 'row',
-                },
-              ]}>
-              <Image
-                source={google}
-                style={{height: hp(3), width: hp(3), marginRight: wp(4)}}
+              <SubmitButton
+                title="SIGN IN"
+                style={{marginTop: hp(4)}}
+                onPress={handleHome}
               />
-              <Text
+
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignSelf: 'center',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  marginHorizontal: wp(8),
+                  marginVertical: hp(2),
+                  marginTop: hp(4),
+                }}>
+                <View style={styles.verticalLine} />
+                <Text style={{color: '#ABB3BB'}}>Or</Text>
+                <View style={styles.verticalLine} />
+              </View>
+
+              {/* <NormalButton title="CONTINUE WITH GOOGLE" /> */}
+
+              <TouchableOpacity
+                onPress={signIn}
                 style={[
                   {
-                    alignSelf: 'center',
+                    paddingVertical: hp(2.5),
+                    borderColor: '#D0D0D0',
+                    borderWidth: 1,
+                    borderRadius: wp(100),
+                    marginHorizontal: hp(5),
+                    marginTop: hp(2),
+                    alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#000',
-                    textTransform: 'uppercase',
+                    flexDirection: 'row',
                   },
                 ]}>
-                CONTINUE WITH GOOGLE
-              </Text>
-            </TouchableOpacity>
+                <Image
+                  source={google}
+                  style={{height: hp(3), width: hp(3), marginRight: wp(4)}}
+                />
+                <Text
+                  style={[
+                    {
+                      alignSelf: 'center',
+                      justifyContent: 'center',
+                      color: '#000',
+                      textTransform: 'uppercase',
+                    },
+                  ]}>
+                  CONTINUE WITH GOOGLE
+                </Text>
+              </TouchableOpacity>
 
-            {/* <View style={{alignSelf: 'center'}}>
+              {/* <View style={{alignSelf: 'center'}}>
               <GoogleSigninButton
                 style={{width: wp(80), height: 48}}
                 size={GoogleSigninButton.Size.Wide}
@@ -411,10 +421,11 @@ const SignInScreen = props => {
                 onPress={signIn}
               />
             </View> */}
-          </View>
-        </KeyboardAwareScrollView>
-      </View>
-    </ImageBackground>
+            </View>
+          </KeyboardAwareScrollView>
+        </View>
+      </ImageBackground>
+    </SafeAreaView>
   );
 };
 

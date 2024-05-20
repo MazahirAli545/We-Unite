@@ -46,6 +46,7 @@ import {BASE_URL, makeRequest} from '../api/ApiInfo';
 import {async_keys, storeData} from '../api/UserPreference';
 import {Dropdown} from 'react-native-element-dropdown';
 import {FlatList} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 // create a component
 const BusinessRegistration = props => {
@@ -535,7 +536,7 @@ const BusinessRegistration = props => {
 
     makeRequest('business_register', params, true)
       .then(result => {
-        console.log('result', result)
+        console.log('result', result);
         setApiLoader(false);
         const {Status, message} = result;
         if (Status === true) {
@@ -624,950 +625,954 @@ const BusinessRegistration = props => {
       />
     </View>
   ) : (
-    <ImageBackground
-      source={BackgroundImage_1}
-      resizeMode="cover"
-      style={styles.container}>
-      <View
-        style={{
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          //   backgroundColor: '#000',
-          flex: 1,
-        }}>
-        <AuthHeader title="Business REGISTRATION" />
+    <SafeAreaView style={{flex: 1}}>
+      <ImageBackground
+        source={BackgroundImage_1}
+        resizeMode="cover"
+        style={styles.container}>
+        <View
+          style={{
+            backgroundColor: 'rgba(255, 255, 255, 0.95)',
+            //   backgroundColor: '#000',
+            flex: 1,
+          }}>
+          <AuthHeader title="Business REGISTRATION" />
 
-        {apiLoader && (
-          <View
-            style={{
-              position: 'absolute',
-              height: hp(100),
-              width: wp(100),
-              justifyContent: 'center',
-              alignItems: 'center',
-              zIndex: 999,
-            }}>
+          {apiLoader && (
             <View
               style={{
-                backgroundColor: '#000',
-                padding: wp(3),
-                borderRadius: 3,
+                position: 'absolute',
+                height: hp(100),
+                width: wp(100),
+                justifyContent: 'center',
+                alignItems: 'center',
+                zIndex: 999,
               }}>
-              <ActivityIndicator color="#fff" size="large" />
+              <View
+                style={{
+                  backgroundColor: '#000',
+                  padding: wp(3),
+                  borderRadius: 3,
+                }}>
+                <ActivityIndicator color="#fff" size="large" />
+              </View>
             </View>
-          </View>
-        )}
-        {/* <KeyboardAwareScrollView
+          )}
+          {/* <KeyboardAwareScrollView
           keyboardShouldPersistTaps="handled"
           style={{flex: 1}}
           contentContainerStyle={{flex: 1}}> */}
-        <ScrollView>
-          <View style={{flex: 1, justifyContent: 'center'}}>
-            {profilePicture === null ? (
-              <TouchableOpacity
-                onPress={handleCombinedUpload}
-                style={{alignSelf: 'center', marginBottom: hp(2)}}>
-                <Image
-                  source={businessProfile}
-                  resizeMode="cover"
-                  style={{
-                    height: hp(20),
-                    aspectRatio: 1 / 1,
-                    borderRadius: wp(100),
-                  }}
-                />
-                <View
-                  style={{
-                    backgroundColor: '#D60B52',
-                    alignSelf: 'flex-end',
-                    borderRadius: wp(100),
-                    height: hp(3),
-                    aspectRatio: 1 / 1,
-                    marginRight: wp(4),
-                    marginTop: hp(-4),
-                  }}>
-                  <Text style={{color: '#fff', alignSelf: 'center'}}>+</Text>
-                </View>
-              </TouchableOpacity>
-            ) : (
-              <TouchableOpacity
-                onPress={handleCombinedUpload}
-                style={{alignSelf: 'center', marginBottom: hp(2)}}>
-                <Image
-                  source={{uri: profilePicture.uri}}
-                  resizeMode="cover"
-                  style={{
-                    height: hp(20),
-                    aspectRatio: 1 / 1,
-                    borderRadius: wp(100),
-                  }}
-                />
-              </TouchableOpacity>
-            )}
-            {error.profilePicture && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.empty_profile}
-              </Text>
-            )}
-
-            <Modal
-              style={{margin: 0}}
-              animationType="slide"
-              transparent={true}
-              visible={modalVisible}
-              onBackButtonPress={() => {
-                setModalVisible(false);
-              }}
-              onBackdropPress={() => {
-                setModalVisible(false);
-              }}
-              onRequestClose={() => {
-                setModalVisible(false);
-              }}>
-              <View style={styles.modalContainer}>
-                <View style={styles.modalContent}>
-                  <LinearGradient
-                    start={{x: 0, y: 0}}
-                    end={{x: 1, y: 1}}
-                    colors={['#701750', '#D80D54']}
-                    style={{
-                      padding: 20,
-                      borderTopLeftRadius: wp(10),
-                      borderTopRightRadius: wp(10),
-                    }}>
-                    <TouchableOpacity
-                      style={styles.option}
-                      onPress={handleShowCamera}>
-                      <Text
-                        style={{
-                          fontSize: wp(3.9),
-                          fontFamily: 'Roboto-Bold',
-                          color: '#fff',
-                          marginLeft: wp(2),
-                        }}>
-                        Take Photo...
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={styles.option}
-                      onPress={handleProfilePicFileUpload}>
-                      <Text
-                        style={{
-                          fontSize: wp(3.9),
-                          fontFamily: 'Roboto-Bold',
-                          color: '#fff',
-                          marginLeft: wp(2),
-                        }}>
-                        Choose from Library...
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={styles.option}
-                      onPress={() => setModalVisible(false)}>
-                      <Text
-                        style={{
-                          fontSize: wp(3.9),
-                          fontFamily: 'Roboto-Bold',
-                          color: '#fff',
-                          marginLeft: wp(2),
-                        }}>
-                        Cancel
-                      </Text>
-                    </TouchableOpacity>
-                  </LinearGradient>
-                </View>
-              </View>
-            </Modal>
-
-            <ScrollView horizontal style={{marginHorizontal: wp(2)}}>
-              {businessImage.map((image, index) => (
-                <View>
-                  <TouchableOpacity
-                    onPress={() => removeImage(index)}
-                    style={styles.closeButton}>
-                    <Text style={styles.closeButtonText}>X</Text>
-                  </TouchableOpacity>
+          <ScrollView>
+            <View style={{flex: 1, justifyContent: 'center'}}>
+              {profilePicture === null ? (
+                <TouchableOpacity
+                  onPress={handleCombinedUpload}
+                  style={{alignSelf: 'center', marginBottom: hp(2)}}>
                   <Image
-                    key={index}
-                    source={{uri: image.uri}}
-                    // source={image}
+                    source={businessProfile}
                     resizeMode="cover"
                     style={{
-                      height: hp(15),
-                      aspectRatio: 2 / 1,
-                      borderRadius: wp(3),
-                      borderWidth: 1,
-                      alignSelf: 'center',
-                      marginVertical: hp(2),
-                      marginRight: wp(2),
+                      height: hp(20),
+                      aspectRatio: 1 / 1,
+                      borderRadius: wp(100),
                     }}
                   />
-                </View>
-              ))}
-            </ScrollView>
-
-            <TouchableOpacity
-              disabled={businessImage.length >= 5}
-              onPress={handleBusinessFileUpload}
-              activeOpacity={0.8}
-              style={[
-                styles.inputContainer,
-                {
-                  paddingVertical: hp(2),
-                  justifyContent: 'center',
-                  borderColor: '#D0D0D0',
-                },
-              ]}>
-              <View style={{flexDirection: 'row'}}>
-                <Image
-                  source={uploadIcon}
-                  style={{height: hp(3), width: hp(3), marginRight: wp(4)}}
-                />
+                  <View
+                    style={{
+                      backgroundColor: '#D60B52',
+                      alignSelf: 'flex-end',
+                      borderRadius: wp(100),
+                      height: hp(3),
+                      aspectRatio: 1 / 1,
+                      marginRight: wp(4),
+                      marginTop: hp(-4),
+                    }}>
+                    <Text style={{color: '#fff', alignSelf: 'center'}}>+</Text>
+                  </View>
+                </TouchableOpacity>
+              ) : (
+                <TouchableOpacity
+                  onPress={handleCombinedUpload}
+                  style={{alignSelf: 'center', marginBottom: hp(2)}}>
+                  <Image
+                    source={{uri: profilePicture.uri}}
+                    resizeMode="cover"
+                    style={{
+                      height: hp(20),
+                      aspectRatio: 1 / 1,
+                      borderRadius: wp(100),
+                    }}
+                  />
+                </TouchableOpacity>
+              )}
+              {error.profilePicture && (
                 <Text
                   style={{
-                    color: '#706F6F',
-                    textTransform: 'uppercase',
-                    alignSelf: 'center',
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
                   }}>
-                  {businessImage.length <= 0
-                    ? 'Upload Business Gallery'
-                    : businessImage.length <= 1
-                    ? 'Add More (1/5)'
-                    : businessImage.length <= 2
-                    ? 'Add More (2/5)'
-                    : businessImage.length <= 3
-                    ? 'Add More (3/5)'
-                    : businessImage.length <= 4
-                    ? 'Add More (4/5)'
-                    : 'Done (5/5)'}
+                  {MessageProvider.empty_profile}
                 </Text>
-              </View>
-            </TouchableOpacity>
-            {error.businessImage && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
+              )}
+
+              <Modal
+                style={{margin: 0}}
+                animationType="slide"
+                transparent={true}
+                visible={modalVisible}
+                onBackButtonPress={() => {
+                  setModalVisible(false);
+                }}
+                onBackdropPress={() => {
+                  setModalVisible(false);
+                }}
+                onRequestClose={() => {
+                  setModalVisible(false);
                 }}>
-                {MessageProvider.empty_businessImage}
-              </Text>
-            )}
+                <View style={styles.modalContainer}>
+                  <View style={styles.modalContent}>
+                    <LinearGradient
+                      start={{x: 0, y: 0}}
+                      end={{x: 1, y: 1}}
+                      colors={['#701750', '#D80D54']}
+                      style={{
+                        padding: 20,
+                        borderTopLeftRadius: wp(10),
+                        borderTopRightRadius: wp(10),
+                      }}>
+                      <TouchableOpacity
+                        style={styles.option}
+                        onPress={handleShowCamera}>
+                        <Text
+                          style={{
+                            fontSize: wp(3.9),
+                            fontFamily: 'Roboto-Bold',
+                            color: '#fff',
+                            marginLeft: wp(2),
+                          }}>
+                          Take Photo...
+                        </Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        style={styles.option}
+                        onPress={handleProfilePicFileUpload}>
+                        <Text
+                          style={{
+                            fontSize: wp(3.9),
+                            fontFamily: 'Roboto-Bold',
+                            color: '#fff',
+                            marginLeft: wp(2),
+                          }}>
+                          Choose from Library...
+                        </Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        style={styles.option}
+                        onPress={() => setModalVisible(false)}>
+                        <Text
+                          style={{
+                            fontSize: wp(3.9),
+                            fontFamily: 'Roboto-Bold',
+                            color: '#fff',
+                            marginLeft: wp(2),
+                          }}>
+                          Cancel
+                        </Text>
+                      </TouchableOpacity>
+                    </LinearGradient>
+                  </View>
+                </View>
+              </Modal>
 
-            <TextInput
-              placeholder="BUSINESS NAME"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              value={businessName}
-              onChangeText={text => {
-                handleInputs('businessName', text);
-                handleBusinessNameChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-            {error.businessName && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.empty_businessName}
-              </Text>
-            )}
+              <ScrollView horizontal style={{marginHorizontal: wp(2)}}>
+                {businessImage.map((image, index) => (
+                  <View>
+                    <TouchableOpacity
+                      onPress={() => removeImage(index)}
+                      style={styles.closeButton}>
+                      <Text style={styles.closeButtonText}>X</Text>
+                    </TouchableOpacity>
+                    <Image
+                      key={index}
+                      source={{uri: image.uri}}
+                      // source={image}
+                      resizeMode="cover"
+                      style={{
+                        height: hp(15),
+                        aspectRatio: 2 / 1,
+                        borderRadius: wp(3),
+                        borderWidth: 1,
+                        alignSelf: 'center',
+                        marginVertical: hp(2),
+                        marginRight: wp(2),
+                      }}
+                    />
+                  </View>
+                ))}
+              </ScrollView>
 
-            <TextInput
-              placeholder="FIRST NAME"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              value={ownerName}
-              onChangeText={text => {
-                handleInputs('ownerName', text);
-                handleOwnerNameChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-            {error.ownerName && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.empty_name}
-              </Text>
-            )}
+              <TouchableOpacity
+                disabled={businessImage.length >= 5}
+                onPress={handleBusinessFileUpload}
+                activeOpacity={0.8}
+                style={[
+                  styles.inputContainer,
+                  {
+                    paddingVertical: hp(2),
+                    justifyContent: 'center',
+                    borderColor: '#D0D0D0',
+                  },
+                ]}>
+                <View style={{flexDirection: 'row'}}>
+                  <Image
+                    source={uploadIcon}
+                    style={{height: hp(3), width: hp(3), marginRight: wp(4)}}
+                  />
+                  <Text
+                    style={{
+                      color: '#706F6F',
+                      textTransform: 'uppercase',
+                      alignSelf: 'center',
+                    }}>
+                    {businessImage.length <= 0
+                      ? 'Upload Business Gallery'
+                      : businessImage.length <= 1
+                      ? 'Add More (1/5)'
+                      : businessImage.length <= 2
+                      ? 'Add More (2/5)'
+                      : businessImage.length <= 3
+                      ? 'Add More (3/5)'
+                      : businessImage.length <= 4
+                      ? 'Add More (4/5)'
+                      : 'Done (5/5)'}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+              {error.businessImage && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.empty_businessImage}
+                </Text>
+              )}
 
-            <TextInput
-              placeholder="LAST NAME"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              value={lastName}
-              onChangeText={text => {
-                handleInputs('lastName', text);
-                handleLastNameChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-            {error.ownerName && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.empty_last}
-              </Text>
-            )}
-
-            <TextInput
-              placeholder="BUSINESS EMAIL"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              value={email}
-              onChangeText={text => {
-                handleInputs('email', text);
-                handleEmailChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-            {error.email && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.valid_email}
-              </Text>
-            )}
-
-            <TextInput
-              placeholder="BUSINESS MOBILE"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              keyboardType="number-pad"
-              maxLength={11}
-              value={number}
-              onChangeText={text => {
-                handleInputs('number', text);
-                handleMobileChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-            {error.number && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.number}
-              </Text>
-            )}
-
-            <Dropdown
-              style={[
-                styles.dropdown,
-                {
-                  borderWidth: 1,
-                  borderColor: '#D0D0D0',
-                  borderRadius: wp(100),
-                  marginHorizontal: wp(8),
-                  marginTop: hp(2),
-                  paddingHorizontal: wp(5),
-                  paddingVertical: hp(1),
-                  color: '#000',
-                },
-              ]}
-              itemTextStyle={{color: '#000'}}
-              placeholderStyle={styles.placeholderStyle}
-              selectedTextStyle={styles.selectedTextStyle}
-              inputSearchStyle={styles.inputSearchStyle}
-              iconStyle={styles.iconStyle}
-              data={category}
-              maxHeight={300}
-              labelField="name"
-              valueField="id"
-              placeholder="BUSINESS CATEGORY"
-              value={selectedCategory}
-              onChange={item => {
-                handleInputs('selectedCategory', item.id);
-                setSelectedCategory(item.id);
-              }}
-            />
-
-            {error.selectedCategory && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.select_category}
-              </Text>
-            )}
-
-            <Dropdown
-              style={[
-                styles.dropdown,
-                {
-                  borderWidth: 1,
-                  borderColor: '#D0D0D0',
-                  borderRadius: wp(100),
-                  marginHorizontal: wp(8),
-                  marginTop: hp(2),
-                  paddingHorizontal: wp(5),
-                  paddingVertical: hp(1),
-                  color: '#000',
-                },
-              ]}
-              itemTextStyle={{color: '#000'}}
-              placeholderStyle={styles.placeholderStyle}
-              selectedTextStyle={styles.selectedTextStyle}
-              inputSearchStyle={styles.inputSearchStyle}
-              iconStyle={styles.iconStyle}
-              data={country}
-              maxHeight={300}
-              labelField="name"
-              valueField="id"
-              placeholder="SELECT COUNTRY"
-              value={selectedCountry}
-              onChange={item => {
-                handleInputs('selectedCountry', item.id);
-                setSelectedCountry(item.id);
-              }}
-            />
-            {error.selectedCountry && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.select_country}
-              </Text>
-            )}
-
-            <View style={styles.inputContainer}>
               <TextInput
-                placeholder="CREATE PASSWORD"
-                placeholderTextColor={'#706F6F'}
+                placeholder="BUSINESS NAME"
+                placeholderTextColor="#706F6F"
                 textColor="#000"
-                style={styles.formText}
-                value={password}
-                secureTextEntry={hidePassword}
+                value={businessName}
                 onChangeText={text => {
-                  handleInputs('password', text);
-                  handlePasswordChange(text);
+                  handleInputs('businessName', text);
+                  handleBusinessNameChange(text);
+                }}
+                style={styles.inputContainer}
+              />
+              {error.businessName && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.empty_businessName}
+                </Text>
+              )}
+
+              <TextInput
+                placeholder="FIRST NAME"
+                placeholderTextColor="#706F6F"
+                textColor="#000"
+                value={ownerName}
+                onChangeText={text => {
+                  handleInputs('ownerName', text);
+                  handleOwnerNameChange(text);
+                }}
+                style={styles.inputContainer}
+              />
+              {error.ownerName && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.empty_name}
+                </Text>
+              )}
+
+              <TextInput
+                placeholder="LAST NAME"
+                placeholderTextColor="#706F6F"
+                textColor="#000"
+                value={lastName}
+                onChangeText={text => {
+                  handleInputs('lastName', text);
+                  handleLastNameChange(text);
+                }}
+                style={styles.inputContainer}
+              />
+              {error.ownerName && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.empty_last}
+                </Text>
+              )}
+
+              <TextInput
+                placeholder="BUSINESS EMAIL"
+                placeholderTextColor="#706F6F"
+                textColor="#000"
+                value={email}
+                onChangeText={text => {
+                  handleInputs('email', text);
+                  handleEmailChange(text);
+                }}
+                style={styles.inputContainer}
+              />
+              {error.email && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.valid_email}
+                </Text>
+              )}
+
+              <TextInput
+                placeholder="BUSINESS MOBILE"
+                placeholderTextColor="#706F6F"
+                textColor="#000"
+                keyboardType="number-pad"
+                maxLength={11}
+                value={number}
+                onChangeText={text => {
+                  handleInputs('number', text);
+                  handleMobileChange(text);
+                }}
+                style={styles.inputContainer}
+              />
+              {error.number && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.number}
+                </Text>
+              )}
+
+              <Dropdown
+                style={[
+                  styles.dropdown,
+                  {
+                    borderWidth: 1,
+                    borderColor: '#D0D0D0',
+                    borderRadius: wp(100),
+                    marginHorizontal: wp(8),
+                    marginTop: hp(2),
+                    paddingHorizontal: wp(5),
+                    paddingVertical: hp(1),
+                    color: '#000',
+                  },
+                ]}
+                itemTextStyle={{color: '#000'}}
+                placeholderStyle={styles.placeholderStyle}
+                selectedTextStyle={styles.selectedTextStyle}
+                inputSearchStyle={styles.inputSearchStyle}
+                iconStyle={styles.iconStyle}
+                data={category}
+                maxHeight={300}
+                labelField="name"
+                valueField="id"
+                placeholder="BUSINESS CATEGORY"
+                value={selectedCategory}
+                onChange={item => {
+                  handleInputs('selectedCategory', item.id);
+                  setSelectedCategory(item.id);
                 }}
               />
-              <TouchableOpacity
-                activeOpacity={0.8}
-                style={styles.touchAbleButton}
-                onPress={setPasswordVisibility}>
-                <Image
-                  source={hidePassword ? ic_hide : ic_show}
-                  style={[styles.buttonImage, {tintColor: '#ABB3BB'}]}
-                />
-              </TouchableOpacity>
-            </View>
-            {error.password && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.password}
-              </Text>
-            )}
 
-            <TextInput
-              placeholder="BUSINESS ADDRESS"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              value={address}
-              onChangeText={text => {
-                handleInputs('address', text);
-                handleAddressChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-            {error.address && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.empty_business_add}
-              </Text>
-            )}
-
-            <TextInput
-              multiline
-              placeholder="BUSINESS DESCRIPTION"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              value={description}
-              onChangeText={text => {
-                handleInputs('description', text);
-                handleDescriptionChange(text);
-              }}
-              style={[
-                styles.inputContainer,
-                {
-                  height: hp(25),
-                  borderRadius: wp(8),
-                  textAlignVertical: 'top',
-                  paddingVertical: hp(2),
-                },
-              ]}
-            />
-            {error.description && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.empty_business_desc}
-              </Text>
-            )}
-
-            <TextInput
-              placeholder="YOU OFFER TO THE WE UNITE USERS"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              value={offer}
-              onChangeText={text => {
-                handleInputs('offer', text);
-                handleOfferChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-            {error.offer && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.empty_offer}
-              </Text>
-            )}
-
-            <TextInput
-              placeholder="FACEBOOK (PLEASE ENTER FULL LINK)"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              value={facebook}
-              onChangeText={text => {
-                handleInputs('facebook', text);
-                handleFacebookChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-
-            {error.facebook && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.valid_url}
-              </Text>
-            )}
-
-            <TextInput
-              placeholder="INSTAGRAM (PLEASE ENTER FULL LINK)"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              value={instagram}
-              onChangeText={text => {
-                handleInputs('instagram', text);
-                handleInstagramChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-            {error.instagram && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.valid_url}
-              </Text>
-            )}
-
-            <TextInput
-              placeholder="TIKTOK (PLEASE ENTER FULL LINK)"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              value={tiktok}
-              onChangeText={text => {
-                handleInputs('tiktok', text);
-                handleTiktokChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-            {error.tiktok && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.valid_url}
-              </Text>
-            )}
-
-            <TextInput
-              placeholder="LINKEDIN (PLEASE ENTER FULL LINK)"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              value={linkedin}
-              onChangeText={text => {
-                handleInputs('linkedin', text);
-                handleLinkedinChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-            {error.linkedin && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.valid_url}
-              </Text>
-            )}
-
-            <TextInput
-              placeholder="WEBSITE URL (PLEASE ENTER FULL URL)"
-              placeholderTextColor="#706F6F"
-              textColor="#000"
-              value={website}
-              onChangeText={text => {
-                handleInputs('website', text);
-                handleWebsiteChange(text);
-              }}
-              style={styles.inputContainer}
-            />
-            {error.website && (
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(8),
-                }}>
-                {MessageProvider.valid_url}
-              </Text>
-            )}
-
-            <SubmitButton
-              title="Get Verified"
-              style={{marginTop: hp(4)}}
-              onPress={handleSubmit}
-            />
-
-            <View
-              style={{
-                alignSelf: 'center',
-                flexDirection: 'row',
-                marginTop: hp(3),
-                marginBottom: hp(5),
-              }}>
-              <Text style={{fontSize: wp(3), color: '#706F6F'}}>
-                Already have an account?
-              </Text>
-              <TouchableOpacity
-                style={{marginLeft: wp(2)}}
-                onPress={handleSignIn}>
-                <Text style={{color: '#D60B52', fontSize: wp(3)}}>SIGN IN</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          <Modal
-            style={modal.modalContainer}
-            isVisible={showCamera}
-            onBackdropPress={() => setShowCamera(false)}
-            onBackButtonPress={() => setShowCamera(false)}>
-            <View style={modal.outlineContainer}>
-              {/* <Text style={modal.takeSelfieText}>Take Selfie</Text> */}
-
-              <View style={modal.lineContainer}>
-                <View style={{marginRight: 'auto', marginLeft: wp(4)}}>
-                  <View
-                    style={{
-                      // marginLeft: wp(8),
-                      height: 6,
-                      width: 61,
-                      backgroundColor: '#fff',
-                    }}
-                  />
-
-                  <View
-                    style={{
-                      height: 61,
-                      // marginLeft: wp(8),
-                      width: 6,
-                      backgroundColor: '#fff',
-                    }}
-                  />
-                </View>
-
-                <View style={{marginLeft: 'auto', marginRight: wp(4)}}>
-                  <View
-                    style={{
-                      // marginLeft: wp(8),
-                      height: 6,
-                      width: 61,
-                      backgroundColor: '#fff',
-                      transform: [{rotate: '360deg'}],
-                    }}
-                  />
-
-                  <View
-                    style={{
-                      height: 61,
-                      marginLeft: wp(14),
-                      width: 6,
-                      backgroundColor: '#fff',
-                    }}
-                  />
-                </View>
-              </View>
-
-              <View style={modal.cameraContainer}>
-                <RNCamera
-                  ref={cameraRef}
-                  style={modal.preview}
-                  type={RNCamera.Constants.Type.front}
-                  captureAudio={false}
-                />
-              </View>
-
-              <View style={modal.lineContainer}>
-                <View
+              {error.selectedCategory && (
+                <Text
                   style={{
-                    marginRight: 'auto',
-                    marginLeft: wp(4),
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
                   }}>
-                  <View
-                    style={{
-                      height: 61,
-                      width: 6,
-                      backgroundColor: '#fff',
-                    }}
-                  />
+                  {MessageProvider.select_category}
+                </Text>
+              )}
 
-                  <View
-                    style={{
-                      // marginLeft: wp(8),
-                      height: 6,
-                      width: 61,
-                      backgroundColor: '#fff',
-                    }}
-                  />
-                </View>
+              <Dropdown
+                style={[
+                  styles.dropdown,
+                  {
+                    borderWidth: 1,
+                    borderColor: '#D0D0D0',
+                    borderRadius: wp(100),
+                    marginHorizontal: wp(8),
+                    marginTop: hp(2),
+                    paddingHorizontal: wp(5),
+                    paddingVertical: hp(1),
+                    color: '#000',
+                  },
+                ]}
+                itemTextStyle={{color: '#000'}}
+                placeholderStyle={styles.placeholderStyle}
+                selectedTextStyle={styles.selectedTextStyle}
+                inputSearchStyle={styles.inputSearchStyle}
+                iconStyle={styles.iconStyle}
+                data={country}
+                maxHeight={300}
+                labelField="name"
+                valueField="id"
+                placeholder="SELECT COUNTRY"
+                value={selectedCountry}
+                onChange={item => {
+                  handleInputs('selectedCountry', item.id);
+                  setSelectedCountry(item.id);
+                }}
+              />
+              {error.selectedCountry && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.select_country}
+                </Text>
+              )}
 
-                <View style={{marginLeft: 'auto', marginRight: wp(4)}}>
-                  <View
-                    style={{
-                      height: 61,
-                      marginLeft: wp(14),
-                      width: 6,
-                      backgroundColor: '#fff',
-                    }}
-                  />
-
-                  <View
-                    style={{
-                      // marginLeft: wp(8),
-                      height: 6,
-                      width: 61,
-                      backgroundColor: '#fff',
-                      transform: [{rotate: '360deg'}],
-                    }}
-                  />
-                </View>
-              </View>
-
-              <View style={modal.captureButton}>
-                <TouchableOpacity
-                  style={modal.insideCaptureButton}
-                  onPress={() => handleProfileCameraUpload()}
+              <View style={styles.inputContainer}>
+                <TextInput
+                  placeholder="CREATE PASSWORD"
+                  placeholderTextColor={'#706F6F'}
+                  textColor="#000"
+                  style={styles.formText}
+                  value={password}
+                  secureTextEntry={hidePassword}
+                  onChangeText={text => {
+                    handleInputs('password', text);
+                    handlePasswordChange(text);
+                  }}
                 />
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={styles.touchAbleButton}
+                  onPress={setPasswordVisibility}>
+                  <Image
+                    source={hidePassword ? ic_hide : ic_show}
+                    style={[styles.buttonImage, {tintColor: '#ABB3BB'}]}
+                  />
+                </TouchableOpacity>
+              </View>
+              {error.password && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.password}
+                </Text>
+              )}
+
+              <TextInput
+                placeholder="BUSINESS ADDRESS"
+                placeholderTextColor="#706F6F"
+                textColor="#000"
+                value={address}
+                onChangeText={text => {
+                  handleInputs('address', text);
+                  handleAddressChange(text);
+                }}
+                style={styles.inputContainer}
+              />
+              {error.address && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.empty_business_add}
+                </Text>
+              )}
+
+              <TextInput
+                multiline
+                placeholder="BUSINESS DESCRIPTION"
+                placeholderTextColor="#706F6F"
+                textColor="#000"
+                value={description}
+                onChangeText={text => {
+                  handleInputs('description', text);
+                  handleDescriptionChange(text);
+                }}
+                style={[
+                  styles.inputContainer,
+                  {
+                    height: hp(25),
+                    borderRadius: wp(8),
+                    textAlignVertical: 'top',
+                    paddingVertical: hp(2),
+                  },
+                ]}
+              />
+              {error.description && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.empty_business_desc}
+                </Text>
+              )}
+
+              <TextInput
+                placeholder="YOU OFFER TO THE WE UNITE USERS"
+                placeholderTextColor="#706F6F"
+                textColor="#000"
+                value={offer}
+                onChangeText={text => {
+                  handleInputs('offer', text);
+                  handleOfferChange(text);
+                }}
+                style={styles.inputContainer}
+              />
+              {error.offer && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.empty_offer}
+                </Text>
+              )}
+
+              <TextInput
+                placeholder="FACEBOOK (PLEASE ENTER FULL LINK)"
+                placeholderTextColor="#706F6F"
+                textColor="#000"
+                value={facebook}
+                onChangeText={text => {
+                  handleInputs('facebook', text);
+                  handleFacebookChange(text);
+                }}
+                style={styles.inputContainer}
+              />
+
+              {error.facebook && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.valid_url}
+                </Text>
+              )}
+
+              <TextInput
+                placeholder="INSTAGRAM (PLEASE ENTER FULL LINK)"
+                placeholderTextColor="#706F6F"
+                textColor="#000"
+                value={instagram}
+                onChangeText={text => {
+                  handleInputs('instagram', text);
+                  handleInstagramChange(text);
+                }}
+                style={styles.inputContainer}
+              />
+              {error.instagram && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.valid_url}
+                </Text>
+              )}
+
+              <TextInput
+                placeholder="TIKTOK (PLEASE ENTER FULL LINK)"
+                placeholderTextColor="#706F6F"
+                textColor="#000"
+                value={tiktok}
+                onChangeText={text => {
+                  handleInputs('tiktok', text);
+                  handleTiktokChange(text);
+                }}
+                style={styles.inputContainer}
+              />
+              {error.tiktok && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.valid_url}
+                </Text>
+              )}
+
+              <TextInput
+                placeholder="LINKEDIN (PLEASE ENTER FULL LINK)"
+                placeholderTextColor="#706F6F"
+                textColor="#000"
+                value={linkedin}
+                onChangeText={text => {
+                  handleInputs('linkedin', text);
+                  handleLinkedinChange(text);
+                }}
+                style={styles.inputContainer}
+              />
+              {error.linkedin && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.valid_url}
+                </Text>
+              )}
+
+              <TextInput
+                placeholder="WEBSITE URL (PLEASE ENTER FULL URL)"
+                placeholderTextColor="#706F6F"
+                textColor="#000"
+                value={website}
+                onChangeText={text => {
+                  handleInputs('website', text);
+                  handleWebsiteChange(text);
+                }}
+                style={styles.inputContainer}
+              />
+              {error.website && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.valid_url}
+                </Text>
+              )}
+
+              <SubmitButton
+                title="Get Verified"
+                style={{marginTop: hp(4)}}
+                onPress={handleSubmit}
+              />
+
+              <View
+                style={{
+                  alignSelf: 'center',
+                  flexDirection: 'row',
+                  marginTop: hp(3),
+                  marginBottom: hp(5),
+                }}>
+                <Text style={{fontSize: wp(3), color: '#706F6F'}}>
+                  Already have an account?
+                </Text>
+                <TouchableOpacity
+                  style={{marginLeft: wp(2)}}
+                  onPress={handleSignIn}>
+                  <Text style={{color: '#D60B52', fontSize: wp(3)}}>
+                    SIGN IN
+                  </Text>
+                </TouchableOpacity>
               </View>
             </View>
 
-            {/* <MaterialIcons
+            <Modal
+              style={modal.modalContainer}
+              isVisible={showCamera}
+              onBackdropPress={() => setShowCamera(false)}
+              onBackButtonPress={() => setShowCamera(false)}>
+              <View style={modal.outlineContainer}>
+                {/* <Text style={modal.takeSelfieText}>Take Selfie</Text> */}
+
+                <View style={modal.lineContainer}>
+                  <View style={{marginRight: 'auto', marginLeft: wp(4)}}>
+                    <View
+                      style={{
+                        // marginLeft: wp(8),
+                        height: 6,
+                        width: 61,
+                        backgroundColor: '#fff',
+                      }}
+                    />
+
+                    <View
+                      style={{
+                        height: 61,
+                        // marginLeft: wp(8),
+                        width: 6,
+                        backgroundColor: '#fff',
+                      }}
+                    />
+                  </View>
+
+                  <View style={{marginLeft: 'auto', marginRight: wp(4)}}>
+                    <View
+                      style={{
+                        // marginLeft: wp(8),
+                        height: 6,
+                        width: 61,
+                        backgroundColor: '#fff',
+                        transform: [{rotate: '360deg'}],
+                      }}
+                    />
+
+                    <View
+                      style={{
+                        height: 61,
+                        marginLeft: wp(14),
+                        width: 6,
+                        backgroundColor: '#fff',
+                      }}
+                    />
+                  </View>
+                </View>
+
+                <View style={modal.cameraContainer}>
+                  <RNCamera
+                    ref={cameraRef}
+                    style={modal.preview}
+                    type={RNCamera.Constants.Type.front}
+                    captureAudio={false}
+                  />
+                </View>
+
+                <View style={modal.lineContainer}>
+                  <View
+                    style={{
+                      marginRight: 'auto',
+                      marginLeft: wp(4),
+                    }}>
+                    <View
+                      style={{
+                        height: 61,
+                        width: 6,
+                        backgroundColor: '#fff',
+                      }}
+                    />
+
+                    <View
+                      style={{
+                        // marginLeft: wp(8),
+                        height: 6,
+                        width: 61,
+                        backgroundColor: '#fff',
+                      }}
+                    />
+                  </View>
+
+                  <View style={{marginLeft: 'auto', marginRight: wp(4)}}>
+                    <View
+                      style={{
+                        height: 61,
+                        marginLeft: wp(14),
+                        width: 6,
+                        backgroundColor: '#fff',
+                      }}
+                    />
+
+                    <View
+                      style={{
+                        // marginLeft: wp(8),
+                        height: 6,
+                        width: 61,
+                        backgroundColor: '#fff',
+                        transform: [{rotate: '360deg'}],
+                      }}
+                    />
+                  </View>
+                </View>
+
+                <View style={modal.captureButton}>
+                  <TouchableOpacity
+                    style={modal.insideCaptureButton}
+                    onPress={() => handleProfileCameraUpload()}
+                  />
+                </View>
+              </View>
+
+              {/* <MaterialIcons
               name="cancel"
               size={24}
               color={'#fff'}
               style={modal.cancelContainer}
               onPress={() => setShowCamera(false)}
             /> */}
-          </Modal>
+            </Modal>
 
-          <Modal
-            style={modal.modalContainer}
-            isVisible={showCamera1}
-            onBackdropPress={() => setShowCamera1(false)}
-            onBackButtonPress={() => setShowCamera1(false)}>
-            <View style={modal.outlineContainer}>
-              {/* <Text style={modal.takeSelfieText}>Take Selfie</Text> */}
+            <Modal
+              style={modal.modalContainer}
+              isVisible={showCamera1}
+              onBackdropPress={() => setShowCamera1(false)}
+              onBackButtonPress={() => setShowCamera1(false)}>
+              <View style={modal.outlineContainer}>
+                {/* <Text style={modal.takeSelfieText}>Take Selfie</Text> */}
 
-              <View style={modal.lineContainer}>
-                <View style={{marginRight: 'auto', marginLeft: wp(4)}}>
-                  <View
-                    style={{
-                      // marginLeft: wp(8),
-                      height: 6,
-                      width: 61,
-                      backgroundColor: '#fff',
-                    }}
-                  />
+                <View style={modal.lineContainer}>
+                  <View style={{marginRight: 'auto', marginLeft: wp(4)}}>
+                    <View
+                      style={{
+                        // marginLeft: wp(8),
+                        height: 6,
+                        width: 61,
+                        backgroundColor: '#fff',
+                      }}
+                    />
 
-                  <View
-                    style={{
-                      height: 61,
-                      // marginLeft: wp(8),
-                      width: 6,
-                      backgroundColor: '#fff',
-                    }}
+                    <View
+                      style={{
+                        height: 61,
+                        // marginLeft: wp(8),
+                        width: 6,
+                        backgroundColor: '#fff',
+                      }}
+                    />
+                  </View>
+
+                  <View style={{marginLeft: 'auto', marginRight: wp(4)}}>
+                    <View
+                      style={{
+                        // marginLeft: wp(8),
+                        height: 6,
+                        width: 61,
+                        backgroundColor: '#fff',
+                        transform: [{rotate: '360deg'}],
+                      }}
+                    />
+
+                    <View
+                      style={{
+                        height: 61,
+                        marginLeft: wp(14),
+                        width: 6,
+                        backgroundColor: '#fff',
+                      }}
+                    />
+                  </View>
+                </View>
+
+                <View style={modal.cameraContainer}>
+                  <RNCamera
+                    ref={cameraRef}
+                    style={modal.preview}
+                    type={RNCamera.Constants.Type.back}
+                    captureAudio={false}
                   />
                 </View>
 
-                <View style={{marginLeft: 'auto', marginRight: wp(4)}}>
+                <View style={modal.lineContainer}>
                   <View
                     style={{
-                      // marginLeft: wp(8),
-                      height: 6,
-                      width: 61,
-                      backgroundColor: '#fff',
-                      transform: [{rotate: '360deg'}],
-                    }}
-                  />
+                      marginRight: 'auto',
+                      marginLeft: wp(4),
+                    }}>
+                    <View
+                      style={{
+                        height: 61,
+                        // marginLeft: wp(8),
+                        width: 6,
+                        backgroundColor: '#fff',
+                      }}
+                    />
 
-                  <View
-                    style={{
-                      height: 61,
-                      marginLeft: wp(14),
-                      width: 6,
-                      backgroundColor: '#fff',
-                    }}
-                  />
+                    <View
+                      style={{
+                        // marginLeft: wp(8),
+                        height: 6,
+                        width: 61,
+                        backgroundColor: '#fff',
+                      }}
+                    />
+                  </View>
+
+                  <View style={{marginLeft: 'auto', marginRight: wp(4)}}>
+                    <View
+                      style={{
+                        height: 61,
+                        marginLeft: wp(14),
+                        width: 6,
+                        backgroundColor: '#fff',
+                      }}
+                    />
+
+                    <View
+                      style={{
+                        // marginLeft: wp(8),
+                        height: 6,
+                        width: 61,
+                        backgroundColor: '#fff',
+                        transform: [{rotate: '360deg'}],
+                      }}
+                    />
+                  </View>
                 </View>
               </View>
-
-              <View style={modal.cameraContainer}>
-                <RNCamera
-                  ref={cameraRef}
-                  style={modal.preview}
-                  type={RNCamera.Constants.Type.back}
-                  captureAudio={false}
-                />
-              </View>
-
-              <View style={modal.lineContainer}>
-                <View
-                  style={{
-                    marginRight: 'auto',
-                    marginLeft: wp(4),
-                  }}>
-                  <View
-                    style={{
-                      height: 61,
-                      // marginLeft: wp(8),
-                      width: 6,
-                      backgroundColor: '#fff',
-                    }}
-                  />
-
-                  <View
-                    style={{
-                      // marginLeft: wp(8),
-                      height: 6,
-                      width: 61,
-                      backgroundColor: '#fff',
-                    }}
-                  />
-                </View>
-
-                <View style={{marginLeft: 'auto', marginRight: wp(4)}}>
-                  <View
-                    style={{
-                      height: 61,
-                      marginLeft: wp(14),
-                      width: 6,
-                      backgroundColor: '#fff',
-                    }}
-                  />
-
-                  <View
-                    style={{
-                      // marginLeft: wp(8),
-                      height: 6,
-                      width: 61,
-                      backgroundColor: '#fff',
-                      transform: [{rotate: '360deg'}],
-                    }}
-                  />
-                </View>
-              </View>
-            </View>
-          </Modal>
-        </ScrollView>
-        {/* </KeyboardAwareScrollView> */}
-      </View>
-    </ImageBackground>
+            </Modal>
+          </ScrollView>
+          {/* </KeyboardAwareScrollView> */}
+        </View>
+      </ImageBackground>
+    </SafeAreaView>
   );
 };
 

@@ -30,6 +30,7 @@ import ic_hide from '../provider/local_Image_Provider/png/ic_hide.png';
 import AuthHeader from '../component/AuthHeader';
 import {makeRequest} from '../api/ApiInfo';
 import AppLoader from '../component/AppLoader';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 // create a component
 const CreatePassword = ({route, navigation}) => {
@@ -91,96 +92,98 @@ const CreatePassword = ({route, navigation}) => {
   };
 
   return (
-    <ImageBackground
-      source={BackgroundImage_1}
-      resizeMode="cover"
-      style={styles.container}>
-      <View
-        style={{
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          flex: 1,
-        }}>
-        <AppLoader loading={loader} />
-        <AuthHeader title="SET NEW PASSWORD" />
-        <KeyboardAwareScrollView
-          keyboardShouldPersistTaps="handled"
-          style={{flex: 1}}
-          contentContainerStyle={{flex: 1}}>
-          <View style={{flex: 1, justifyContent: 'center'}}>
-            <View style={{marginHorizontal: wp(8)}}>
-              <View style={styles.inputContainer}>
-                <TextInput
-                  secureTextEntry={secure.password}
-                  placeholder="CREATE NEW PASSWORD"
-                  placeholderTextColor={'#706F6F'}
-                  textColor="#000"
-                  style={styles.formText}
-                  // value={pin}
-                  // secureTextEntry={hidePassword}
-                  onChangeText={text => handleInputs('password', text)}
-                />
-
-                <TouchableOpacity
-                  activeOpacity={0.8}
-                  style={styles.touchAbleButton}
-                  onPress={() =>
-                    setSecure({...secure, password: !secure.password})
-                  }>
-                  <Image
-                    source={secure.password ? ic_hide : ic_show}
-                    style={[styles.buttonImage, {tintColor: '#ABB3BB'}]}
+    <SafeAreaView style={{flex: 1}}>
+      <ImageBackground
+        source={BackgroundImage_1}
+        resizeMode="cover"
+        style={styles.container}>
+        <View
+          style={{
+            backgroundColor: 'rgba(255, 255, 255, 0.95)',
+            flex: 1,
+          }}>
+          <AppLoader loading={loader} />
+          <AuthHeader title="SET NEW PASSWORD" />
+          <KeyboardAwareScrollView
+            keyboardShouldPersistTaps="handled"
+            style={{flex: 1}}
+            contentContainerStyle={{flex: 1}}>
+            <View style={{flex: 1, justifyContent: 'center'}}>
+              <View style={{marginHorizontal: wp(8)}}>
+                <View style={styles.inputContainer}>
+                  <TextInput
+                    secureTextEntry={secure.password}
+                    placeholder="CREATE NEW PASSWORD"
+                    placeholderTextColor={'#706F6F'}
+                    textColor="#000"
+                    style={styles.formText}
+                    // value={pin}
+                    // secureTextEntry={hidePassword}
+                    onChangeText={text => handleInputs('password', text)}
                   />
-                </TouchableOpacity>
+
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    style={styles.touchAbleButton}
+                    onPress={() =>
+                      setSecure({...secure, password: !secure.password})
+                    }>
+                    <Image
+                      source={secure.password ? ic_hide : ic_show}
+                      style={[styles.buttonImage, {tintColor: '#ABB3BB'}]}
+                    />
+                  </TouchableOpacity>
+                </View>
+
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(5),
+                  }}>
+                  {error ? `Please Enter Minium 6 Character Password` : ''}
+                </Text>
+
+                <View style={styles.inputContainer}>
+                  <TextInput
+                    placeholder="CONFIRM PASSWORD"
+                    placeholderTextColor={'#706F6F'}
+                    textColor="#000"
+                    style={styles.formText}
+                    // value={pin}
+                    secureTextEntry={secure.confirmPassword}
+                    onChangeText={text => handleInputs('confirmPassword', text)}
+                  />
+
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    style={styles.touchAbleButton}
+                    onPress={() =>
+                      setSecure({
+                        ...secure,
+                        confirmPassword: !secure.confirmPassword,
+                      })
+                    }>
+                    <Image
+                      source={secure.confirmPassword ? ic_hide : ic_show}
+                      style={[styles.buttonImage, {tintColor: '#ABB3BB'}]}
+                    />
+                  </TouchableOpacity>
+                </View>
               </View>
 
-              <Text
-                style={{
-                  color: '#D70000',
-                  fontSize: wp(3),
-                  fontWeight: '500',
-                  top: 5,
-                  marginHorizontal: wp(5),
-                }}>
-                {error ? `Please Enter Minium 6 Character Password` : ''}
-              </Text>
-
-              <View style={styles.inputContainer}>
-                <TextInput
-                  placeholder="CONFIRM PASSWORD"
-                  placeholderTextColor={'#706F6F'}
-                  textColor="#000"
-                  style={styles.formText}
-                  // value={pin}
-                  secureTextEntry={secure.confirmPassword}
-                  onChangeText={text => handleInputs('confirmPassword', text)}
-                />
-
-                <TouchableOpacity
-                  activeOpacity={0.8}
-                  style={styles.touchAbleButton}
-                  onPress={() =>
-                    setSecure({
-                      ...secure,
-                      confirmPassword: !secure.confirmPassword,
-                    })
-                  }>
-                  <Image
-                    source={secure.confirmPassword ? ic_hide : ic_show}
-                    style={[styles.buttonImage, {tintColor: '#ABB3BB'}]}
-                  />
-                </TouchableOpacity>
-              </View>
+              <SubmitButton
+                title="SET PASSWORD"
+                style={{marginTop: hp(25)}}
+                onPress={handlePassword}
+              />
             </View>
-
-            <SubmitButton
-              title="SET PASSWORD"
-              style={{marginTop: hp(25)}}
-              onPress={handlePassword}
-            />
-          </View>
-        </KeyboardAwareScrollView>
-      </View>
-    </ImageBackground>
+          </KeyboardAwareScrollView>
+        </View>
+      </ImageBackground>
+    </SafeAreaView>
   );
 };
 

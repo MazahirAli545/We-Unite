@@ -12,6 +12,7 @@ import {
   FlatList,
   ScrollView,
   ImageBackground,
+  Platform,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -42,7 +43,7 @@ import {CategoryContext, CountryContext} from '../provider/Context';
 
 import Video from 'react-native-video';
 import {Icon} from '@rneui/themed';
-import { StatusBar } from 'react-native';
+import {StatusBar} from 'react-native';
 
 // create a component
 const HomeScreen = props => {
@@ -152,7 +153,7 @@ const HomeScreen = props => {
   };
 
   const categoryItem = ({item}) => {
-    const categoryNameWords = item.name.split(' ');
+    const categoryNameWords = item?.name?.split(' ');
     return (
       <View style={{marginHorizontal: wp(2), flex: 1}}>
         <LinearGradient
@@ -162,7 +163,7 @@ const HomeScreen = props => {
           style={{borderRadius: wp(6), alignItems: 'center'}}>
           <TouchableOpacity
             onPress={() => {
-              if (selectedCategory?.id === item.id) {
+              if (selectedCategory?.id === item?.id) {
                 setSelectedCategory({});
               } else {
                 setSelectedCategory(item);
@@ -171,7 +172,7 @@ const HomeScreen = props => {
             }}
             style={[
               styles.categoryContainer,
-              selectedCategory?.id === item.id && {backgroundColor: 'purple'},
+              selectedCategory?.id === item?.id && {backgroundColor: 'purple'},
             ]}>
             {item?.name === 'All' ? (
               <Image
@@ -179,7 +180,7 @@ const HomeScreen = props => {
                 resizeMode="contain"
                 style={[
                   styles.categoryIcon,
-                  selectedCategory?.id === item.id && {tintColor: '#fff'},
+                  selectedCategory?.id === item?.id && {tintColor: '#fff'},
                 ]}
               />
             ) : (
@@ -188,7 +189,7 @@ const HomeScreen = props => {
                 resizeMode="contain"
                 style={[
                   styles.categoryIcon,
-                  selectedCategory?.id === item.id && {tintColor: '#fff'},
+                  selectedCategory?.id === item?.id && {tintColor: '#fff'},
                 ]}
               />
             )}
@@ -217,22 +218,22 @@ const HomeScreen = props => {
         <Text
           style={[
             styles.categoryName,
-            selectedCategory?.id === item.id && {color: 'purple'},
+            selectedCategory?.id === item?.id && {color: 'purple'},
           ]}>
           {item?.name.includes('&') ? (
             <>
-              {item.name.split('&')[0]} &{'\n'}
-              {item.name.split('&')[1]}
+              {item?.name.split('&')[0]} &{'\n'}
+              {item?.name.split('&')[1]}
             </>
-          ) : item.name.includes(' ') ? (
-            item.name.split(' ').map((part, index) => (
+          ) : item?.name.includes(' ') ? (
+            item?.name.split(' ').map((part, index) => (
               <Text key={index}>
                 {part}
-                {index !== item.name.split(' ').length - 1 && '\n'}
+                {index !== item?.name.split(' ').length - 1 && '\n'}
               </Text>
             ))
           ) : (
-            item.name
+            item?.name
           )}
         </Text>
       </View>
@@ -256,7 +257,7 @@ const HomeScreen = props => {
             alignSelf: 'center',
           }}>
           <Text style={{color: '#fff', fontSize: wp(4.5), fontWeight: '500'}}>
-            {item?.new_date} {item.month} {item.year}
+            {item?.new_date} {item?.month} {item?.year}
           </Text>
 
           {/*  */}
@@ -288,11 +289,11 @@ const HomeScreen = props => {
                 onPress={() =>
                   setpost(
                     post.map(i =>
-                      i.id === item.id ? {...i, paused: true} : i,
+                      i.id === item?.id ? {...i, paused: true} : i,
                     ),
                   )
                 }
-                disabled={item.paused}
+                disabled={item?.paused}
                 style={{flex: 1}}>
                 <View
                   style={{
@@ -304,7 +305,7 @@ const HomeScreen = props => {
                     <Icon
                       onPress={() => {
                         setpost(
-                          post.map(i => ({...i, paused: i.id !== item.id})),
+                          post.map(i => ({...i, paused: i.id !== item?.id})),
                         );
                       }}
                       reverse
@@ -343,7 +344,7 @@ const HomeScreen = props => {
                 alignSelf: 'center',
                 textAlign: 'justify',
               }}>
-              {item.description} 
+              {item?.description}
             </Text>
           </View>
         </View>
@@ -440,10 +441,7 @@ const HomeScreen = props => {
     </View>
   ) : (
     <SafeAreaView style={styles.container}>
-      <StatusBar
-        backgroundColor='#fff'
-        barStyle="dark-content"
-      />
+      <StatusBar backgroundColor="#fff" barStyle="dark-content" />
       <Image
         source={backgroundDesign_1}
         style={{height: hp(25), aspectRatio: 1 / 1, alignSelf: 'flex-end'}}
@@ -451,12 +449,28 @@ const HomeScreen = props => {
 
       {/* Header.... */}
       <View
-        style={{
-          position: 'absolute',
-          flex: 1,
-          width: '100%',
-          paddingVertical: hp(2),
-        }}>
+        // style={{
+        //   position: 'absolute',
+        //   flex: 1,
+        //   width: '100%',
+        //   paddingVertical: hp(2),
+        //   top: 40,
+        // }}
+        style={Platform.select({
+          ios: {
+            position: 'absolute',
+            flex: 1,
+            width: '100%',
+            paddingVertical: hp(2),
+            top: 40,
+          },
+          android: {
+            position: 'absolute',
+            flex: 1,
+            width: '100%',
+            paddingVertical: hp(2),
+          },
+        })}>
         <View
           style={{
             paddingHorizontal: hp(3),
@@ -471,7 +485,7 @@ const HomeScreen = props => {
               fontWeight: '500',
               // fontStyle: 'italic',
               fontFamily: 'Lobster-Regular',
-              flex: 1
+              flex: 1,
             }}>
             Hey {profile?.first_name}, how are you?
           </Text>
@@ -540,7 +554,7 @@ const HomeScreen = props => {
                   All
                 </Text>
 
-                {country.map(item => (
+                {country?.map(item => (
                   <TouchableOpacity
                     onPress={() => {
                       setSelectedCountry(item);
@@ -578,7 +592,9 @@ const HomeScreen = props => {
         />
       </View>
 
-      <ScrollView style={{marginTop: hp(-12)}}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={{marginTop: hp(-12)}}>
         <View
           style={{
             marginHorizontal: wp(4),
@@ -676,7 +692,7 @@ const HomeScreen = props => {
                 </View>
               </ImageBackground>
             )}
-            keyExtractor={item => item.key}
+            keyExtractor={item => item?.key}
             style={{marginVertical: hp(2)}}
           />
         </View>

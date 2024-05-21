@@ -256,7 +256,13 @@ const HomeScreen = props => {
             marginTop: hp(4),
             alignSelf: 'center',
           }}>
-          <Text style={{color: '#fff', fontSize: wp(4.5), fontWeight: '500'}}>
+          <Text
+            style={{
+              color: '#fff',
+              fontSize: wp(4.5),
+              fontWeight: '500',
+              marginHorizontal: wp(6),
+            }}>
             {item?.new_date} {item?.month} {item?.year}
           </Text>
 
@@ -265,7 +271,7 @@ const HomeScreen = props => {
           <View
             style={{
               height: hp(40),
-              aspectRatio: 1 / 1,
+              aspectRatio: 0.9 / 1,
               alignSelf: 'center',
               marginVertical: hp(2),
               borderRadius: wp(3),
@@ -277,11 +283,13 @@ const HomeScreen = props => {
               <Image
                 source={{uri: item?.src}}
                 style={{
-                  height: hp(38),
+                  flex: 1,
+                  height: hp(36),
                   aspectRatio: 1 / 1,
                   alignSelf: 'center',
                   marginVertical: hp(2),
                   borderRadius: wp(3),
+                  marginHorizontal: wp(3),
                 }}
               />
             ) : (
@@ -336,7 +344,7 @@ const HomeScreen = props => {
             )}
           </View>
 
-          <View style={{alignSelf: 'center'}}>
+          <View style={{alignSelf: 'center', marginHorizontal: wp(6)}}>
             <Text
               numberOfLines={3}
               style={{
@@ -521,18 +529,45 @@ const HomeScreen = props => {
               onBackdropPress={() => setIsDropdownVisible(false)}
               isVisible={isDropdownVisible}>
               <View
-                style={{
-                  position: 'absolute',
-                  top: hp(8), // Adjust this value to position the dropdown as needed
-                  right: wp(2), // Adjust this value to position the dropdown as needed
-                  backgroundColor: '#fff',
-                  padding: hp(2),
-                  borderRadius: wp(2),
-                  borderWidth: 1,
-                  borderColor: '#ccc',
-                  elevation: 5,
-                  zIndex: 999,
-                }}>
+                style={Platform.select({
+                  ios: {
+                    position: 'absolute',
+                    top: hp(10), // Adjust this value to position the dropdown as needed
+                    right: wp(6), // Adjust this value to position the dropdown as needed
+                    backgroundColor: '#fff',
+                    padding: hp(2),
+                    borderRadius: wp(2),
+                    borderWidth: 1,
+                    borderColor: '#ccc',
+                    elevation: 5,
+                    zIndex: 999,
+                  },
+                  android: {
+                    position: 'absolute',
+                    top: hp(8), // Adjust this value to position the dropdown as needed
+                    right: wp(2), // Adjust this value to position the dropdown as needed
+                    backgroundColor: '#fff',
+                    padding: hp(2),
+                    borderRadius: wp(2),
+                    borderWidth: 1,
+                    borderColor: '#ccc',
+                    elevation: 5,
+                    zIndex: 999,
+                  },
+                })}
+                // style={{
+                //   position: 'absolute',
+                //   top: hp(8), // Adjust this value to position the dropdown as needed
+                //   right: wp(2), // Adjust this value to position the dropdown as needed
+                //   backgroundColor: '#fff',
+                //   padding: hp(2),
+                //   borderRadius: wp(2),
+                //   borderWidth: 1,
+                //   borderColor: '#ccc',
+                //   elevation: 5,
+                //   zIndex: 999,
+                // }}
+              >
                 <Text
                   style={{
                     marginBottom: hp(1),

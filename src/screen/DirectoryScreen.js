@@ -50,6 +50,7 @@ const Directory = props => {
   const [popular, setPopular] = useState([]);
   const [searchDirectory, setSearchDirectory] = useState([]);
   const [directory, setDirectory] = useState([]);
+  console.log('dd', directory);
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
 
   const {selectedCountry, setSelectedCountry} = useContext(CountryContext);
@@ -351,11 +352,12 @@ const Directory = props => {
                   color: '#706F6F',
                   fontSize: wp(4.5),
                   fontStyle: 'italic',
+                  marginVertical: hp(0.5),
                 }}>
                 {item?.posted_by}
               </Text>
               <Text style={{color: '#6B6B6B'}}>
-                {directory?.Offer}
+                {item?.Offer}
                 {/* {directory?.Offer?.length > 20
                   ? directory?.Offer?.slice(0, 20) + '...'
                   : directory?.Offer} */}
@@ -466,12 +468,27 @@ const Directory = props => {
       />
       {/* Header... */}
       <View
-        style={{
-          position: 'absolute',
-          flex: 1,
-          width: '100%',
-          paddingVertical: hp(2),
-        }}>
+        // style={{
+        //   position: 'absolute',
+        //   flex: 1,
+        //   width: '100%',
+        //   paddingVertical: hp(2),
+        // }}
+        style={Platform.select({
+          ios: {
+            position: 'absolute',
+            flex: 1,
+            width: '100%',
+            paddingVertical: hp(2),
+            top: 40,
+          },
+          android: {
+            position: 'absolute',
+            flex: 1,
+            width: '100%',
+            paddingVertical: hp(2),
+          },
+        })}>
         <View
           style={{
             // borderWidth: 1,
@@ -491,7 +508,8 @@ const Directory = props => {
               flex: 1,
               // fontStyle: 'italic',
             }}>
-            Hey {profile.first_name}, what are you {'\n'}exploring today, Lovely?
+            Hey {profile.first_name}, what are you {'\n'}
+            exploring today, Lovely?
           </Text>
 
           <View style={{flexDirection: 'row'}}>
@@ -526,18 +544,45 @@ const Directory = props => {
               onBackdropPress={() => setIsDropdownVisible(false)}
               isVisible={isDropdownVisible}>
               <View
-                style={{
-                  position: 'absolute',
-                  top: hp(8), // Adjust this value to position the dropdown as needed
-                  right: wp(2), // Adjust this value to position the dropdown as needed
-                  backgroundColor: '#fff',
-                  padding: hp(2),
-                  borderRadius: wp(2),
-                  borderWidth: 1,
-                  borderColor: '#ccc',
-                  elevation: 5,
-                  zIndex: 999,
-                }}>
+                style={Platform.select({
+                  ios: {
+                    position: 'absolute',
+                    top: hp(10), // Adjust this value to position the dropdown as needed
+                    right: wp(6), // Adjust this value to position the dropdown as needed
+                    backgroundColor: '#fff',
+                    padding: hp(2),
+                    borderRadius: wp(2),
+                    borderWidth: 1,
+                    borderColor: '#ccc',
+                    elevation: 5,
+                    zIndex: 999,
+                  },
+                  android: {
+                    position: 'absolute',
+                    top: hp(8), // Adjust this value to position the dropdown as needed
+                    right: wp(2), // Adjust this value to position the dropdown as needed
+                    backgroundColor: '#fff',
+                    padding: hp(2),
+                    borderRadius: wp(2),
+                    borderWidth: 1,
+                    borderColor: '#ccc',
+                    elevation: 5,
+                    zIndex: 999,
+                  },
+                })}
+                // style={{
+                //   position: 'absolute',
+                //   top: hp(8), // Adjust this value to position the dropdown as needed
+                //   right: wp(2), // Adjust this value to position the dropdown as needed
+                //   backgroundColor: '#fff',
+                //   padding: hp(2),
+                //   borderRadius: wp(2),
+                //   borderWidth: 1,
+                //   borderColor: '#ccc',
+                //   elevation: 5,
+                //   zIndex: 999,
+                // }}
+              >
                 <Text
                   style={{
                     marginBottom: hp(1),
@@ -610,7 +655,9 @@ const Directory = props => {
         </View>
       </View>
 
-      <ScrollView style={{marginTop: hp(-8)}}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={{marginTop: hp(-8)}}>
         {search === '' ? (
           <View>
             <FlatList

@@ -119,10 +119,7 @@ const Events = props => {
             ),
           );
           setUpcomingEvents(
-            data.filter(
-              item =>
-                item?.event_status === 'Upcoming',
-            ),
+            data.filter(item => item?.event_status === 'Upcoming'),
           );
           setPastEvents(data.filter(item => item?.event_status === 'Past'));
         }
@@ -234,7 +231,7 @@ const Events = props => {
                 marginBottom: hp(1),
                 textTransform: 'uppercase',
                 fontSize: wp(3.5),
-                textAlign: 'center'
+                textAlign: 'center',
               }}>
               {item?.name}
             </Text>
@@ -243,9 +240,9 @@ const Events = props => {
                 color: '#8F959D',
                 fontSize: wp(3.5),
                 fontStyle: 'italic',
-                textAlign: 'center'
+                textAlign: 'center',
               }}>
-              {item?.location} 
+              {item?.location}
             </Text>
           </View>
         </View>
@@ -297,7 +294,7 @@ const Events = props => {
                     fontSize: wp(4.5),
                     textTransform: 'uppercase',
                   }}>
-                  {item?.name} 
+                  {item?.name}
                 </Text>
                 <Text
                   style={{
@@ -316,7 +313,7 @@ const Events = props => {
                   paddingHorizontal: wp(2),
                   alignItems: 'center',
                   borderRadius: wp(100),
-                  justifyContent: 'center'
+                  justifyContent: 'center',
                 }}>
                 <Text
                   style={{
@@ -325,7 +322,8 @@ const Events = props => {
                     textTransform: 'uppercase',
                   }}>
                   {/* 12{'\n'} */}
-                  {item?.month} {'\n'}
+                  {item?.month}
+                  {'\n'}
                   <Text>{item?.new_date}</Text>
                 </Text>
               </View>
@@ -476,12 +474,27 @@ const Events = props => {
 
       {/* Header... */}
       <View
-        style={{
-          position: 'absolute',
-          flex: 1,
-          width: '100%',
-          paddingVertical: hp(2),
-        }}>
+        // style={{
+        //   position: 'absolute',
+        //   flex: 1,
+        //   width: '100%',
+        //   paddingVertical: hp(2),
+        // }}
+        style={Platform.select({
+          ios: {
+            position: 'absolute',
+            flex: 1,
+            width: '100%',
+            paddingVertical: hp(2),
+            top: 40,
+          },
+          android: {
+            position: 'absolute',
+            flex: 1,
+            width: '100%',
+            paddingVertical: hp(2),
+          },
+        })}>
         <View>
           <View
             style={{
@@ -496,9 +509,10 @@ const Events = props => {
                 fontSize: wp(4.5),
                 fontWeight: '500',
                 fontFamily: 'Lobster-Regular',
-                flex: 1
+                flex: 1,
               }}>
-              Hey {profile.first_name}, what are you {'\n'}exploring today, Lovely?
+              Hey {profile.first_name}, what are you {'\n'}exploring today,
+              Lovely?
             </Text>
 
             <View style={{flexDirection: 'row'}}>
@@ -535,18 +549,45 @@ const Events = props => {
                 onBackdropPress={() => setIsDropdownVisible(false)}
                 isVisible={isDropdownVisible}>
                 <View
-                  style={{
-                    position: 'absolute',
-                    top: hp(8), // Adjust this value to position the dropdown as needed
-                    right: wp(2), // Adjust this value to position the dropdown as needed
-                    backgroundColor: '#fff',
-                    padding: hp(2),
-                    borderRadius: wp(2),
-                    borderWidth: 1,
-                    borderColor: '#ccc',
-                    elevation: 5,
-                    zIndex: 999,
-                  }}>
+                  style={Platform.select({
+                    ios: {
+                      position: 'absolute',
+                      top: hp(10), // Adjust this value to position the dropdown as needed
+                      right: wp(6), // Adjust this value to position the dropdown as needed
+                      backgroundColor: '#fff',
+                      padding: hp(2),
+                      borderRadius: wp(2),
+                      borderWidth: 1,
+                      borderColor: '#ccc',
+                      elevation: 5,
+                      zIndex: 999,
+                    },
+                    android: {
+                      position: 'absolute',
+                      top: hp(8), // Adjust this value to position the dropdown as needed
+                      right: wp(2), // Adjust this value to position the dropdown as needed
+                      backgroundColor: '#fff',
+                      padding: hp(2),
+                      borderRadius: wp(2),
+                      borderWidth: 1,
+                      borderColor: '#ccc',
+                      elevation: 5,
+                      zIndex: 999,
+                    },
+                  })}
+                  // style={{
+                  //   position: 'absolute',
+                  //   top: hp(8), // Adjust this value to position the dropdown as needed
+                  //   right: wp(2), // Adjust this value to position the dropdown as needed
+                  //   backgroundColor: '#fff',
+                  //   padding: hp(2),
+                  //   borderRadius: wp(2),
+                  //   borderWidth: 1,
+                  //   borderColor: '#ccc',
+                  //   elevation: 5,
+                  //   zIndex: 999,
+                  // }}
+                >
                   <Text
                     style={{
                       marginBottom: hp(1),
@@ -606,14 +647,14 @@ const Events = props => {
           />
         </View>
 
-        {isDropdownVisible && (
+        {/* {isDropdownVisible && (
           // Render your dropdown component here
           <View style={styles.dropdown}>
-            {/* Dropdown content goes here */}
+            Dropdown content goes here
             <Text>UAE</Text>
             <Text>KSA</Text>
           </View>
-        )}
+        )} */}
 
         <View style={styles.SearchContainer}>
           <TouchableOpacity>
@@ -711,7 +752,7 @@ const Events = props => {
                     styles.tabText,
                     {
                       textAlign: 'justify',
-                      fontWeight: selectedTab === 1 ? '900' : '400',
+                      fontWeight: '400',
                       color: selectedTab === 1 ? '#6C3082' : '#D90E55',
                     },
                     // selectedTab === 1 && {fontWeight: '900'},
@@ -734,7 +775,7 @@ const Events = props => {
                     styles.tabText,
                     {
                       textAlign: 'justify',
-                      fontWeight: selectedTab === 2 ? '900' : '400',
+                      fontWeight: '400',
                       color: selectedTab === 2 ? '#6C3082' : '#D90E55',
                     },
                     // selectedTab === 2 && {fontWeight: '900'},
@@ -881,14 +922,14 @@ const styles = StyleSheet.create({
     height: hp(7),
     elevation: 5,
     // width: '80%',
-    // borderWidth: 1,
+    borderWidth: 1,
     marginVertical: hp(1),
     flexDirection: 'row',
     justifyContent: 'space-around',
     // alignItems: 'center',
     // alignSelf: 'center',
     borderRadius: wp(100),
-    borderColor: '#000',
+    borderColor: '#DEDEDE',
     backgroundColor: '#fff',
     marginHorizontal: wp(6),
   },

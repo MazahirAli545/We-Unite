@@ -1,13 +1,14 @@
 //import liraries
 import React, {Component, useEffect, useState} from 'react';
-import {View, Text, StyleSheet} from 'react-native';
+import {View, Text, StyleSheet, ScrollView} from 'react-native';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
-import RenderHTML from "react-native-render-html";
+import RenderHTML from 'react-native-render-html';
 import AuthHeader from '../component/AuthHeader';
-import { makeRequest } from '../api/ApiInfo';
+import {makeRequest} from '../api/ApiInfo';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 // create a component
 const Terms = () => {
@@ -33,14 +34,26 @@ const Terms = () => {
     }
   };
 
+  const tagsStyles = {
+    body: {
+      color: 'black',
+    },
+  };
+
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <AuthHeader title="TERMS & CONDITIONS" />
 
-      <View style={{marginHorizontal: wp(6), flex: 1}}>
-        <RenderHTML source={{html : detail?.terms_and_condetions}} contentWidth={wp(100)} />
-      </View>
-    </View>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={{marginHorizontal: wp(6), flex: 1}}>
+        <RenderHTML
+          source={{html: detail?.terms_and_condetions}}
+          contentWidth={wp(100)}
+          tagsStyles={tagsStyles}
+        />
+      </ScrollView>
+    </SafeAreaView>
   );
 };
 

@@ -21,6 +21,7 @@ import Design from '../provider/local_Image_Provider/png/Design.png';
 import popularDirectory from '../provider/local_Image_Provider/png/popularDirectory.png';
 import {makeRequest} from '../api/ApiInfo';
 import AppLoader from '../component/AppLoader';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 // create a component
 const PopularEvents = props => {
@@ -70,7 +71,7 @@ const PopularEvents = props => {
             flexDirection: 'row',
             marginVertical: hp(1),
             backgroundColor: '#F9F9F9',
-            // borderWidth: 1,
+            borderWidth: 1,
             borderColor: '#DEDEDE',
             elevation: 3,
             flex: 1,
@@ -122,7 +123,7 @@ const PopularEvents = props => {
                   paddingHorizontal: wp(2),
                   alignItems: 'center',
                   borderRadius: wp(100),
-                  justifyContent: 'center'
+                  justifyContent: 'center',
                 }}>
                 <Text
                   style={{
@@ -131,7 +132,8 @@ const PopularEvents = props => {
                     textTransform: 'uppercase',
                   }}>
                   {/* 12{'\n'} */}
-                  {item?.month} {'\n'}
+                  {item?.month}
+                  {'\n'}
                   <Text>{item?.new_date}</Text>
                 </Text>
               </View>
@@ -143,7 +145,7 @@ const PopularEvents = props => {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <AuthHeader title="All Events" />
       <AppLoader loading={loader} />
 
@@ -176,7 +178,7 @@ const PopularEvents = props => {
         keyExtractor={item => item.key}
         style={{marginBottom: hp(2)}}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 

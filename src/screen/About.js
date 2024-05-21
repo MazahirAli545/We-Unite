@@ -1,13 +1,14 @@
 //import liraries
 import React, {Component, useEffect, useState} from 'react';
-import {View, Text, StyleSheet} from 'react-native';
+import {View, Text, StyleSheet, ScrollView} from 'react-native';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
 import AuthHeader from '../component/AuthHeader';
 import RenderHTML from 'react-native-render-html';
-import { makeRequest } from '../api/ApiInfo';
+import {makeRequest} from '../api/ApiInfo';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 // create a component
 const Privacy = () => {
@@ -32,15 +33,26 @@ const Privacy = () => {
       console.log(error.message);
     }
   };
+  const tagsStyles = {
+    body: {
+      color: 'black',
+    },
+  };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <AuthHeader title="ABOUT" />
 
-      <View style={{marginHorizontal: wp(6), flex: 1}}>
-        <RenderHTML source={{html : detail?.about}} />
-      </View>
-    </View>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={{marginHorizontal: wp(6), flex: 1}}>
+        <RenderHTML
+          source={{html: detail?.about}}
+          tagsStyles={tagsStyles}
+          contentWidth={wp(100)}
+        />
+      </ScrollView>
+    </SafeAreaView>
   );
 };
 

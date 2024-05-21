@@ -12,6 +12,7 @@ import {
   ScrollView,
   TextInput,
   ToastAndroid,
+  Platform,
 } from 'react-native';
 import AuthHeader from '../component/AuthHeader';
 import FooterComponent from '../component/FooterComponent';
@@ -37,6 +38,7 @@ import ShimmerPlaceholder from 'react-native-shimmer-placeholder';
 import {FlatList} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import AppLoader from '../component/AppLoader';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 // create a component
 const Setting = props => {
@@ -267,7 +269,7 @@ const Setting = props => {
       />
     </View>
   ) : (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <AuthHeader title="Settings" />
       <AppLoader loading={loader} />
       <ScrollView
@@ -331,6 +333,7 @@ const Setting = props => {
                   color: '#706F6F',
                   textTransform: 'uppercase',
                   marginLeft: wp(2),
+                  alignSelf: 'center',
                 }}>
                 Edit Profile
               </Text>
@@ -374,6 +377,7 @@ const Setting = props => {
                     color: '#706F6F',
                     textTransform: 'uppercase',
                     marginLeft: wp(2),
+                    alignSelf: 'center',
                   }}>
                   Manage Offers
                 </Text>
@@ -388,6 +392,7 @@ const Setting = props => {
                       aspectRatio: 1 / 1,
                       alignItems: 'center',
                       alignSelf: 'center',
+                      justifyContent: 'center',
                     }}>
                     <Text style={{color: '#fff', alignSelf: 'center'}}>x</Text>
                   </View>
@@ -435,12 +440,12 @@ const Setting = props => {
                 }}>
                 <View style={{flexDirection: 'row', flex: 1}}>
                   <Text style={{marginBottom: hp(1.5), color: '#000'}}>
-                    Current Offer :- {' '}
+                    Current Offer :-{' '}
                   </Text>
                   <View style={{flex: 1}}>
-                  <Text style={{marginBottom: hp(1.5), color: '#000',}}>
-                    {profile?.offer} 
-                  </Text>
+                    <Text style={{marginBottom: hp(1.5), color: '#000'}}>
+                      {profile?.offer}
+                    </Text>
                   </View>
                 </View>
 
@@ -450,16 +455,39 @@ const Setting = props => {
                   value={offer}
                   // maxLength={32345}
                   onChangeText={text => handleManageChange(text)}
-                  style={{
-                    flex: 1,
-                    color: '#000',
-                    // fontFamily: Font.FontRegular,
-                    fontSize: wp(3.5),
-                    borderWidth: 1,
-                    borderColor: '#ddd',
-                    borderRadius: hp(1),
-                    paddingHorizontal: wp(3),
-                  }}
+                  // style={{
+                  //   flex: 1,
+                  //   color: '#000',
+                  //   // fontFamily: Font.FontRegular,
+                  //   fontSize: wp(3.5),
+                  //   borderWidth: 1,
+                  //   borderColor: '#ddd',
+                  //   borderRadius: hp(1),
+                  //   paddingHorizontal: wp(3),
+                  // }}
+                  style={Platform.select({
+                    ios: {
+                      flex: 1,
+                      color: '#000',
+                      // fontFamily: Font.FontRegular,
+                      fontSize: wp(3.5),
+                      borderWidth: 1,
+                      borderColor: '#ddd',
+                      borderRadius: hp(1),
+                      paddingHorizontal: wp(3),
+                      paddingVertical: hp(2),
+                    },
+                    android: {
+                      flex: 1,
+                      color: '#000',
+                      // fontFamily: Font.FontRegular,
+                      fontSize: wp(3.5),
+                      borderWidth: 1,
+                      borderColor: '#ddd',
+                      borderRadius: hp(1),
+                      paddingHorizontal: wp(3),
+                    },
+                  })}
                 />
               </View>
 
@@ -610,6 +638,7 @@ const Setting = props => {
                     color: '#706F6F',
                     textTransform: 'uppercase',
                     marginLeft: wp(2),
+                    alignSelf: 'center',
                   }}>
                   Change to Business Profile
                 </Text>
@@ -650,6 +679,7 @@ const Setting = props => {
                     color: '#706F6F',
                     textTransform: 'uppercase',
                     marginLeft: wp(2),
+                    alignSelf: 'center',
                   }}>
                   Change to Business Profile
                 </Text>
@@ -689,6 +719,7 @@ const Setting = props => {
                   color: '#706F6F',
                   textTransform: 'uppercase',
                   marginLeft: wp(2),
+                  alignSelf: 'center',
                 }}>
                 Notification
               </Text>
@@ -720,6 +751,7 @@ const Setting = props => {
                   color: '#706F6F',
                   textTransform: 'uppercase',
                   marginLeft: wp(2),
+                  alignSelf: 'center',
                 }}>
                 About Weunite
               </Text>
@@ -750,6 +782,7 @@ const Setting = props => {
                   color: '#706F6F',
                   textTransform: 'uppercase',
                   marginLeft: wp(2),
+                  alignSelf: 'center',
                 }}>
                 Help
               </Text>
@@ -782,6 +815,7 @@ const Setting = props => {
                   color: '#706F6F',
                   textTransform: 'uppercase',
                   marginLeft: wp(2),
+                  alignSelf: 'center',
                 }}>
                 Terms & Conditions
               </Text>
@@ -815,6 +849,7 @@ const Setting = props => {
                   color: '#706F6F',
                   textTransform: 'uppercase',
                   marginLeft: wp(2),
+                  alignSelf: 'center',
                 }}>
                 Privacy Policy
               </Text>
@@ -838,7 +873,7 @@ const Setting = props => {
       </ScrollView>
 
       <FooterComponent title="Profile" />
-    </View>
+    </SafeAreaView>
   );
 };
 

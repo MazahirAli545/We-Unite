@@ -47,6 +47,8 @@ import {async_keys, storeData} from '../api/UserPreference';
 import {Dropdown} from 'react-native-element-dropdown';
 import {FlatList} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import {Platform} from 'react-native';
+import AppLoader from '../component/AppLoader';
 
 // create a component
 const BusinessRegistration = props => {
@@ -543,18 +545,26 @@ const BusinessRegistration = props => {
           setLoading(false);
           props.navigation.navigate('OtpScreen', {eMail: email, sign: true});
         }
-        ToastAndroid.showWithGravity(
-          message,
-          ToastAndroid.LONG,
-          ToastAndroid.BOTTOM,
-        );
+        if (Platform.OS == 'ios') {
+          alert(message);
+        } else {
+          ToastAndroid.showWithGravity(
+            message,
+            ToastAndroid.LONG,
+            ToastAndroid.TOP,
+          );
+        }
       })
       .catch(er => {
-        ToastAndroid.showWithGravity(
-          'Something went wrong! Please try again.',
-          ToastAndroid.LONG,
-          ToastAndroid.BOTTOM,
-        );
+        if (Platform.OS == 'ios') {
+          alert('Something went wrong! Please try again.');
+        } else {
+          ToastAndroid.showWithGravity(
+            'Something went wrong! Please try again.',
+            ToastAndroid.LONG,
+            ToastAndroid.TOP,
+          );
+        }
         setApiLoader(false);
       });
   };
@@ -638,7 +648,7 @@ const BusinessRegistration = props => {
           }}>
           <AuthHeader title="Business REGISTRATION" />
 
-          {apiLoader && (
+          {/* {apiLoader && (
             <View
               style={{
                 position: 'absolute',
@@ -657,12 +667,13 @@ const BusinessRegistration = props => {
                 <ActivityIndicator color="#fff" size="large" />
               </View>
             </View>
-          )}
+          )} */}
+          <AppLoader loading={apiLoader} />
           {/* <KeyboardAwareScrollView
           keyboardShouldPersistTaps="handled"
           style={{flex: 1}}
           contentContainerStyle={{flex: 1}}> */}
-          <ScrollView>
+          <ScrollView showsVerticalScrollIndicator={false}>
             <View style={{flex: 1, justifyContent: 'center'}}>
               {profilePicture === null ? (
                 <TouchableOpacity
@@ -686,6 +697,7 @@ const BusinessRegistration = props => {
                       aspectRatio: 1 / 1,
                       marginRight: wp(4),
                       marginTop: hp(-4),
+                      justifyContent: 'center',
                     }}>
                     <Text style={{color: '#fff', alignSelf: 'center'}}>+</Text>
                   </View>
@@ -873,7 +885,11 @@ const BusinessRegistration = props => {
                   handleInputs('businessName', text);
                   handleBusinessNameChange(text);
                 }}
-                style={styles.inputContainer}
+                // style={styles.inputContainer}
+                style={Platform.select({
+                  ios: [styles.inputContainer, {paddingVertical: hp(2)}],
+                  android: styles.inputContainer,
+                })}
               />
               {error.businessName && (
                 <Text
@@ -897,7 +913,11 @@ const BusinessRegistration = props => {
                   handleInputs('ownerName', text);
                   handleOwnerNameChange(text);
                 }}
-                style={styles.inputContainer}
+                // style={styles.inputContainer}
+                style={Platform.select({
+                  ios: [styles.inputContainer, {paddingVertical: hp(2)}],
+                  android: styles.inputContainer,
+                })}
               />
               {error.ownerName && (
                 <Text
@@ -921,7 +941,11 @@ const BusinessRegistration = props => {
                   handleInputs('lastName', text);
                   handleLastNameChange(text);
                 }}
-                style={styles.inputContainer}
+                // style={styles.inputContainer}
+                style={Platform.select({
+                  ios: [styles.inputContainer, {paddingVertical: hp(2)}],
+                  android: styles.inputContainer,
+                })}
               />
               {error.ownerName && (
                 <Text
@@ -945,7 +969,11 @@ const BusinessRegistration = props => {
                   handleInputs('email', text);
                   handleEmailChange(text);
                 }}
-                style={styles.inputContainer}
+                // style={styles.inputContainer}
+                style={Platform.select({
+                  ios: [styles.inputContainer, {paddingVertical: hp(2)}],
+                  android: styles.inputContainer,
+                })}
               />
               {error.email && (
                 <Text
@@ -971,7 +999,11 @@ const BusinessRegistration = props => {
                   handleInputs('number', text);
                   handleMobileChange(text);
                 }}
-                style={styles.inputContainer}
+                // style={styles.inputContainer}
+                style={Platform.select({
+                  ios: [styles.inputContainer, {paddingVertical: hp(2)}],
+                  android: styles.inputContainer,
+                })}
               />
               {error.number && (
                 <Text
@@ -1073,7 +1105,11 @@ const BusinessRegistration = props => {
                 </Text>
               )}
 
-              <View style={styles.inputContainer}>
+              <View
+                style={Platform.select({
+                  ios: [styles.inputContainer, {paddingVertical: hp(1)}],
+                  android: styles.inputContainer,
+                })}>
                 <TextInput
                   placeholder="CREATE PASSWORD"
                   placeholderTextColor={'#706F6F'}
@@ -1118,7 +1154,11 @@ const BusinessRegistration = props => {
                   handleInputs('address', text);
                   handleAddressChange(text);
                 }}
-                style={styles.inputContainer}
+                // style={styles.inputContainer}
+                style={Platform.select({
+                  ios: [styles.inputContainer, {paddingVertical: hp(2)}],
+                  android: styles.inputContainer,
+                })}
               />
               {error.address && (
                 <Text
@@ -1143,15 +1183,35 @@ const BusinessRegistration = props => {
                   handleInputs('description', text);
                   handleDescriptionChange(text);
                 }}
-                style={[
-                  styles.inputContainer,
-                  {
-                    height: hp(25),
-                    borderRadius: wp(8),
-                    textAlignVertical: 'top',
-                    paddingVertical: hp(2),
-                  },
-                ]}
+                // style={[
+                //   styles.inputContainer,
+                //   {
+                //     height: hp(25),
+                //     borderRadius: wp(8),
+                //     textAlignVertical: 'top',
+                //     paddingVertical: hp(2),
+                //   },
+                // ]}
+                style={Platform.select({
+                  ios: [
+                    styles.inputContainer,
+                    {
+                      height: hp(25),
+                      borderRadius: wp(8),
+                      textAlignVertical: 'top',
+                      paddingVertical: hp(4),
+                    },
+                  ],
+                  android: [
+                    styles.inputContainer,
+                    {
+                      height: hp(25),
+                      borderRadius: wp(8),
+                      textAlignVertical: 'top',
+                      paddingVertical: hp(2),
+                    },
+                  ],
+                })}
               />
               {error.description && (
                 <Text
@@ -1175,7 +1235,11 @@ const BusinessRegistration = props => {
                   handleInputs('offer', text);
                   handleOfferChange(text);
                 }}
-                style={styles.inputContainer}
+                // style={styles.inputContainer}
+                style={Platform.select({
+                  ios: [styles.inputContainer, {paddingVertical: hp(2)}],
+                  android: styles.inputContainer,
+                })}
               />
               {error.offer && (
                 <Text
@@ -1199,7 +1263,11 @@ const BusinessRegistration = props => {
                   handleInputs('facebook', text);
                   handleFacebookChange(text);
                 }}
-                style={styles.inputContainer}
+                // style={styles.inputContainer}
+                style={Platform.select({
+                  ios: [styles.inputContainer, {paddingVertical: hp(2)}],
+                  android: styles.inputContainer,
+                })}
               />
 
               {error.facebook && (
@@ -1224,7 +1292,11 @@ const BusinessRegistration = props => {
                   handleInputs('instagram', text);
                   handleInstagramChange(text);
                 }}
-                style={styles.inputContainer}
+                // style={styles.inputContainer}
+                style={Platform.select({
+                  ios: [styles.inputContainer, {paddingVertical: hp(2)}],
+                  android: styles.inputContainer,
+                })}
               />
               {error.instagram && (
                 <Text
@@ -1248,7 +1320,11 @@ const BusinessRegistration = props => {
                   handleInputs('tiktok', text);
                   handleTiktokChange(text);
                 }}
-                style={styles.inputContainer}
+                // style={styles.inputContainer}
+                style={Platform.select({
+                  ios: [styles.inputContainer, {paddingVertical: hp(2)}],
+                  android: styles.inputContainer,
+                })}
               />
               {error.tiktok && (
                 <Text
@@ -1272,7 +1348,11 @@ const BusinessRegistration = props => {
                   handleInputs('linkedin', text);
                   handleLinkedinChange(text);
                 }}
-                style={styles.inputContainer}
+                // style={styles.inputContainer}
+                style={Platform.select({
+                  ios: [styles.inputContainer, {paddingVertical: hp(2)}],
+                  android: styles.inputContainer,
+                })}
               />
               {error.linkedin && (
                 <Text
@@ -1296,7 +1376,11 @@ const BusinessRegistration = props => {
                   handleInputs('website', text);
                   handleWebsiteChange(text);
                 }}
-                style={styles.inputContainer}
+                // style={styles.inputContainer}
+                style={Platform.select({
+                  ios: [styles.inputContainer, {paddingVertical: hp(2)}],
+                  android: styles.inputContainer,
+                })}
               />
               {error.website && (
                 <Text

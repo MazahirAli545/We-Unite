@@ -23,6 +23,7 @@ import Design from '../provider/local_Image_Provider/png/Design.png';
 import RenderHtml from 'react-native-render-html';
 import {makeRequest} from '../api/ApiInfo';
 import AppLoader from '../component/AppLoader';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 // create a component
 const EventsDetails = props => {
@@ -61,10 +62,10 @@ const EventsDetails = props => {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <AuthHeader title="Event Details" />
       <AppLoader loading={loader} />
-      <ScrollView>
+      <ScrollView showsVerticalScrollIndicator={false}>
         <View
           activeOpacity={0.5}
           style={{marginHorizontal: hp(2), marginBottom: hp(1)}}>
@@ -131,16 +132,15 @@ const EventsDetails = props => {
               fontSize: wp(5),
               letterSpacing: 1,
             }}>
-            {Events?.month}{' '}{Events?.new_date}, {Events?.date?.length > 6
+            {Events?.month} {Events?.new_date},{' '}
+            {Events?.date?.length > 6
               ? Events?.date?.slice(0, 4)
-              : Events?.date},
-            {' '}
+              : Events?.date}
+            ,{' '}
             {/* {Events?.time?.length > 6
               ? Events?.time?.slice(0, 5)
               : Events?.time} */}
-              {Events?.time}
-              {' '}
-            Onwards
+            {Events?.time} Onwards
           </Text>
 
           <View style={{marginVertical: hp(1.5)}}>
@@ -182,7 +182,7 @@ const EventsDetails = props => {
           />
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 };
 

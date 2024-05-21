@@ -28,6 +28,7 @@ import TikTok from '../provider/local_Image_Provider/png/TikTok.png';
 import LinearGradient from 'react-native-linear-gradient';
 import {makeRequest} from '../api/ApiInfo';
 import ShimmerPlaceholder from 'react-native-shimmer-placeholder';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 // create a component
 const DirectoryDetails = props => {
@@ -145,7 +146,7 @@ const DirectoryDetails = props => {
   };
 
   return loading ? (
-    <View style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>
+    <SafeAreaView style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>
       {/* Shimmer effect for WE ARE WeUNITE */}
       <ShimmerPlaceholder
         LinearGradient={LinearGradient}
@@ -224,9 +225,9 @@ const DirectoryDetails = props => {
         )}
         keyExtractor={(_, index) => index.toString()}
       />
-    </View>
+    </SafeAreaView>
   ) : (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <AuthHeader title={directory?.title} />
 
       <ScrollView style={{flex: 1}} showsVerticalScrollIndicator={false}>
@@ -384,49 +385,51 @@ const DirectoryDetails = props => {
               </TouchableOpacity>
             )}
           </View>
-
-          <View
-            style={{
-              borderWidth: 1,
-              paddingHorizontal: wp(3),
-              paddingVertical: hp(1),
-              marginTop: hp(2),
-              borderRadius: wp(100),
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              marginVertical: hp(2),
-            }}>
-            <View style={{flex: 1}}>
-              <Text style={{color: '#6C3082'}}>WE OFFER YOU:</Text>
-              <Text numberOfLines={2} style={{color: '#6B6B6B'}}>
-                {directory?.Offer} 
-              </Text>
-            </View>
-            <LinearGradient
-              start={{x: 0, y: 0}}
-              end={{x: 1, y: 1}}
-              colors={['#701750', '#D80D54']}
-              style={{
-                borderRadius: wp(100),
-              }}>
-              <TouchableOpacity
-                onPress={() => handleRedeem(directory)}
-                style={{
-                  alignItems: 'center',
-                  flex: 1,
-                  paddingHorizontal: wp(3),
-                  // borderWidth: 1,
-                  justifyContent: 'center',
-                }}>
-                <Text style={{color: '#fff', fontSize: wp(3.5)}}>
-                  REDEEM OFFER
-                </Text>
-              </TouchableOpacity>
-            </LinearGradient>
-          </View>
         </View>
       </ScrollView>
-    </View>
+
+      <View
+        style={{
+          backgroundColor: '#fff',
+          borderWidth: 1,
+          paddingHorizontal: wp(3),
+          paddingVertical: hp(1),
+          marginTop: hp(2),
+          borderRadius: wp(100),
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          marginVertical: hp(2),
+          position: 'absolute',
+          bottom: 5,
+          marginHorizontal: wp(6),
+        }}>
+        <View style={{flex: 1}}>
+          <Text style={{color: '#6C3082'}}>WE OFFER YOU:</Text>
+          <Text numberOfLines={2} style={{color: '#6B6B6B'}}>
+            {directory?.Offer}
+          </Text>
+        </View>
+        <LinearGradient
+          start={{x: 0, y: 0}}
+          end={{x: 1, y: 1}}
+          colors={['#701750', '#D80D54']}
+          style={{
+            borderRadius: wp(100),
+          }}>
+          <TouchableOpacity
+            onPress={() => handleRedeem(directory)}
+            style={{
+              alignItems: 'center',
+              flex: 1,
+              paddingHorizontal: wp(3),
+              // borderWidth: 1,
+              justifyContent: 'center',
+            }}>
+            <Text style={{color: '#fff', fontSize: wp(3.5)}}>REDEEM OFFER</Text>
+          </TouchableOpacity>
+        </LinearGradient>
+      </View>
+    </SafeAreaView>
   );
 };
 

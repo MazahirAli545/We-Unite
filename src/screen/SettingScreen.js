@@ -326,7 +326,7 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <View style={{flexDirection: 'row'}}>
+            <View style={{flexDirection: 'row', alignItems: "center"}}>
               <Image source={editIcon} style={{height: hp(3), width: hp(3)}} />
               <Text
                 style={{
@@ -367,7 +367,7 @@ const Setting = props => {
                 flexDirection: 'row',
                 justifyContent: 'space-between',
               }}>
-              <View style={{flexDirection: 'row'}}>
+              <View style={{flexDirection: 'row',  alignItems: "center"}}>
                 <Image
                   source={editIcon}
                   style={{height: hp(3), width: hp(3)}}
@@ -628,7 +628,7 @@ const Setting = props => {
                 flexDirection: 'row',
                 justifyContent: 'space-between',
               }}>
-              <View style={{flexDirection: 'row'}}>
+              <View style={{flexDirection: 'row',  alignItems: "center"}}>
                 <Image
                   source={changeRoleIcon}
                   style={{height: hp(3), width: hp(3), tintColor: 'grey'}}
@@ -669,7 +669,7 @@ const Setting = props => {
                 flexDirection: 'row',
                 justifyContent: 'space-between',
               }}>
-              <View style={{flexDirection: 'row'}}>
+              <View style={{flexDirection: 'row',  alignItems: "center"}}>
                 <Image
                   source={changeRoleIcon}
                   style={{height: hp(3), width: hp(3)}}
@@ -709,7 +709,7 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <View style={{flexDirection: 'row'}}>
+            <View style={{flexDirection: 'row',  alignItems: "center"}}>
               <Image
                 source={notificationIcon}
                 style={{height: hp(3), width: hp(3)}}
@@ -744,7 +744,7 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <View style={{flexDirection: 'row'}}>
+            <View style={{flexDirection: 'row',  alignItems: "center"}}>
               <Image source={editIcon} style={{height: hp(3), width: hp(3)}} />
               <Text
                 style={{
@@ -775,7 +775,7 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <View style={{flexDirection: 'row'}}>
+            <View style={{flexDirection: 'row',  alignItems: "center"}}>
               <Image source={question} style={{height: hp(3), width: hp(3)}} />
               <Text
                 style={{
@@ -808,7 +808,7 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <View style={{flexDirection: 'row'}}>
+            <View style={{flexDirection: 'row',  alignItems: "center"}}>
               <Image source={question} style={{height: hp(3), width: hp(3)}} />
               <Text
                 style={{
@@ -842,7 +842,7 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <View style={{flexDirection: 'row'}}>
+            <View style={{flexDirection: 'row',  alignItems: "center"}}>
               <Image source={question} style={{height: hp(3), width: hp(3)}} />
               <Text
                 style={{

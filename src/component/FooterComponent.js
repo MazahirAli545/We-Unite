@@ -46,9 +46,9 @@ const TabView = props => {
             style={[
               styles.footerText,
               {
-                color: title === 'Home' ? '#D60B52' : '#929291',
+                color: title === 'Home' ? '#D60B52' : '#D60B52',
                 // fontFamily: title === 'Home' ? 'Roboto-Bold' : 'Roboto-Regular',
-                fontWeight: title === "Home" ? '700' : '400',
+                fontWeight: title === "Home" ? '400' : '400',
               },
             ]}>
             Home
@@ -71,10 +71,10 @@ const TabView = props => {
             style={[
               styles.footerText,
               {
-                color: title === 'Directory' ? '#D60B52' : '#929291',
+                color: title === 'Directory' ? '#D60B52' : '#D60B52',
                 // fontFamily:
                   // title === 'Directory' ? 'Roboto-Bold' : 'Roboto-Regular',
-                  fontWeight: title === "Directory" ? '700' : '400',
+                  fontWeight: title === "Directory" ? '400' : '400',
               },
             ]}>
             Directory
@@ -97,10 +97,10 @@ const TabView = props => {
             style={[
               styles.footerText,
               {
-                color: title === 'Events' ? '#D60B52' : '#929291',
+                color: title === 'Events' ? '#D60B52' : '#D60B52',
                 // fontFamily:
                 //   title === 'Events' ? 'Roboto-Bold' : 'Roboto-Regular',
-                fontWeight: title === "Events" ? '700' : '400',
+                fontWeight: title === "Events" ? '400' : '400',
               },
             ]}>
             Events
@@ -123,10 +123,10 @@ const TabView = props => {
             style={[
               styles.footerText,
               {
-                color: title === 'Profile' ? '#D60B52' : '#929291',
-                // fontFamily:
+                color: title === 'Profile' ? '#D60B52' : '#D60B52',
+                fontFamily: "Poppins-Regular",
                 //   title === 'Profile' ? 'Roboto-Bold' : 'Roboto-Regular',
-                fontWeight: title === "Profile" ? '700' : '400',
+                fontWeight: title === "Profile" ? '400' : '400',
               },
             ]}>
             Profile
@@ -153,11 +153,11 @@ const styles = StyleSheet.create({
   iconStyle: {
     height: hp(4),
     aspectRatio: 1 / 1,
-    marginTop: hp(1),
+    marginTop: hp(1.3),
   },
   footerText: {
-    fontSize: wp(3.5),
-    marginVertical: hp(1),
+    fontSize: wp(4.1),
+    marginBottom: hp(1),
   },
   footerContainer: {
     position: 'absolute',

@@ -29,7 +29,7 @@ import globe from '../provider/local_Image_Provider/png/globe.png';
 import businessProfile from '../provider/local_Image_Provider/png/businessProfile.png';
 import popularDirectory from '../provider/local_Image_Provider/png/popularDirectory.png';
 import Search from '../provider/local_Image_Provider/png/search.png';
-
+import pin from '../provider/local_Image_Provider/png/pin.png';
 import FooterComponent from '../component/FooterComponent';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {BASE_URL, makeRequest} from '../api/ApiInfo';
@@ -270,7 +270,7 @@ const Events = props => {
             source={{uri: item?.images}}
             resizeMode="cover"
             style={{
-              width: wp(20),
+              width: wp(25),
               aspectRatio: 1 / 1,
               borderRadius: wp(3),
               alignSelf: 'center',
@@ -291,26 +291,31 @@ const Events = props => {
                 <Text
                   style={{
                     color: '#D60B52',
-                    fontSize: wp(4.5),
+                    fontSize: wp(4),
+                    
                     textTransform: 'uppercase',
                   }}>
                   {item?.name}
                 </Text>
+                <View style={{flexDirection: "row", alignItems: "center",}}>
+                <Image source={pin} style={{width: hp(2), aspectRatio: 1/1}}/>
                 <Text
                   style={{
                     color: '#8F959D',
                     fontSize: wp(4),
-                    marginTop: hp(0.5),
+                    // marginTop: hp(0.5),
                     fontStyle: 'italic',
+                    marginLeft: wp(1)
                   }}>
                   {item?.location}
                 </Text>
+                </View>
               </View>
               <View
                 style={{
                   backgroundColor: '#6C3082',
                   paddingVertical: hp(2),
-                  paddingHorizontal: wp(2),
+                  paddingHorizontal: wp(4),
                   alignItems: 'center',
                   borderRadius: wp(100),
                   justifyContent: 'center',
@@ -329,11 +334,11 @@ const Events = props => {
               </View>
             </View>
 
-            {/* <View
+            <View
               style={{
                 flexDirection: 'row',
                 justifyContent: 'space-between',
-                marginTop: hp(1),
+                marginTop: hp(.5),
               }}>
               <TouchableOpacity>
                 <Text
@@ -341,25 +346,14 @@ const Events = props => {
                     color: '#6C3082',
                     fontSize: wp(4),
                     //   fontStyle: 'italic',
-                    marginTop: hp(1),
+                    // marginTop: hp(1),
                     textTransform: 'uppercase',
                   }}>
                   Read More
                 </Text>
               </TouchableOpacity>
-              <TouchableOpacity>
-                <Text
-                  style={{
-                    color: '#6C3082',
-                    fontSize: wp(4),
-                    //   fontStyle: 'italic',
-                    marginTop: hp(1),
-                    textTransform: 'uppercase',
-                  }}>
-                  Add to Calender
-                </Text>
-              </TouchableOpacity>
-            </View> */}
+       
+            </View>
           </View>
         </TouchableOpacity>
       </View>

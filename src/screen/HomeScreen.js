@@ -349,8 +349,13 @@ const HomeScreen = props => {
               numberOfLines={3}
               style={{
                 color: '#fff',
+                fontFamily: "Poppins-Italic",
                 alignSelf: 'center',
+                // alignContent: "center",
                 textAlign: 'justify',
+                
+                
+                fontSize: hp(2.1)
               }}>
               {item?.description}
             </Text>
@@ -759,7 +764,11 @@ const styles = StyleSheet.create({
     tintColor: '#706F6F',
   },
   categoryName: {
-    color: '#706F6F',
+    color: '#6C3082',
+    fontFamily: 'Poppins-Regi',
+fontSize: hp(2),
+marginTop: hp(.5),
+    // fontWeight: "600",
     alignSelf: 'center',
     // marginTop: hp(1),
     textAlign: 'center',

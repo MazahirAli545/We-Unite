@@ -350,13 +350,13 @@ const Directory = props => {
               <Text
                 style={{
                   color: '#706F6F',
-                  fontSize: wp(4.5),
+                  fontSize: wp(4),
                   fontStyle: 'italic',
                   marginVertical: hp(0.5),
                 }}>
                 {item?.posted_by}
               </Text>
-              <Text style={{color: '#6B6B6B'}}>
+              <Text style={{color: '#6B6B6B',  fontSize: wp(4),}}>
                 {item?.Offer}
                 {/* {directory?.Offer?.length > 20
                   ? directory?.Offer?.slice(0, 20) + '...'

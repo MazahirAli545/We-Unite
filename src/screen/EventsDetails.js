@@ -98,8 +98,13 @@ const EventsDetails = props => {
               <View
                 style={{
                   backgroundColor: '#fff',
-                  paddingVertical: hp(3),
-                  paddingHorizontal: wp(4),
+                  // paddingVertical: hp(3),
+                  // paddingHorizontal: wp(4),
+                  alignSelf: "center",
+                  justifyContent: "center",
+                  height:hp(9),
+                  // paddingHorizontal: wp(4),
+                  width: wp(15),
                   alignItems: 'center',
                   borderRadius: wp(100),
                   marginHorizontal: wp(6),

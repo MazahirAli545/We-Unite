@@ -22,6 +22,7 @@ import popularDirectory from '../provider/local_Image_Provider/png/popularDirect
 import {makeRequest} from '../api/ApiInfo';
 import AppLoader from '../component/AppLoader';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import pin from '../provider/local_Image_Provider/png/pin.png';
 
 // create a component
 const PopularEvents = props => {
@@ -62,18 +63,26 @@ const PopularEvents = props => {
 
   const postItem = ({item}) => {
     return (
-      <View style={{}}>
+      <View style={{marginHorizontal: hp(2)}}>
         <TouchableOpacity
           onPress={() => handleDetails(item?.id)}
           style={{
+            // paddingVertical: hp(2.5),
+            // paddingHorizontal: wp(4),
+            // flexDirection: 'row',
+            // marginVertical: hp(1),
+            // backgroundColor: '#F9F9F9',
+            // borderWidth: 1,
+            // borderColor: '#DEDEDE',
+            // elevation: 3,
+            // flex: 1,
             paddingVertical: hp(2.5),
             paddingHorizontal: wp(4),
             flexDirection: 'row',
+            borderRadius: wp(6),
             marginVertical: hp(1),
-            backgroundColor: '#F9F9F9',
             borderWidth: 1,
             borderColor: '#DEDEDE',
-            elevation: 3,
             flex: 1,
           }}>
           <Image
@@ -101,26 +110,63 @@ const PopularEvents = props => {
                 <Text
                   style={{
                     color: '#D60B52',
-                    fontSize: wp(4.5),
+                    fontSize: wp(4),
+                    
                     textTransform: 'uppercase',
                   }}>
-                  {item.name}
+                  {/* {item.name} */}
+                  {Array.isArray(item?.name) 
+  ? item.name.length > 14 
+    ? item.name.slice(0, 14).join(' ') + '...' 
+    : item.name.slice(0, 14).join(' ') 
+  : item?.name.length > 14 
+    ? item.name.slice(0, 14) + '...' 
+    : item?.name.slice(0, 14)}
+
                 </Text>
+                <View style={{flexDirection: "row", alignItems: "center",}}>
+                <Image source={pin} style={{width: hp(2), aspectRatio: 1/1}}/>
                 <Text
                   style={{
                     color: '#8F959D',
                     fontSize: wp(4),
-                    marginTop: hp(0.5),
+                    // marginTop: hp(0.5),
                     fontStyle: 'italic',
+                    marginLeft: wp(1)
                   }}>
-                  {item.location}
+                  {item?.location}
                 </Text>
+                </View>
               </View>
-              <View
+              {/* <View
                 style={{
                   backgroundColor: '#6C3082',
                   paddingVertical: hp(2),
                   paddingHorizontal: wp(2),
+                  alignItems: 'center',
+                  borderRadius: wp(100),
+                  justifyContent: 'center',
+                }}>
+                <Text
+                  style={{
+                    textAlign: 'center',
+                    color: '#fff',
+                    textTransform: 'uppercase',
+                  }}>
+          
+                  {item?.month}
+                  {'\n'}
+                  <Text>{item?.new_date}</Text>
+                </Text>
+              </View> */}
+                 <View
+                style={{
+                  backgroundColor: '#6C3082',
+                  // paddingVertical: hp(2),
+                  // paddingHorizontal: wp(4),
+                  height:hp(9),
+                  // paddingHorizontal: wp(4),
+                  width: wp(15),
                   alignItems: 'center',
                   borderRadius: wp(100),
                   justifyContent: 'center',
@@ -137,6 +183,27 @@ const PopularEvents = props => {
                   <Text>{item?.new_date}</Text>
                 </Text>
               </View>
+            </View>
+
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                marginTop: hp(.5),
+              }}>
+              <TouchableOpacity onPress={() => handleDetails(item?.id)}>
+                <Text
+                  style={{
+                    color: '#6C3082',
+                    fontSize: wp(4),
+                    //   fontStyle: 'italic',
+                    // marginTop: hp(1),
+                    textTransform: 'uppercase',
+                  }}>
+                  Read More
+                </Text>
+              </TouchableOpacity>
+       
             </View>
           </View>
         </TouchableOpacity>

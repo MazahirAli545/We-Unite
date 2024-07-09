@@ -70,6 +70,7 @@ const Directory = props => {
   useEffect(() => {
     getBusinessCategory();
     getCountry();
+    
   }, []);
 
   const getDetail = async () => {
@@ -350,9 +351,10 @@ const Directory = props => {
               <Text
                 style={{
                   color: '#706F6F',
-                  fontSize: wp(4),
+                  fontSize: wp(3.9),
                   fontStyle: 'italic',
-                  marginVertical: hp(0.5),
+                  marginTop: hp(0.4),
+                  marginBottom: hp(0.5)
                 }}>
                 {item?.posted_by}
               </Text>
@@ -751,14 +753,28 @@ const styles = StyleSheet.create({
     borderRadius: wp(6),
   },
   categoryIcon: {
-    height: hp(6),
+    // height: hp(6),
+    // aspectRatio: 1 / 1,
+    // // width: hp(8),
+    // alignSelf: 'center',
+    // tintColor: '#706F6F',
+
+    height: hp(6.5),
     aspectRatio: 1 / 1,
     // width: hp(8),
     alignSelf: 'center',
     tintColor: '#706F6F',
   },
   categoryName: {
-    color: '#706F6F',
+    // color: '#706F6F',
+    // alignSelf: 'center',
+    // // marginTop: hp(1),
+    // textAlign: 'center',
+    color: '#6C3082',
+    fontFamily: 'Poppins-Regi',
+fontSize: hp(2),
+marginTop: hp(.5),
+    // fontWeight: "600",
     alignSelf: 'center',
     // marginTop: hp(1),
     textAlign: 'center',

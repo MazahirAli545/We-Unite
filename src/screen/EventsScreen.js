@@ -195,8 +195,11 @@ const Events = props => {
             <View
               style={{
                 backgroundColor: '#fff',
-                paddingVertical: hp(2),
-                paddingHorizontal: wp(2),
+                // paddingVertical: hp(2),
+                // paddingHorizontal: wp(2),
+                height:hp(9),
+                width: wp(13),
+                justifyContent: "center",
                 alignItems: 'center',
                 borderRadius: wp(100),
                 marginHorizontal: wp(2),
@@ -214,18 +217,20 @@ const Events = props => {
             </View>
           </View>
 
+
+
           <View
             style={{
               backgroundColor: '#fff',
-              paddingHorizontal: wp(3),
-              paddingVertical: hp(1),
+              paddingHorizontal: wp(3.7),
+              paddingVertical: hp(1.2),
               marginTop: hp(-3),
               marginHorizontal: wp(5),
               alignItems: 'center',
               borderRadius: wp(3),
               elevation: 5,
             }}>
-            <Text
+            <Text 
               style={{
                 color: '#D60B52',
                 marginBottom: hp(1),
@@ -233,10 +238,21 @@ const Events = props => {
                 fontSize: wp(3.5),
                 textAlign: 'center',
               }}>
-              {item?.name}
+              {/* {item?.name.slice(0, 2).join(' ')}
+              {Array.isArray(item?.name) ? item.name.slice(0, 14).join(' ') : item?.name.slice(0, 14)} */}
+              {Array.isArray(item?.name) 
+  ? item.name.length > 14 
+    ? item.name.slice(0, 14).join(' ') + '...' 
+    : item.name.slice(0, 14).join(' ') 
+  : item?.name.length > 14 
+    ? item.name.slice(0, 14) + '...' 
+    : item?.name.slice(0, 14)}
             </Text>
+            <View style={{flexDirection: "row", alignItems: "center"}}>
+            <Image source={pin} style={{width: hp(2), aspectRatio: 1/1}}/>
             <Text
               style={{
+               marginLeft: wp(.5),
                 color: '#8F959D',
                 fontSize: wp(3.5),
                 fontStyle: 'italic',
@@ -244,6 +260,7 @@ const Events = props => {
               }}>
               {item?.location}
             </Text>
+            </View>
           </View>
         </View>
       </TouchableOpacity>
@@ -270,7 +287,7 @@ const Events = props => {
             source={{uri: item?.images}}
             resizeMode="cover"
             style={{
-              width: wp(25),
+              width: wp(22),
               aspectRatio: 1 / 1,
               borderRadius: wp(3),
               alignSelf: 'center',
@@ -295,7 +312,14 @@ const Events = props => {
                     
                     textTransform: 'uppercase',
                   }}>
-                  {item?.name}
+                  {/* {item?.name} */}
+                  {Array.isArray(item?.name) 
+  ? item.name.length > 14 
+    ? item.name.slice(0, 14).join(' ') + '...' 
+    : item.name.slice(0, 14).join(' ') 
+  : item?.name.length > 14 
+    ? item.name.slice(0, 14) + '...' 
+    : item?.name.slice(0, 14)}
                 </Text>
                 <View style={{flexDirection: "row", alignItems: "center",}}>
                 <Image source={pin} style={{width: hp(2), aspectRatio: 1/1}}/>
@@ -314,8 +338,10 @@ const Events = props => {
               <View
                 style={{
                   backgroundColor: '#6C3082',
-                  paddingVertical: hp(2),
-                  paddingHorizontal: wp(4),
+                  // paddingVertical: hp(2),
+                  height:hp(9),
+                  // paddingHorizontal: wp(4),
+                  width: wp(15),
                   alignItems: 'center',
                   borderRadius: wp(100),
                   justifyContent: 'center',
@@ -340,7 +366,7 @@ const Events = props => {
                 justifyContent: 'space-between',
                 marginTop: hp(.5),
               }}>
-              <TouchableOpacity>
+              <TouchableOpacity onPress={() => handleDetails(item?.id)}>
                 <Text
                   style={{
                     color: '#6C3082',
@@ -655,7 +681,7 @@ const Events = props => {
             <Image source={Search} style={styles.headerImage} />
           </TouchableOpacity>
           <TextInput
-            placeholder="SEARCH DIRECTORY..."
+            placeholder="SEARCH EVENTS..."
             placeholderTextColor={'rgba(177, 177, 177, 1)'}
             style={styles.searchText}
             onChangeText={updateSearch} // Call updateSearch when text changes

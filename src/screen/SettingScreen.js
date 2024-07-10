@@ -80,7 +80,7 @@ const Setting = props => {
 
         if (Status === true) {
           setProfile(Data);
-          console.log(Data);
+          console.log("there is whole data ",Data);
           if (Data?.role === '2') {
             setIsEnabled(true);
           } else if (Data?.role === '3') {
@@ -889,5 +889,5 @@ const styles = StyleSheet.create({
   },
 });
 
-//make this component available to the app
+//make this component available to the app  
 export default Setting;

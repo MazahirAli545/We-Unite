@@ -44,8 +44,10 @@ import {CategoryContext, CountryContext} from '../provider/Context';
 import Video from 'react-native-video';
 import {Icon} from '@rneui/themed';
 import {StatusBar} from 'react-native';
+import {createThumbnail} from 'react-native-create-thumbnail';
 
 // create a component
+
 const HomeScreen = props => {
   const [category, setCategory] = useState([]);
   const [post, setpost] = useState([]);
@@ -56,6 +58,8 @@ const HomeScreen = props => {
 
   const {selectedCountry, setSelectedCountry} = useContext(CountryContext);
   const {selectedCategory, setSelectedCategory} = useContext(CategoryContext);
+  const [thumbnailUri, setThumbnailUri] = useState(false);
+  const [thumbnails, setThumbnails] = useState([]);
 
   const focus = useIsFocused();
   useEffect(() => {
@@ -68,9 +72,26 @@ const HomeScreen = props => {
     getCountry();
   }, []);
 
+  // useEffect(() => {
+  //   const generateThumbnail = async () => {
+  //     try {
+  //       const response = await createThumbnail({
+  //         url: thumbnailUri ,
+  //         timeStamp: 10000, // 10 seconds
+  //       });
+  //       console.log("MMMMMMMMMMMMMMMMMMMMMMM", response.path)
+  //       setThumbnailUri(response.path);
+  //     } catch (error) {
+  //       console.error(error);
+  //     }
+  //   };
+
+  //   generateThumbnail();
+  // }, [thumbnailUri]);
+
   const getDetail = async () => {
     try {
-      // setLoading(true);
+      setLoading(true);
       const response = await makeRequest('get_profile');
 
       if (response) {
@@ -79,10 +100,10 @@ const HomeScreen = props => {
         if (Status === true) {
           setProfile(Data);
           console.log(Data);
-          // setLoading(false);
+          setLoading(false);
         }
       }
-      // setLoading(false);
+      setLoading(false);
     } catch (error) {
       console.log(error.message);
     }
@@ -117,21 +138,44 @@ const HomeScreen = props => {
       setLoading(true);
       const response = await makeRequest('home');
 
-      console.log(response);
+      console.log('HHHHHHHHHHHHvvvvvvvvvvv', response);
 
       if (response) {
         const {Status, Data} = response;
 
         if (Status === true) {
           setpost(Data.map(item => ({...item, paused: true})));
+         generateThumbnails(Data)
         }
       }
-      setLoading(false);
+      
     } catch (error) {
       setLoading(false);
       console.log(error.message);
     }
   };
+
+  const generateThumbnails = async (data) => {
+
+    const response = data.map(async item=>{
+      if (item.type === 'video'){
+        // const x = String(item.src)
+
+        console.log('VIDEO ONLY', item);
+       
+        const response = await createThumbnail({
+          // url: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+          url: item?.src,
+          timeStamp: 10000,
+      });
+      
+      setLoading(false);
+      // console.log('TTT',x);
+      }
+    })
+};
+
+  // console.log('', thumbnails);
 
   const getCountry = async () => {
     try {
@@ -241,6 +285,7 @@ const HomeScreen = props => {
   };
 
   const postItem = ({item}) => {
+    setThumbnailUri(item?.src);
     return (
       <ImageBackground
         borderRadius={wp(3)}
@@ -280,6 +325,19 @@ const HomeScreen = props => {
               // alignItems: 'center',
             }}>
             {item?.type === 'image' ? (
+              // <Image
+              //   source={{uri: item?.src}}
+
+              //   style={{
+              //     flex: 1,
+              //     height: hp(36),
+              //     aspectRatio: 1 / 1,
+              //     alignSelf: 'center',
+              //     marginVertical: hp(2),
+              //     borderRadius: wp(3),
+              //     marginHorizontal: wp(3),
+              //   }}
+              // />
               <Image
                 source={{uri: item?.src}}
                 style={{
@@ -293,6 +351,8 @@ const HomeScreen = props => {
                 }}
               />
             ) : (
+              // .then(response => console.log({ response }))
+              // .catch(err => console.log({ err }));
               <TouchableOpacity
                 onPress={() =>
                   setpost(
@@ -323,6 +383,7 @@ const HomeScreen = props => {
                     />
                   )}
                 </View>
+
                 <Video
                   source={{
                     uri: item?.src,
@@ -339,6 +400,7 @@ const HomeScreen = props => {
                   automaticallyWaitsToMinimizeStalling={true}
                   borderRadius={wp(3)}
                   resizeMode="contain"
+                  // autoRun={true}
                 />
               </TouchableOpacity>
             )}
@@ -349,13 +411,12 @@ const HomeScreen = props => {
               numberOfLines={3}
               style={{
                 color: '#fff',
-                fontFamily: "Poppins-Italic",
+                fontFamily: 'Poppins-Italic',
                 alignSelf: 'center',
                 // alignContent: "center",
                 textAlign: 'justify',
-                
-                
-                fontSize: hp(2.1)
+
+                fontSize: hp(2.1),
               }}>
               {item?.description}
             </Text>
@@ -757,7 +818,12 @@ const styles = StyleSheet.create({
     borderRadius: wp(6),
   },
   categoryIcon: {
-    height: hp(6),
+    // height: hp(6),
+    // aspectRatio: 1 / 1,
+    // // width: hp(8),
+    // alignSelf: 'center',
+    // tintColor: '#706F6F',
+    height: hp(6.5),
     aspectRatio: 1 / 1,
     // width: hp(8),
     alignSelf: 'center',
@@ -766,8 +832,8 @@ const styles = StyleSheet.create({
   categoryName: {
     color: '#6C3082',
     fontFamily: 'Poppins-Regi',
-fontSize: hp(2),
-marginTop: hp(.5),
+    fontSize: hp(2),
+    marginTop: hp(0.5),
     // fontWeight: "600",
     alignSelf: 'center',
     // marginTop: hp(1),

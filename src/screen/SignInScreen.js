@@ -91,17 +91,17 @@ const SignInScreen = props => {
     props.navigation.navigate('ForgetPassword');
   };
 
-  const signIn = async () => {
-    try {
-      const isPlayService = await GoogleSignin.hasPlayServices();
-      const usrInfo = await GoogleSignin.signIn();
+  // const signIn = async () => {
+  //   try {
+  //     const isPlayService = await GoogleSignin.hasPlayServices();
+  //     const usrInfo = await GoogleSignin.signIn();
 
-      props.navigation.navigate('UserRegistration', {info: usrInfo.user});
-      console.log('usrInfo', usrInfo);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  //     props.navigation.navigate('UserRegistration', {info: usrInfo.user});
+  //     console.log('usrInfo', usrInfo);
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
 
   const handleHome = async () => {
     // props.navigation.navigate('UserProfile');
@@ -381,8 +381,8 @@ const SignInScreen = props => {
 
               {/* <NormalButton title="CONTINUE WITH GOOGLE" /> */}
 
-              <TouchableOpacity
-                onPress={signIn}
+              <View
+                // onPress={signIn}
                 style={[
                   {
                     paddingVertical: hp(2.5),
@@ -411,7 +411,7 @@ const SignInScreen = props => {
                   ]}>
                   CONTINUE WITH GOOGLE
                 </Text>
-              </TouchableOpacity>
+              </View>
 
               {/* <View style={{alignSelf: 'center'}}>
               <GoogleSigninButton

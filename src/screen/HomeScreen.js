@@ -13,6 +13,7 @@ import {
   ScrollView,
   ImageBackground,
   Platform,
+  Button,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -41,11 +42,15 @@ import {async_keys, getData} from '../api/UserPreference';
 import ReactNativeModal from 'react-native-modal';
 import {CategoryContext, CountryContext} from '../provider/Context';
 
-import Video from 'react-native-video';
+// import Video from 'react-native-video';
 import {Icon} from '@rneui/themed';
 import {StatusBar} from 'react-native';
-import {createThumbnail} from 'react-native-create-thumbnail';
-
+import VideoPlayer from 'react-native-video-player';
+// import {createThumbnail} from 'react-native-create-thumbnail';
+// import RNThumbnail from 'react-native-thumbnail';
+import Entypo from 'react-native-vector-icons/Entypo';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import Iconss from 'react-native-vector-icons/Ionicons';
 // create a component
 
 const HomeScreen = props => {
@@ -89,9 +94,13 @@ const HomeScreen = props => {
   //   generateThumbnail();
   // }, [thumbnailUri]);
 
+  // const generateThumbnail = async ()=>{
+
+  // }
+
   const getDetail = async () => {
     try {
-      setLoading(true);
+      // setLoading(true);
       const response = await makeRequest('get_profile');
 
       if (response) {
@@ -100,10 +109,10 @@ const HomeScreen = props => {
         if (Status === true) {
           setProfile(Data);
           console.log(Data);
-          setLoading(false);
+          // setLoading(false);
         }
       }
-      setLoading(false);
+      // setLoading(false);
     } catch (error) {
       console.log(error.message);
     }
@@ -138,44 +147,51 @@ const HomeScreen = props => {
       setLoading(true);
       const response = await makeRequest('home');
 
-      console.log('HHHHHHHHHHHHvvvvvvvvvvv', response);
+      console.log('HHHHHHHHHHHH', response);
 
       if (response) {
         const {Status, Data} = response;
 
         if (Status === true) {
+          // fetchThumbnails(Data)
           setpost(Data.map(item => ({...item, paused: true})));
-         generateThumbnails(Data)
         }
       }
-      
+      setLoading(false);
     } catch (error) {
       setLoading(false);
       console.log(error.message);
     }
   };
 
-  const generateThumbnails = async (data) => {
+  // const fetchThumbnails = async (data) => {
+  //   const thumbnailPromises = data.map(async (item) => {
+  //     console.log('Fetching thumbnail for:', item.src);
+  //     try {
+  //       if (item.type === 'video') {
+  //         const thumbnail = await createThumbnail({
+  //           url: item.src,
+  //           timeStamp: 10000, // Optional: specify the timestamp for the thumbnail (in milliseconds)
+  //         });
 
-    const response = data.map(async item=>{
-      if (item.type === 'video'){
-        // const x = String(item.src)
+  //         return thumbnail;
+  //       } else {
+  //         console.log(`Skipping thumbnail creation for non-video item: ${item.src}`);
+  //         return null;
+  //       }
+  //     } catch (e) {
+  //       console.error(`Failed to create thumbnail for ${item.src}`, e);
+  //       return null;
+  //     }
+  //   });
 
-        console.log('VIDEO ONLY', item);
-       
-        const response = await createThumbnail({
-          // url: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-          url: item?.src,
-          timeStamp: 10000,
-      });
-      
-      setLoading(false);
-      // console.log('TTT',x);
-      }
-    })
-};
-
-  // console.log('', thumbnails);
+  //   try {
+  //     const thumbnails = await Promise.all(thumbnailPromises);
+  //     setThumbnails(thumbnails.filter((thumbnail) => thumbnail !== null));
+  //   } catch (error) {
+  //     console.error('Failed to generate thumbnails:', error);
+  //   }
+  // };
 
   const getCountry = async () => {
     try {
@@ -284,6 +300,14 @@ const HomeScreen = props => {
     );
   };
 
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const togglePlay = () => {
+    setIsPlaying(!isPlaying);
+  };
+
+  
+
   const postItem = ({item}) => {
     setThumbnailUri(item?.src);
     return (
@@ -325,19 +349,6 @@ const HomeScreen = props => {
               // alignItems: 'center',
             }}>
             {item?.type === 'image' ? (
-              // <Image
-              //   source={{uri: item?.src}}
-
-              //   style={{
-              //     flex: 1,
-              //     height: hp(36),
-              //     aspectRatio: 1 / 1,
-              //     alignSelf: 'center',
-              //     marginVertical: hp(2),
-              //     borderRadius: wp(3),
-              //     marginHorizontal: wp(3),
-              //   }}
-              // />
               <Image
                 source={{uri: item?.src}}
                 style={{
@@ -351,56 +362,68 @@ const HomeScreen = props => {
                 }}
               />
             ) : (
-              // .then(response => console.log({ response }))
-              // .catch(err => console.log({ err }));
               <TouchableOpacity
-                onPress={() =>
-                  setpost(
-                    post.map(i =>
-                      i.id === item?.id ? {...i, paused: true} : i,
-                    ),
-                  )
-                }
-                disabled={item?.paused}
-                style={{flex: 1}}>
-                <View
-                  style={{
-                    flex: 1,
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                  }}>
-                  {item?.paused && (
-                    <Icon
-                      onPress={() => {
-                        setpost(
-                          post.map(i => ({...i, paused: i.id !== item?.id})),
-                        );
-                      }}
-                      reverse
-                      type="ionicon"
-                      name="play"
-                      color={'rgba(255,255,255,0.5)'}
-                    />
-                  )}
-                </View>
-
-                <Video
-                  source={{
+                style={{
+                  height: hp(40),
+                  width: wp(71.7),
+                  borderRadius: wp(3),
+                  justifyContent: 'center',
+                  alignSelf: 'center',
+                }}
+                onPress={togglePlay}>
+                   {/* <Iconss  name={isPlaying ? "play" : "pause"} size={50} color="#FFF" style={{alignSelf: "center", justifyContent: "center", }}/> */}
+                <VideoPlayer
+                  video={{
                     uri: item?.src,
                   }}
-                  paused={item?.paused}
                   style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    zIndex: -9,
+                    height: hp(40),
+                    width: wp(71.7),
+                    borderRadius: wp(3),
+                    backgroundColor: 'black',
+                    justifyContent: 'center',
+                    alignSelf: 'center',
                   }}
+                  // disableSeek
+                  pauseOnPress
+                  
+                  customStyles={{
+                    wrapper: {
+                      // Use any wrapper styles if needed
+                      // backgroundColor: "black"
+                    },
+                    video: {
+                      // Use any video container styles if needed
+                      backgroundColor: 'black',
+                    },
+                    controls: {
+                      // Hide all controls
+                      opacity: 1, // Make controls transparent
+                    },
+                    seekBar: {
+                      // Hide seek bar
+                      opacity: 1,
+                    },
+                    // playButton: {
+                    //   // Hide play button
+                    //   opacity: isPlaying ? 0 : 1,
+                    // },
+                  }}
+                  thumbnail={{uri: item?.thumbnail}}
+                  // paused={item?.paused}
+                  // style={{
+                  //   position: 'absolute',
+                  //   top: 0,
+                  //   left: 0,
+                  //   right: 0,
+                  //   bottom: 0,
+                  //   zIndex: -9,
+                  // }}
                   automaticallyWaitsToMinimizeStalling={true}
                   borderRadius={wp(3)}
                   resizeMode="contain"
                   // autoRun={true}
+                  paused={isPlaying}
                 />
               </TouchableOpacity>
             )}

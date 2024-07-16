@@ -70,7 +70,6 @@ const Directory = props => {
   useEffect(() => {
     getBusinessCategory();
     getCountry();
-    
   }, []);
 
   const getDetail = async () => {
@@ -254,9 +253,13 @@ const Directory = props => {
         </View> */}
 
         <Text
+          numberOfLines={1}
           style={[
+            styles.tt,
             styles.categoryName,
-            selectedCategory?.id === item.id && {color: 'purple'},
+            selectedCategory?.id === item?.id && {
+              color: 'purple',
+            },
           ]}>
           {item?.name.includes('&') ? (
             <>
@@ -345,20 +348,30 @@ const Directory = props => {
               style={{width: wp(25), aspectRatio: 12 / 10, alignSelf: 'center'}}
             />
             <View style={{marginLeft: wp(4), alignSelf: 'center', flex: 1}}>
-              <Text style={{color: '#D60B52', fontSize: wp(4.5)}}>
+              <Text
+                numberOfLines={1}
+                style={{
+                  color: '#D60B52',
+                  fontSize: wp(4.5),
+                  // borderWidth: wp(0.3),
+                  // width: wp(55),
+                }}>
                 {item?.title}
               </Text>
               <Text
+                numberOfLines={1}
                 style={{
                   color: '#706F6F',
                   fontSize: wp(3.9),
                   fontStyle: 'italic',
                   marginTop: hp(0.4),
-                  marginBottom: hp(0.5)
+                  marginBottom: hp(0.5),
                 }}>
                 {item?.posted_by}
               </Text>
-              <Text style={{color: '#6B6B6B',  fontSize: wp(4),}}>
+              <Text
+                numberOfLines={1}
+                style={{color: '#6B6B6B', fontSize: wp(4)}}>
                 {item?.Offer}
                 {/* {directory?.Offer?.length > 20
                   ? directory?.Offer?.slice(0, 20) + '...'
@@ -482,7 +495,7 @@ const Directory = props => {
             flex: 1,
             width: '100%',
             paddingVertical: hp(2),
-            top: 40,
+            top: 57,
           },
           android: {
             position: 'absolute',
@@ -765,6 +778,9 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     tintColor: '#706F6F',
   },
+  tt: {
+    width: wp(20),
+  },
   categoryName: {
     // color: '#706F6F',
     // alignSelf: 'center',
@@ -772,8 +788,8 @@ const styles = StyleSheet.create({
     // textAlign: 'center',
     color: '#6C3082',
     fontFamily: 'Poppins-Regi',
-fontSize: hp(2),
-marginTop: hp(.5),
+    fontSize: hp(2),
+    marginTop: hp(0.5),
     // fontWeight: "600",
     alignSelf: 'center',
     // marginTop: hp(1),

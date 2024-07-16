@@ -68,6 +68,7 @@ const SignInScreen = props => {
 
   const handleEmailChange = text => {
     setError({...error, email: false});
+    console.log(text);
     setEmail(text);
   };
 
@@ -145,7 +146,8 @@ const SignInScreen = props => {
           setMainRoute('LoginStack');
         }
         if (Platform.OS == 'ios') {
-          alert(message);
+          // alert(message);
+          (' maz');
         } else {
           ToastAndroid.showWithGravity(
             message,
@@ -260,7 +262,7 @@ const SignInScreen = props => {
                   fontSize: wp(6),
                   fontFamily: 'Lobster-Regular',
                 }}>
-                So glad you’re back, Habibti!
+                So glad you’re back, Habibi!
               </Text>
 
               <Text
@@ -374,14 +376,14 @@ const SignInScreen = props => {
                   marginVertical: hp(2),
                   marginTop: hp(4),
                 }}>
-                <View style={styles.verticalLine} />
+                {/* <View style={styles.verticalLine} />
                 <Text style={{color: '#ABB3BB'}}>Or</Text>
-                <View style={styles.verticalLine} />
+                <View style={styles.verticalLine} /> */}
               </View>
 
               {/* <NormalButton title="CONTINUE WITH GOOGLE" /> */}
 
-              <View
+              {/* <View
                 // onPress={signIn}
                 style={[
                   {
@@ -411,7 +413,7 @@ const SignInScreen = props => {
                   ]}>
                   CONTINUE WITH GOOGLE
                 </Text>
-              </View>
+              </View> */}
 
               {/* <View style={{alignSelf: 'center'}}>
               <GoogleSigninButton

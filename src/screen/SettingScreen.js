@@ -80,7 +80,7 @@ const Setting = props => {
 
         if (Status === true) {
           setProfile(Data);
-          console.log("there is whole data ",Data);
+          console.log('there is whole data ', Data);
           if (Data?.role === '2') {
             setIsEnabled(true);
           } else if (Data?.role === '3') {
@@ -326,7 +326,7 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <View style={{flexDirection: 'row', alignItems: "center"}}>
+            <View style={{flexDirection: 'row', alignItems: 'center'}}>
               <Image source={editIcon} style={{height: hp(3), width: hp(3)}} />
               <Text
                 style={{
@@ -367,7 +367,7 @@ const Setting = props => {
                 flexDirection: 'row',
                 justifyContent: 'space-between',
               }}>
-              <View style={{flexDirection: 'row',  alignItems: "center"}}>
+              <View style={{flexDirection: 'row', alignItems: 'center'}}>
                 <Image
                   source={editIcon}
                   style={{height: hp(3), width: hp(3)}}
@@ -628,7 +628,7 @@ const Setting = props => {
                 flexDirection: 'row',
                 justifyContent: 'space-between',
               }}>
-              <View style={{flexDirection: 'row',  alignItems: "center"}}>
+              <View style={{flexDirection: 'row', alignItems: 'center'}}>
                 <Image
                   source={changeRoleIcon}
                   style={{height: hp(3), width: hp(3), tintColor: 'grey'}}
@@ -669,7 +669,7 @@ const Setting = props => {
                 flexDirection: 'row',
                 justifyContent: 'space-between',
               }}>
-              <View style={{flexDirection: 'row',  alignItems: "center"}}>
+              <View style={{flexDirection: 'row', alignItems: 'center'}}>
                 <Image
                   source={changeRoleIcon}
                   style={{height: hp(3), width: hp(3)}}
@@ -709,7 +709,7 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <View style={{flexDirection: 'row',  alignItems: "center"}}>
+            <View style={{flexDirection: 'row', alignItems: 'center'}}>
               <Image
                 source={notificationIcon}
                 style={{height: hp(3), width: hp(3)}}
@@ -744,7 +744,7 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <View style={{flexDirection: 'row',  alignItems: "center"}}>
+            <View style={{flexDirection: 'row', alignItems: 'center'}}>
               <Image source={editIcon} style={{height: hp(3), width: hp(3)}} />
               <Text
                 style={{
@@ -775,7 +775,7 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <View style={{flexDirection: 'row',  alignItems: "center"}}>
+            <View style={{flexDirection: 'row', alignItems: 'center'}}>
               <Image source={question} style={{height: hp(3), width: hp(3)}} />
               <Text
                 style={{
@@ -808,7 +808,7 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <View style={{flexDirection: 'row',  alignItems: "center"}}>
+            <View style={{flexDirection: 'row', alignItems: 'center'}}>
               <Image source={question} style={{height: hp(3), width: hp(3)}} />
               <Text
                 style={{
@@ -834,6 +834,42 @@ const Setting = props => {
               />
             </View>
           </TouchableOpacity>
+
+          <TouchableOpacity
+            onPress={onLogout}
+            style={{
+              marginHorizontal: wp(3),
+              marginBottom: hp(4),
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+            }}>
+            <View style={{flexDirection: 'row', alignItems: 'center'}}>
+              <Image source={question} style={{height: hp(3), width: hp(3)}} />
+              <Text
+                style={{
+                  color: '#706F6F',
+                  textTransform: 'uppercase',
+                  marginLeft: wp(2),
+                  alignSelf: 'center',
+                }}>
+                Delete Account
+              </Text>
+            </View>
+
+            <View>
+              <Image
+                source={arrowIcon}
+                resizeMode="cover"
+                style={{
+                  height: hp(2.5),
+                  aspectRatio: 1 / 1,
+                  borderRadius: wp(100),
+                  tintColor: '#D60B52',
+                }}
+              />
+            </View>
+          </TouchableOpacity>
+
           <TouchableOpacity
             onPress={handlePrivacy}
             style={{
@@ -842,7 +878,7 @@ const Setting = props => {
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
-            <View style={{flexDirection: 'row',  alignItems: "center"}}>
+            <View style={{flexDirection: 'row', alignItems: 'center'}}>
               <Image source={question} style={{height: hp(3), width: hp(3)}} />
               <Text
                 style={{
@@ -889,5 +925,5 @@ const styles = StyleSheet.create({
   },
 });
 
-//make this component available to the app  
+//make this component available to the app
 export default Setting;

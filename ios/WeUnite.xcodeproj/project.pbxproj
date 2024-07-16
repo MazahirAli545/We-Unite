@@ -8,31 +8,25 @@
 
 /* Begin PBXBuildFile section */
 		00E356F31AD99517003FC87E /* WeUniteTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* WeUniteTests.m */; };
-		0C80B921A6F3F58F76C31292 /* libPods-WeUnite.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-WeUnite.a */; };
+		0370A41467B44FAFAAAF6C1B /* Poppins-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9D96B36B2024401895859154 /* Poppins-SemiBoldItalic.ttf */; };
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
-		2A8284CB4D5F4C4A9EB35A14 /* Lobster-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 532B9CCD5DCA4181A8655A43 /* Lobster-Regular.ttf */; };
-		7699B88040F8A987B510C191 /* libPods-WeUnite-WeUniteTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-WeUnite-WeUniteTests.a */; };
-		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		9B133A475C424001961B84F3 /* Poppins-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B700DAE1917F4117A629969F /* Poppins-Black.ttf */; };
-		A89697D69E424395BD2928EB /* Poppins-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A845F758AC42493DBFD3CA40 /* Poppins-BlackItalic.ttf */; };
-		01C89C474F2F4FBFBBA86F40 /* Poppins-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6870C18890AB43988559F7D2 /* Poppins-Bold.ttf */; };
-		C3ECBEBC010A4CB9A7ED2BA1 /* Poppins-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AC4A15FD0D4144E2BA911151 /* Poppins-BoldItalic.ttf */; };
-		3F46248975EB4083B76E67AA /* Poppins-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A2A3FA1A70F74523B0A45FB0 /* Poppins-ExtraBold.ttf */; };
-		7687039716304653B6C2633B /* Poppins-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 749B59650C63447591DC27D1 /* Poppins-ExtraBoldItalic.ttf */; };
-		A1358221486B47C19F5C9486 /* Poppins-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 79C9AAAF5D5540F8A419C154 /* Poppins-ExtraLight.ttf */; };
-		475CD309B14C4998A091CAEE /* Poppins-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1E346BC2360A4C1C987A203E /* Poppins-ExtraLightItalic.ttf */; };
 		150DF61EE9CC413C81279B8F /* Poppins-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B62721E55ED84DE0ADC6D96F /* Poppins-Italic.ttf */; };
-		991308B2534F4C3E89775886 /* Poppins-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B4F52889DE5740BE8538E8CE /* Poppins-Light.ttf */; };
-		91584929DE444FBF95CC2C86 /* Poppins-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4BD018DA95EC45DE9D9C3AA0 /* Poppins-LightItalic.ttf */; };
+		35A0D2542BCB42BA82408701 /* Poppins-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 62FC89909A2A48F2A8B30659 /* Poppins-ThinItalic.ttf */; };
+		475CD309B14C4998A091CAEE /* Poppins-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1E346BC2360A4C1C987A203E /* Poppins-ExtraLightItalic.ttf */; };
+		5A403AFB29C346569AAF6DDE /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5932533C2CC342099A56A51A /* Poppins-SemiBold.ttf */; };
+		5BEB8DAD64CA436A80325717 /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1C5686ED0D184A81B580D0B8 /* Poppins-Regular.ttf */; };
 		61873D384C5A46999B0DF8B0 /* Poppins-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6DEC87B2881343B19DA41C59 /* Poppins-Medium.ttf */; };
 		62312BE67A024FE585450706 /* Poppins-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 15873417FF48404E96E03DA3 /* Poppins-MediumItalic.ttf */; };
-		5BEB8DAD64CA436A80325717 /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1C5686ED0D184A81B580D0B8 /* Poppins-Regular.ttf */; };
-		5A403AFB29C346569AAF6DDE /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5932533C2CC342099A56A51A /* Poppins-SemiBold.ttf */; };
-		0370A41467B44FAFAAAF6C1B /* Poppins-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9D96B36B2024401895859154 /* Poppins-SemiBoldItalic.ttf */; };
 		689599525E5F42E4ACA4CE9F /* Poppins-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9478D120F12F4A4C8EC1C58F /* Poppins-Thin.ttf */; };
-		35A0D2542BCB42BA82408701 /* Poppins-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 62FC89909A2A48F2A8B30659 /* Poppins-ThinItalic.ttf */; };
+		7687039716304653B6C2633B /* Poppins-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 749B59650C63447591DC27D1 /* Poppins-ExtraBoldItalic.ttf */; };
+		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		91584929DE444FBF95CC2C86 /* Poppins-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4BD018DA95EC45DE9D9C3AA0 /* Poppins-LightItalic.ttf */; };
+		991308B2534F4C3E89775886 /* Poppins-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B4F52889DE5740BE8538E8CE /* Poppins-Light.ttf */; };
+		A1358221486B47C19F5C9486 /* Poppins-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 79C9AAAF5D5540F8A419C154 /* Poppins-ExtraLight.ttf */; };
+		C1A228FBCDF5E90FA27919BA /* libPods-WeUnite-WeUniteTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 968CAC95BA00CBA36FD9DEFB /* libPods-WeUnite-WeUniteTests.a */; };
+		D1C5D4D648EFB3F6578F4BF6 /* libPods-WeUnite.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D2A1E66A43ABFB762D0EDE83 /* libPods-WeUnite.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -55,33 +49,54 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = WeUnite/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = WeUnite/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = WeUnite/main.m; sourceTree = "<group>"; };
-		19F6CBCC0A4E27FBF8BF4A61 /* libPods-WeUnite-WeUniteTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-WeUnite-WeUniteTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		15873417FF48404E96E03DA3 /* Poppins-MediumItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-MediumItalic.ttf"; path = "../assets/fonts/Poppins-MediumItalic.ttf"; sourceTree = "<group>"; };
+		1C5686ED0D184A81B580D0B8 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Regular.ttf"; path = "../assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; };
+		1E346BC2360A4C1C987A203E /* Poppins-ExtraLightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-ExtraLightItalic.ttf"; path = "../assets/fonts/Poppins-ExtraLightItalic.ttf"; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-WeUnite.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-WeUnite.debug.xcconfig"; path = "Target Support Files/Pods-WeUnite/Pods-WeUnite.debug.xcconfig"; sourceTree = "<group>"; };
+		3DF66DA32C4127CC00E2235F /* AntDesign.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = AntDesign.ttf; sourceTree = "<group>"; };
+		3DF66DA42C4127CC00E2235F /* Entypo.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Entypo.ttf; sourceTree = "<group>"; };
+		3DF66DA52C4127CC00E2235F /* EvilIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = EvilIcons.ttf; sourceTree = "<group>"; };
+		3DF66DA62C4127CC00E2235F /* Feather.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Feather.ttf; sourceTree = "<group>"; };
+		3DF66DA72C4127CC00E2235F /* FontAwesome.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = FontAwesome.ttf; sourceTree = "<group>"; };
+		3DF66DA82C4127CC00E2235F /* FontAwesome5_Brands.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = FontAwesome5_Brands.ttf; sourceTree = "<group>"; };
+		3DF66DA92C4127CC00E2235F /* FontAwesome5_Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = FontAwesome5_Regular.ttf; sourceTree = "<group>"; };
+		3DF66DAA2C4127CC00E2235F /* FontAwesome5_Solid.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = FontAwesome5_Solid.ttf; sourceTree = "<group>"; };
+		3DF66DAB2C4127CC00E2235F /* FontAwesome6_Brands.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = FontAwesome6_Brands.ttf; sourceTree = "<group>"; };
+		3DF66DAC2C4127CC00E2235F /* FontAwesome6_Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = FontAwesome6_Regular.ttf; sourceTree = "<group>"; };
+		3DF66DAD2C4127CC00E2235F /* FontAwesome6_Solid.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = FontAwesome6_Solid.ttf; sourceTree = "<group>"; };
+		3DF66DAE2C4127CC00E2235F /* Fontisto.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Fontisto.ttf; sourceTree = "<group>"; };
+		3DF66DAF2C4127CC00E2235F /* Foundation.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Foundation.ttf; sourceTree = "<group>"; };
+		3DF66DB02C4127CC00E2235F /* Ionicons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Ionicons.ttf; sourceTree = "<group>"; };
+		3DF66DB12C4127CC00E2235F /* MaterialCommunityIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = MaterialCommunityIcons.ttf; sourceTree = "<group>"; };
+		3DF66DB22C4127CC00E2235F /* MaterialIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = MaterialIcons.ttf; sourceTree = "<group>"; };
+		3DF66DB32C4127CC00E2235F /* Octicons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Octicons.ttf; sourceTree = "<group>"; };
+		3DF66DB42C4127CC00E2235F /* SimpleLineIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = SimpleLineIcons.ttf; sourceTree = "<group>"; };
+		3DF66DB52C4127CC00E2235F /* Zocial.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Zocial.ttf; sourceTree = "<group>"; };
+		4BD018DA95EC45DE9D9C3AA0 /* Poppins-LightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-LightItalic.ttf"; path = "../assets/fonts/Poppins-LightItalic.ttf"; sourceTree = "<group>"; };
 		532B9CCD5DCA4181A8655A43 /* Lobster-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Lobster-Regular.ttf"; path = "../assets/fonts/Lobster-Regular.ttf"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-WeUnite.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-WeUnite.release.xcconfig"; path = "Target Support Files/Pods-WeUnite/Pods-WeUnite.release.xcconfig"; sourceTree = "<group>"; };
+		5932533C2CC342099A56A51A /* Poppins-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-SemiBold.ttf"; path = "../assets/fonts/Poppins-SemiBold.ttf"; sourceTree = "<group>"; };
 		5B7EB9410499542E8C5724F5 /* Pods-WeUnite-WeUniteTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-WeUnite-WeUniteTests.debug.xcconfig"; path = "Target Support Files/Pods-WeUnite-WeUniteTests/Pods-WeUnite-WeUniteTests.debug.xcconfig"; sourceTree = "<group>"; };
-		5DCACB8F33CDC322A6C60F78 /* libPods-WeUnite.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-WeUnite.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		62FC89909A2A48F2A8B30659 /* Poppins-ThinItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-ThinItalic.ttf"; path = "../assets/fonts/Poppins-ThinItalic.ttf"; sourceTree = "<group>"; };
+		6870C18890AB43988559F7D2 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Bold.ttf"; path = "../assets/fonts/Poppins-Bold.ttf"; sourceTree = "<group>"; };
+		6DEC87B2881343B19DA41C59 /* Poppins-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Medium.ttf"; path = "../assets/fonts/Poppins-Medium.ttf"; sourceTree = "<group>"; };
+		749B59650C63447591DC27D1 /* Poppins-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-ExtraBoldItalic.ttf"; path = "../assets/fonts/Poppins-ExtraBoldItalic.ttf"; sourceTree = "<group>"; };
+		79C9AAAF5D5540F8A419C154 /* Poppins-ExtraLight.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-ExtraLight.ttf"; path = "../assets/fonts/Poppins-ExtraLight.ttf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = WeUnite/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-WeUnite-WeUniteTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-WeUnite-WeUniteTests.release.xcconfig"; path = "Target Support Files/Pods-WeUnite-WeUniteTests/Pods-WeUnite-WeUniteTests.release.xcconfig"; sourceTree = "<group>"; };
+		9478D120F12F4A4C8EC1C58F /* Poppins-Thin.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Thin.ttf"; path = "../assets/fonts/Poppins-Thin.ttf"; sourceTree = "<group>"; };
+		968CAC95BA00CBA36FD9DEFB /* libPods-WeUnite-WeUniteTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-WeUnite-WeUniteTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9D96B36B2024401895859154 /* Poppins-SemiBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-SemiBoldItalic.ttf"; path = "../assets/fonts/Poppins-SemiBoldItalic.ttf"; sourceTree = "<group>"; };
+		A2A3FA1A70F74523B0A45FB0 /* Poppins-ExtraBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-ExtraBold.ttf"; path = "../assets/fonts/Poppins-ExtraBold.ttf"; sourceTree = "<group>"; };
+		A7A972753B6E79ED3EA84568 /* Pods-WeUniteTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-WeUniteTests.debug.xcconfig"; path = "Target Support Files/Pods-WeUniteTests/Pods-WeUniteTests.debug.xcconfig"; sourceTree = "<group>"; };
+		A845F758AC42493DBFD3CA40 /* Poppins-BlackItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-BlackItalic.ttf"; path = "../assets/fonts/Poppins-BlackItalic.ttf"; sourceTree = "<group>"; };
+		AC4A15FD0D4144E2BA911151 /* Poppins-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-BoldItalic.ttf"; path = "../assets/fonts/Poppins-BoldItalic.ttf"; sourceTree = "<group>"; };
+		B4F52889DE5740BE8538E8CE /* Poppins-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Light.ttf"; path = "../assets/fonts/Poppins-Light.ttf"; sourceTree = "<group>"; };
+		B62721E55ED84DE0ADC6D96F /* Poppins-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Italic.ttf"; path = "../assets/fonts/Poppins-Italic.ttf"; sourceTree = "<group>"; };
+		B700DAE1917F4117A629969F /* Poppins-Black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Black.ttf"; path = "../assets/fonts/Poppins-Black.ttf"; sourceTree = "<group>"; };
+		D2A1E66A43ABFB762D0EDE83 /* libPods-WeUnite.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-WeUnite.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		B700DAE1917F4117A629969F /* Poppins-Black.ttf */ = {isa = PBXFileReference; name = "Poppins-Black.ttf"; path = "../assets/fonts/Poppins-Black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		A845F758AC42493DBFD3CA40 /* Poppins-BlackItalic.ttf */ = {isa = PBXFileReference; name = "Poppins-BlackItalic.ttf"; path = "../assets/fonts/Poppins-BlackItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		6870C18890AB43988559F7D2 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; name = "Poppins-Bold.ttf"; path = "../assets/fonts/Poppins-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		AC4A15FD0D4144E2BA911151 /* Poppins-BoldItalic.ttf */ = {isa = PBXFileReference; name = "Poppins-BoldItalic.ttf"; path = "../assets/fonts/Poppins-BoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		A2A3FA1A70F74523B0A45FB0 /* Poppins-ExtraBold.ttf */ = {isa = PBXFileReference; name = "Poppins-ExtraBold.ttf"; path = "../assets/fonts/Poppins-ExtraBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		749B59650C63447591DC27D1 /* Poppins-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; name = "Poppins-ExtraBoldItalic.ttf"; path = "../assets/fonts/Poppins-ExtraBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		79C9AAAF5D5540F8A419C154 /* Poppins-ExtraLight.ttf */ = {isa = PBXFileReference; name = "Poppins-ExtraLight.ttf"; path = "../assets/fonts/Poppins-ExtraLight.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		1E346BC2360A4C1C987A203E /* Poppins-ExtraLightItalic.ttf */ = {isa = PBXFileReference; name = "Poppins-ExtraLightItalic.ttf"; path = "../assets/fonts/Poppins-ExtraLightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		B62721E55ED84DE0ADC6D96F /* Poppins-Italic.ttf */ = {isa = PBXFileReference; name = "Poppins-Italic.ttf"; path = "../assets/fonts/Poppins-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		B4F52889DE5740BE8538E8CE /* Poppins-Light.ttf */ = {isa = PBXFileReference; name = "Poppins-Light.ttf"; path = "../assets/fonts/Poppins-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		4BD018DA95EC45DE9D9C3AA0 /* Poppins-LightItalic.ttf */ = {isa = PBXFileReference; name = "Poppins-LightItalic.ttf"; path = "../assets/fonts/Poppins-LightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		6DEC87B2881343B19DA41C59 /* Poppins-Medium.ttf */ = {isa = PBXFileReference; name = "Poppins-Medium.ttf"; path = "../assets/fonts/Poppins-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		15873417FF48404E96E03DA3 /* Poppins-MediumItalic.ttf */ = {isa = PBXFileReference; name = "Poppins-MediumItalic.ttf"; path = "../assets/fonts/Poppins-MediumItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		1C5686ED0D184A81B580D0B8 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; name = "Poppins-Regular.ttf"; path = "../assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		5932533C2CC342099A56A51A /* Poppins-SemiBold.ttf */ = {isa = PBXFileReference; name = "Poppins-SemiBold.ttf"; path = "../assets/fonts/Poppins-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		9D96B36B2024401895859154 /* Poppins-SemiBoldItalic.ttf */ = {isa = PBXFileReference; name = "Poppins-SemiBoldItalic.ttf"; path = "../assets/fonts/Poppins-SemiBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		9478D120F12F4A4C8EC1C58F /* Poppins-Thin.ttf */ = {isa = PBXFileReference; name = "Poppins-Thin.ttf"; path = "../assets/fonts/Poppins-Thin.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		62FC89909A2A48F2A8B30659 /* Poppins-ThinItalic.ttf */ = {isa = PBXFileReference; name = "Poppins-ThinItalic.ttf"; path = "../assets/fonts/Poppins-ThinItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		F2F529924119747409558241 /* Pods-WeUniteTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-WeUniteTests.release.xcconfig"; path = "Target Support Files/Pods-WeUniteTests/Pods-WeUniteTests.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -89,7 +104,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7699B88040F8A987B510C191 /* libPods-WeUnite-WeUniteTests.a in Frameworks */,
+				C1A228FBCDF5E90FA27919BA /* libPods-WeUnite-WeUniteTests.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -97,7 +112,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0C80B921A6F3F58F76C31292 /* libPods-WeUnite.a in Frameworks */,
+				D1C5D4D648EFB3F6578F4BF6 /* libPods-WeUnite.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -124,6 +139,7 @@
 		13B07FAE1A68108700A75B9A /* WeUnite */ = {
 			isa = PBXGroup;
 			children = (
+				3DF66DB62C4127CC00E2235F /* Fonts */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
@@ -138,10 +154,37 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				5DCACB8F33CDC322A6C60F78 /* libPods-WeUnite.a */,
-				19F6CBCC0A4E27FBF8BF4A61 /* libPods-WeUnite-WeUniteTests.a */,
+				D2A1E66A43ABFB762D0EDE83 /* libPods-WeUnite.a */,
+				968CAC95BA00CBA36FD9DEFB /* libPods-WeUnite-WeUniteTests.a */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		3DF66DB62C4127CC00E2235F /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				3DF66DA32C4127CC00E2235F /* AntDesign.ttf */,
+				3DF66DA42C4127CC00E2235F /* Entypo.ttf */,
+				3DF66DA52C4127CC00E2235F /* EvilIcons.ttf */,
+				3DF66DA62C4127CC00E2235F /* Feather.ttf */,
+				3DF66DA72C4127CC00E2235F /* FontAwesome.ttf */,
+				3DF66DA82C4127CC00E2235F /* FontAwesome5_Brands.ttf */,
+				3DF66DA92C4127CC00E2235F /* FontAwesome5_Regular.ttf */,
+				3DF66DAA2C4127CC00E2235F /* FontAwesome5_Solid.ttf */,
+				3DF66DAB2C4127CC00E2235F /* FontAwesome6_Brands.ttf */,
+				3DF66DAC2C4127CC00E2235F /* FontAwesome6_Regular.ttf */,
+				3DF66DAD2C4127CC00E2235F /* FontAwesome6_Solid.ttf */,
+				3DF66DAE2C4127CC00E2235F /* Fontisto.ttf */,
+				3DF66DAF2C4127CC00E2235F /* Foundation.ttf */,
+				3DF66DB02C4127CC00E2235F /* Ionicons.ttf */,
+				3DF66DB12C4127CC00E2235F /* MaterialCommunityIcons.ttf */,
+				3DF66DB22C4127CC00E2235F /* MaterialIcons.ttf */,
+				3DF66DB32C4127CC00E2235F /* Octicons.ttf */,
+				3DF66DB42C4127CC00E2235F /* SimpleLineIcons.ttf */,
+				3DF66DB52C4127CC00E2235F /* Zocial.ttf */,
+			);
+			name = Fonts;
+			path = "../node_modules/react-native-vector-icons/Fonts";
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -183,6 +226,8 @@
 				5709B34CF0A7D63546082F79 /* Pods-WeUnite.release.xcconfig */,
 				5B7EB9410499542E8C5724F5 /* Pods-WeUnite-WeUniteTests.debug.xcconfig */,
 				89C6BE57DB24E9ADA2F236DE /* Pods-WeUnite-WeUniteTests.release.xcconfig */,
+				A7A972753B6E79ED3EA84568 /* Pods-WeUniteTests.debug.xcconfig */,
+				F2F529924119747409558241 /* Pods-WeUniteTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -224,8 +269,8 @@
 				00E356EA1AD99517003FC87E /* Sources */,
 				00E356EB1AD99517003FC87E /* Frameworks */,
 				00E356EC1AD99517003FC87E /* Resources */,
-				C59DA0FBD6956966B86A3779 /* [CP] Embed Pods Frameworks */,
-				F6A41C54EA430FDDC6A6ED99 /* [CP] Copy Pods Resources */,
+				A300C813E5508E4B39CA844A /* [CP] Embed Pods Frameworks */,
+				0C3649A8C60F82150E38AFBD /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -247,8 +292,8 @@
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
-				00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */,
-				E235C05ADACE081382539298 /* [CP] Copy Pods Resources */,
+				D1FD8D31B3CD9D4992D45FA1 /* [CP] Embed Pods Frameworks */,
+				1A6A17B3BDBF7273E9F4B628 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -309,12 +354,6 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
-				2A8284CB4D5F4C4A9EB35A14 /* Lobster-Regular.ttf in Resources */,
-				9B133A475C424001961B84F3 /* Poppins-Black.ttf in Resources */,
-				A89697D69E424395BD2928EB /* Poppins-BlackItalic.ttf in Resources */,
-				01C89C474F2F4FBFBBA86F40 /* Poppins-Bold.ttf in Resources */,
-				C3ECBEBC010A4CB9A7ED2BA1 /* Poppins-BoldItalic.ttf in Resources */,
-				3F46248975EB4083B76E67AA /* Poppins-ExtraBold.ttf in Resources */,
 				7687039716304653B6C2633B /* Poppins-ExtraBoldItalic.ttf in Resources */,
 				A1358221486B47C19F5C9486 /* Poppins-ExtraLight.ttf in Resources */,
 				475CD309B14C4998A091CAEE /* Poppins-ExtraLightItalic.ttf in Resources */,
@@ -350,21 +389,55 @@
 			shellPath = /bin/sh;
 			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"../node_modules/react-native/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"../node_modules/react-native/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
 		};
-		00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */ = {
+		0C3649A8C60F82150E38AFBD /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-WeUnite/Pods-WeUnite-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-WeUnite-WeUniteTests/Pods-WeUnite-WeUniteTests-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			name = "[CP] Embed Pods Frameworks";
+			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-WeUnite/Pods-WeUnite-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-WeUnite-WeUniteTests/Pods-WeUnite-WeUniteTests-resources-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-WeUnite/Pods-WeUnite-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-WeUnite-WeUniteTests/Pods-WeUnite-WeUniteTests-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		1A6A17B3BDBF7273E9F4B628 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-WeUnite/Pods-WeUnite-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-WeUnite/Pods-WeUnite-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-WeUnite/Pods-WeUnite-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		A300C813E5508E4B39CA844A /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-WeUnite-WeUniteTests/Pods-WeUnite-WeUniteTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-WeUnite-WeUniteTests/Pods-WeUnite-WeUniteTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-WeUnite-WeUniteTests/Pods-WeUnite-WeUniteTests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		A55EABD7B0C7F3A422A6CC61 /* [CP] Check Pods Manifest.lock */ = {
@@ -411,55 +484,21 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		C59DA0FBD6956966B86A3779 /* [CP] Embed Pods Frameworks */ = {
+		D1FD8D31B3CD9D4992D45FA1 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-WeUnite-WeUniteTests/Pods-WeUnite-WeUniteTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-WeUnite/Pods-WeUnite-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-WeUnite-WeUniteTests/Pods-WeUnite-WeUniteTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-WeUnite/Pods-WeUnite-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-WeUnite-WeUniteTests/Pods-WeUnite-WeUniteTests-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		E235C05ADACE081382539298 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-WeUnite/Pods-WeUnite-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-WeUnite/Pods-WeUnite-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-WeUnite/Pods-WeUnite-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		F6A41C54EA430FDDC6A6ED99 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-WeUnite-WeUniteTests/Pods-WeUnite-WeUniteTests-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-WeUnite-WeUniteTests/Pods-WeUnite-WeUniteTests-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-WeUnite-WeUniteTests/Pods-WeUnite-WeUniteTests-resources.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-WeUnite/Pods-WeUnite-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		FD10A7F022414F080027D42C /* Start Packager */ = {
@@ -572,7 +611,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = TYYAB89K97;
 				ENABLE_BITCODE = NO;
@@ -584,7 +623,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.8;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -614,7 +653,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = TYYAB89K97;
 				INFOPLIST_FILE = WeUnite/Info.plist;
@@ -625,7 +664,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.8;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",

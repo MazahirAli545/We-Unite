@@ -254,6 +254,7 @@ const Directory = props => {
         </View> */}
 
         <Text
+             numberOfLines={2}
           style={[
             styles.categoryName,
             selectedCategory?.id === item.id && {color: 'purple'},
@@ -317,7 +318,7 @@ const Directory = props => {
         }}>
         <Image
           source={{uri: item?.image}}
-          resizeMode="cover"
+          // resizeMode="co"
           style={{height: hp(20), aspectRatio: 1 / 0.6, borderRadius: wp(3)}}
         />
       </TouchableOpacity>
@@ -341,8 +342,12 @@ const Directory = props => {
             }}>
             <Image
               source={{uri: item?.image}}
-              resizeMode="cover"
-              style={{width: wp(25), aspectRatio: 12 / 10, alignSelf: 'center'}}
+              resizeMode="contain"
+              style={{width: wp(25),
+                //  height: hp(10.5),
+                 aspectRatio: 12 / 10,
+                // aspectRatio: 1.2/1,
+                  alignSelf: 'center'}}
             />
             <View style={{marginLeft: wp(4), alignSelf: 'center', flex: 1}}>
               <Text style={{color: '#D60B52', fontSize: wp(4.5)}}>
@@ -770,11 +775,23 @@ const styles = StyleSheet.create({
     // alignSelf: 'center',
     // // marginTop: hp(1),
     // textAlign: 'center',
+//     color: '#6C3082',
+//     fontFamily: 'Poppins-Regi',
+// fontSize: hp(2),
+// marginTop: hp(.5),
+//     // fontWeight: "600",
+//     alignSelf: 'center',
+//     // marginTop: hp(1),
+    // textAlign: 'center',
+
+
     color: '#6C3082',
     fontFamily: 'Poppins-Regi',
-fontSize: hp(2),
-marginTop: hp(.5),
+    fontSize: hp(1.8),
+    marginTop: hp(0.5),
     // fontWeight: "600",
+    width: hp(11),
+    // borderWidth: wp(.1),
     alignSelf: 'center',
     // marginTop: hp(1),
     textAlign: 'center',

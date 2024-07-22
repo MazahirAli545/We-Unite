@@ -215,7 +215,7 @@ const HomeScreen = props => {
   const categoryItem = ({item}) => {
     const categoryNameWords = item?.name?.split(' ');
     return (
-      <View style={{marginHorizontal: wp(2), flex: 1}}>
+      <View style={{marginHorizontal: wp(2), flex: 1,  }}>
         <LinearGradient
           start={{x: 0, y: 0}}
           end={{x: 1, y: 1}}
@@ -276,6 +276,7 @@ const HomeScreen = props => {
         ))}
       </View> */}
         <Text
+        numberOfLines={2}
           style={[
             styles.categoryName,
             selectedCategory?.id === item?.id && {color: 'purple'},
@@ -834,6 +835,7 @@ const styles = StyleSheet.create({
   },
   categoryContainer: {
     paddingVertical: hp(2),
+  
     height: hp(11),
     width: hp(11),
     alignItems: 'center',
@@ -846,18 +848,22 @@ const styles = StyleSheet.create({
     // // width: hp(8),
     // alignSelf: 'center',
     // tintColor: '#706F6F',
-    height: hp(6.5),
+    // height: hp(6.5),
+       height: hp(6.5),
     aspectRatio: 1 / 1,
     // width: hp(8),
     alignSelf: 'center',
     tintColor: '#706F6F',
   },
   categoryName: {
+    // borderWidth: wp(.1),
     color: '#6C3082',
     fontFamily: 'Poppins-Regi',
-    fontSize: hp(2),
+    fontSize: hp(1.8),
     marginTop: hp(0.5),
     // fontWeight: "600",
+    width: hp(11),
+    // borderWidth: wp(.1),
     alignSelf: 'center',
     // marginTop: hp(1),
     textAlign: 'center',

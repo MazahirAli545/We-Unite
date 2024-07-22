@@ -120,8 +120,8 @@ const BusinessRegistration = props => {
   }, []);
 
   const handleBusinessNameChange = text => {
-    //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z\s]/g, '');
+    // Remove non-alphabetic characters and non-numeric characters using a regular expression
+    const sanitizedText = text.replace(/[^a-zA-Z0-9\s]/g, '');
     setError({...error, businessName: false});
     setBusinessName(sanitizedText);
   };

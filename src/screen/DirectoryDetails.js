@@ -76,11 +76,13 @@ const DirectoryDetails = props => {
         <Image
           source={{uri: item?.image}}
           style={{
+            
             height: hp(20),
             width: hp(30),
             borderRadius: wp(5),
             marginBottom: hp(1),
           }}
+            resizeMode="contain"
         />
       </View>
     );
@@ -342,7 +344,7 @@ const DirectoryDetails = props => {
           </Text>
 
           <Text
-            style={{color: '#706F6F', marginVertical: hp(1), fontSize: wp(4)}}>
+            style={{color: '#706F6F', marginVertical: hp(1), fontSize: wp(4), fontFamily: "Poppins-Regular" }}>
             {directory?.description}
           </Text>
 
@@ -350,9 +352,10 @@ const DirectoryDetails = props => {
             style={{
               flexDirection: 'row',
               alignSelf: 'center',
-              marginVertical: hp(3),
+              marginTop: hp(3),
               justifyContent: 'space-around',
               width: '70%',
+              marginBottom: hp(13)
             }}>
             {directory.facebook && (
               <TouchableOpacity onPress={handleFacebook}>
@@ -366,7 +369,7 @@ const DirectoryDetails = props => {
               <TouchableOpacity onPress={handleInsta}>
                 <Image
                   source={Instagram}
-                  style={{height: hp(6), width: hp(6)}}
+                  style={{height: hp(6), aspectRatio:1/1}}
                 />
               </TouchableOpacity>
             )}
@@ -385,10 +388,8 @@ const DirectoryDetails = props => {
               </TouchableOpacity>
             )}
           </View>
-        </View>
-      </ScrollView>
 
-      <View
+          <View
         style={{
           backgroundColor: '#fff',
           borderWidth: 1,
@@ -401,7 +402,7 @@ const DirectoryDetails = props => {
           marginVertical: hp(2),
           position: 'absolute',
           bottom: 5,
-          marginHorizontal: wp(6),
+          // marginHorizontal: wp(6),
         }}>
         <View style={{flex: 1}}>
           <Text style={{color: '#6C3082'}}>WE OFFER YOU:</Text>
@@ -429,6 +430,11 @@ const DirectoryDetails = props => {
           </TouchableOpacity>
         </LinearGradient>
       </View>
+      
+        </View>
+      </ScrollView>
+
+     
     </SafeAreaView>
   );
 };

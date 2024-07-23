@@ -213,7 +213,14 @@ const HomeScreen = props => {
   };
 
   const categoryItem = ({item}) => {
-    const categoryNameWords = item?.name?.split(' ');
+    // const categoryNameWords = item?.name?.split(' ');÷
+    const truncateString = (str, num) => {
+      if (str?.length <= num) {
+        return str;
+      }
+      return str?.slice(0, num) + '...';
+    };
+    const truncatedString = truncateString(item?.name, 3);
     return (
       <View style={{marginHorizontal: wp(2), flex: 1,  }}>
         <LinearGradient
@@ -276,10 +283,12 @@ const HomeScreen = props => {
         ))}
       </View> */}
         <Text
-        numberOfLines={2}
           style={[
+            styles.tt,
             styles.categoryName,
-            selectedCategory?.id === item?.id && {color: 'purple'},
+            selectedCategory?.id === item?.id && {
+              color: 'purple',
+            },
           ]}>
           {item?.name.includes('&') ? (
             <>
@@ -306,8 +315,6 @@ const HomeScreen = props => {
   const togglePlay = () => {
     setIsPlaying(!isPlaying);
   };
-
-  
 
   const postItem = ({item}) => {
     setThumbnailUri(item?.src);
@@ -372,7 +379,7 @@ const HomeScreen = props => {
                   alignSelf: 'center',
                 }}
                 onPress={togglePlay}>
-                   {/* <Iconss  name={isPlaying ? "play" : "pause"} size={50} color="#FFF" style={{alignSelf: "center", justifyContent: "center", }}/> */}
+                {/* <Iconss  name={isPlaying ? "play" : "pause"} size={50} color="#FFF" style={{alignSelf: "center", justifyContent: "center", }}/> */}
                 <VideoPlayer
                   video={{
                     uri: item?.src,
@@ -387,7 +394,6 @@ const HomeScreen = props => {
                   }}
                   // disableSeek
                   pauseOnPress
-                  
                   customStyles={{
                     wrapper: {
                       // Use any wrapper styles if needed
@@ -560,7 +566,7 @@ const HomeScreen = props => {
             flex: 1,
             width: '100%',
             paddingVertical: hp(2),
-            top: 40,
+            top: 57,
           },
           android: {
             position: 'absolute',
@@ -854,6 +860,9 @@ const styles = StyleSheet.create({
     // width: hp(8),
     alignSelf: 'center',
     tintColor: '#706F6F',
+  },
+  tt: {
+    width: wp(20),
   },
   categoryName: {
     // borderWidth: wp(.1),

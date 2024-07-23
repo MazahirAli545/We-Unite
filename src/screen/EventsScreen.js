@@ -197,9 +197,9 @@ const Events = props => {
                 backgroundColor: '#fff',
                 // paddingVertical: hp(2),
                 // paddingHorizontal: wp(2),
-                height:hp(9),
+                height: hp(9),
                 width: wp(13),
-                justifyContent: "center",
+                justifyContent: 'center',
                 alignItems: 'center',
                 borderRadius: wp(100),
                 marginHorizontal: wp(2),
@@ -217,8 +217,6 @@ const Events = props => {
             </View>
           </View>
 
-
-
           <View
             style={{
               backgroundColor: '#fff',
@@ -230,7 +228,7 @@ const Events = props => {
               borderRadius: wp(3),
               elevation: 5,
             }}>
-            <Text 
+            <Text
               style={{
                 color: '#D60B52',
                 marginBottom: hp(1),
@@ -240,26 +238,26 @@ const Events = props => {
               }}>
               {/* {item?.name.slice(0, 2).join(' ')}
               {Array.isArray(item?.name) ? item.name.slice(0, 14).join(' ') : item?.name.slice(0, 14)} */}
-              {Array.isArray(item?.name) 
-  ? item.name.length > 14 
-    ? item.name.slice(0, 14).join(' ') + '...' 
-    : item.name.slice(0, 14).join(' ') 
-  : item?.name.length > 14 
-    ? item.name.slice(0, 14) + '...' 
-    : item?.name.slice(0, 14)}
+              {Array.isArray(item?.name)
+                ? item.name.length > 14
+                  ? item.name.slice(0, 14).join(' ') + '...'
+                  : item.name.slice(0, 14).join(' ')
+                : item?.name.length > 14
+                ? item.name.slice(0, 14) + '...'
+                : item?.name.slice(0, 14)}
             </Text>
-            <View style={{flexDirection: "row", alignItems: "center"}}>
-            <Image source={pin} style={{width: hp(2), aspectRatio: 1/1}}/>
-            <Text
-              style={{
-               marginLeft: wp(.5),
-                color: '#8F959D',
-                fontSize: wp(3.5),
-                fontStyle: 'italic',
-                textAlign: 'center',
-              }}>
-              {item?.location}
-            </Text>
+            <View style={{flexDirection: 'row', alignItems: 'center'}}>
+              <Image source={pin} style={{width: hp(2), aspectRatio: 1 / 1}} />
+              <Text
+                style={{
+                  marginLeft: wp(0.5),
+                  color: '#8F959D',
+                  fontSize: wp(3.5),
+                  fontStyle: 'italic',
+                  textAlign: 'center',
+                }}>
+                {item?.location}
+              </Text>
             </View>
           </View>
         </View>
@@ -309,37 +307,40 @@ const Events = props => {
                   style={{
                     color: '#D60B52',
                     fontSize: wp(4),
-                    
+
                     textTransform: 'uppercase',
                   }}>
                   {/* {item?.name} */}
-                  {Array.isArray(item?.name) 
-  ? item.name.length > 14 
-    ? item.name.slice(0, 14).join(' ') + '...' 
-    : item.name.slice(0, 14).join(' ') 
-  : item?.name.length > 14 
-    ? item.name.slice(0, 14) + '...' 
-    : item?.name.slice(0, 14)}
+                  {Array.isArray(item?.name)
+                    ? item.name.length > 14
+                      ? item.name.slice(0, 14).join(' ') + '...'
+                      : item.name.slice(0, 14).join(' ')
+                    : item?.name.length > 14
+                    ? item.name.slice(0, 14) + '...'
+                    : item?.name.slice(0, 14)}
                 </Text>
-                <View style={{flexDirection: "row", alignItems: "center",}}>
-                <Image source={pin} style={{width: hp(2), aspectRatio: 1/1}}/>
-                <Text
-                  style={{
-                    color: '#8F959D',
-                    fontSize: wp(4),
-                    // marginTop: hp(0.5),
-                    fontStyle: 'italic',
-                    marginLeft: wp(1)
-                  }}>
-                  {item?.location}
-                </Text>
+                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                  <Image
+                    source={pin}
+                    style={{width: hp(2), aspectRatio: 1 / 1}}
+                  />
+                  <Text
+                    style={{
+                      color: '#8F959D',
+                      fontSize: wp(4),
+                      // marginTop: hp(0.5),
+                      fontStyle: 'italic',
+                      marginLeft: wp(1),
+                    }}>
+                    {item?.location}
+                  </Text>
                 </View>
               </View>
               <View
                 style={{
                   backgroundColor: '#6C3082',
                   // paddingVertical: hp(2),
-                  height:hp(9),
+                  height: hp(9),
                   // paddingHorizontal: wp(4),
                   width: wp(15),
                   alignItems: 'center',
@@ -364,7 +365,7 @@ const Events = props => {
               style={{
                 flexDirection: 'row',
                 justifyContent: 'space-between',
-                marginTop: hp(.5),
+                marginTop: hp(0.5),
               }}>
               <TouchableOpacity onPress={() => handleDetails(item?.id)}>
                 <Text
@@ -378,7 +379,6 @@ const Events = props => {
                   Read More
                 </Text>
               </TouchableOpacity>
-       
             </View>
           </View>
         </TouchableOpacity>
@@ -506,7 +506,7 @@ const Events = props => {
             flex: 1,
             width: '100%',
             paddingVertical: hp(2),
-            top: 40,
+            top: 57,
           },
           android: {
             position: 'absolute',

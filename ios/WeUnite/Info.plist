@@ -6,6 +6,21 @@
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
 	<string>WeUnite</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+        <key>CFBundleTypeName</key>
+        <string>My Document Type</string>
+        <key>CFBundleTypeExtensions</key>
+        <array>
+            <string>myext</string>
+        </array>
+        <key>CFBundleTypeRole</key>
+        <string>Editor</string>
+        <key>LSHandlerRank</key>
+        <string>Owner</string>
+    </dict>
+	</array>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -39,23 +54,44 @@
 	<dict>
 		<key>NSExceptionDomains</key>
 		<dict>
-			<key>localhost</key>
+			<key>New Exception Domain</key>
 			<dict>
 				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+				<key>NSIncludesSubdomains</key>
 				<true/>
 			</dict>
 		</dict>
 	</dict>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string/>
 	<key>NSCameraUsageDescription</key>
 	<string>WeUnite needs access to the camera to allow users to take photos and videos for their profiles.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>WeUnite needs access to the photo library to allow users to select photos for their profiles.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string></string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>WeUnite needs access to the microphone to allow users to record audio messages.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>WeUnite needs access to the photo library to allow users to select photos for their profiles.</string>
 	<key>UIAppFonts</key>
 	<array>
+	<string>AntDesign.ttf</string>
+ 		<string>Entypo.ttf</string>
+ 		<string>EvilIcons.ttf</string>
+ 		<string>Feather.ttf</string>
+ 		<string>FontAwesome.ttf</string>
+ 		<string>FontAwesome5_Brands.ttf</string>
+ 		<string>FontAwesome5_Regular.ttf</string>
+ 		<string>FontAwesome5_Solid.ttf</string>
+ 		<string>FontAwesome6_Brands.ttf</string>
+ 		<string>FontAwesome6_Regular.ttf</string>
+ 		<string>FontAwesome6_Solid.ttf</string>
+ 		<string>Foundation.ttf</string>
+ 		<string>Ionicons.ttf</string>
+ 		<string>MaterialIcons.ttf</string>
+ 		<string>MaterialCommunityIcons.ttf</string>
+ 		<string>SimpleLineIcons.ttf</string>
+ 		<string>Octicons.ttf</string>
+ 		<string>Zocial.ttf</string>
+ 		<string>Fontisto.ttf</string>
 		<string>Lobster-Regular.ttf</string>
 		<string>Ionicons.ttf</string>
 		<string>AntDesign.ttf</string>

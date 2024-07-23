@@ -385,7 +385,7 @@ const UserRegistration = props => {
         <AppLoader loading={apiLoader} />
         <ScrollView>
           <View style={{flex: 1, justifyContent: 'center', marginTop: hp(3)}}>
-            <TextInput
+           <TextInput
               placeholder="FIRST NAME"
               placeholderTextColor="#706F6F"
               textColor="#000"
@@ -393,7 +393,7 @@ const UserRegistration = props => {
               onChangeText={text => {
                 handleInputs('name', text);
                 handleNameChange(text);
-              }}
+              }} 
               style={Platform.select({
                 ios: [styles.inputContainer, {paddingVertical: hp(2)}],
                 android: styles.inputContainer,
@@ -470,7 +470,7 @@ const UserRegistration = props => {
               placeholderTextColor="#706F6F"
               textColor="#000"
               keyboardType="number-pad"
-              maxLength={11}
+              maxLength={13}
               value={number}
               onChangeText={text => {
                 handleInputs('number', text);

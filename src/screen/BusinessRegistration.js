@@ -993,7 +993,7 @@ const BusinessRegistration = props => {
                 placeholderTextColor="#706F6F"
                 textColor="#000"
                 keyboardType="number-pad"
-                maxLength={11}
+                maxLength={13}
                 value={number}
                 onChangeText={text => {
                   handleInputs('number', text);
@@ -1183,34 +1183,30 @@ const BusinessRegistration = props => {
                   handleInputs('description', text);
                   handleDescriptionChange(text);
                 }}
-                // style={[
-                //   styles.inputContainer,
-                //   {
-                //     height: hp(25),
-                //     borderRadius: wp(8),
-                //     textAlignVertical: 'top',
-                //     paddingVertical: hp(2),
-                //   },
-                // ]}
+                
+                // style={Platform.select({
+                //   ios: [
+                //     styles.inputContainer,
+                //     {
+                //       height: hp(25),
+                //       borderRadius: wp(8),
+                //       textAlignVertical: 'top',
+                //       paddingVertical: hp(4),
+                //     },
+                //   ],
+                //   android: [
+                //     styles.inputContainer,
+                //     {
+                //       height: hp(25),
+                //       borderRadius: wp(8),
+                //       textAlignVertical: 'top',
+                //       paddingVertical: hp(2),
+                //     },
+                //   ],
+                // })}
                 style={Platform.select({
-                  ios: [
-                    styles.inputContainer,
-                    {
-                      height: hp(25),
-                      borderRadius: wp(8),
-                      textAlignVertical: 'top',
-                      paddingVertical: hp(4),
-                    },
-                  ],
-                  android: [
-                    styles.inputContainer,
-                    {
-                      height: hp(25),
-                      borderRadius: wp(8),
-                      textAlignVertical: 'top',
-                      paddingVertical: hp(2),
-                    },
-                  ],
+                  ios: [styles.inputContainer, {paddingVertical: hp(2)}],
+                  android: styles.inputContainer,
                 })}
               />
               {error.description && (

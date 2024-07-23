@@ -344,7 +344,7 @@ const DirectoryDetails = props => {
           </Text>
 
           <Text
-            style={{color: '#706F6F', marginVertical: hp(1), fontSize: wp(4), fontFamily: "Poppins-Regular" }}>
+            style={{color: '#706F6F', marginVertical: hp(1), fontSize: wp(4), fontFamily: "Poppins-Light" }}>
             {directory?.description}
           </Text>
 

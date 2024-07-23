@@ -283,7 +283,9 @@ const HomeScreen = props => {
         ))}
       </View> */}
         <Text
+         numberOfLines={2}
           style={[
+            
             styles.tt,
             styles.categoryName,
             selectedCategory?.id === item?.id && {
@@ -465,84 +467,85 @@ const HomeScreen = props => {
   };
 
   return loading ? (
-    <View style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>
-      <ShimmerPlaceHolder
-        LinearGradient={LinearGradient}
-        style={{
-          width: '100%',
-          height: hp(5),
-          marginVertical: hp(5),
-          alignSelf: 'center',
-        }}
-        autoRun={true}
-        visible={false}
-      />
-      {/* Shimmer effect for WE ARE WeUNITE */}
-      <ShimmerPlaceHolder
-        LinearGradient={LinearGradient}
-        style={{
-          width: '40%',
-          height: hp(5),
-          marginBottom: hp(2),
-          alignSelf: 'center',
-        }}
-        autoRun={true}
-        visible={false}
-      />
-      {/* Shimmer effect for other text */}
-      <ShimmerPlaceHolder
-        LinearGradient={LinearGradient}
-        style={{
-          width: '90%',
-          height: hp(10),
-          marginBottom: hp(2),
-          alignSelf: 'center',
-        }}
-        autoRun={true}
-        visible={false}
-      />
-      {/* Shimmer effect for category */}
-      <FlatList
-        data={[1, 2, 3, 4]} // Placeholder data
-        renderItem={() => (
-          <ShimmerPlaceHolder
-            LinearGradient={LinearGradient}
-            style={{
-              height: hp(10),
-              width: hp(10),
-              marginBottom: hp(2),
-              marginHorizontal: wp(2),
-            }}
-            autoRun={true}
-            visible={false}
-          />
-        )}
-        keyExtractor={(_, index) => index.toString()}
-        horizontal={true}
-        showsHorizontalScrollIndicator={false}
-      />
-      {/* Shimmer effect for post */}
-      <FlatList
-        data={[1, 2, 3]} // Placeholder data
-        showsVerticalScrollIndicator={false}
-        renderItem={() => (
-          <View style={{marginVertical: hp(2)}}>
-            <ShimmerPlaceHolder
-              LinearGradient={LinearGradient}
-              style={{
-                height: hp(60),
-                width: wp(90),
-                marginBottom: hp(2),
-                borderRadius: wp(4),
-              }}
-              autoRun={true}
-              visible={false}
-            />
-          </View>
-        )}
-        keyExtractor={(_, index) => index.toString()}
-      />
-    </View>
+    // <View style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>
+    //   <ShimmerPlaceHolder
+    //     LinearGradient={LinearGradient}
+    //     style={{
+    //       width: '100%',
+    //       height: hp(5),
+    //       marginVertical: hp(5),
+    //       alignSelf: 'center',
+    //     }}
+    //     autoRun={true}
+    //     visible={false}
+    //   />
+    //   {/* Shimmer effect for WE ARE WeUNITE */}
+    //   <ShimmerPlaceHolder
+    //     LinearGradient={LinearGradient}
+    //     style={{
+    //       width: '40%',
+    //       height: hp(5),
+    //       marginBottom: hp(2),
+    //       alignSelf: 'center',
+    //     }}
+    //     autoRun={true}
+    //     visible={false}
+    //   />
+    //   {/* Shimmer effect for other text */}
+    //   <ShimmerPlaceHolder
+    //     LinearGradient={LinearGradient}
+    //     style={{
+    //       width: '90%',
+    //       height: hp(10),
+    //       marginBottom: hp(2),
+    //       alignSelf: 'center',
+    //     }}
+    //     autoRun={true}
+    //     visible={false}
+    //   />
+    //   {/* Shimmer effect for category */}
+    //   <FlatList
+    //     data={[1, 2, 3, 4]} // Placeholder data
+    //     renderItem={() => (
+    //       <ShimmerPlaceHolder
+    //         LinearGradient={LinearGradient}
+    //         style={{
+    //           height: hp(10),
+    //           width: hp(10),
+    //           marginBottom: hp(2),
+    //           marginHorizontal: wp(2),
+    //         }}
+    //         autoRun={true}
+    //         visible={false}
+    //       />
+    //     )}
+    //     keyExtractor={(_, index) => index.toString()}
+    //     horizontal={true}
+    //     showsHorizontalScrollIndicator={false}
+    //   />
+    //   {/* Shimmer effect for post */}
+    //   <FlatList
+    //     data={[1, 2, 3]} // Placeholder data
+    //     showsVerticalScrollIndicator={false}
+    //     renderItem={() => (
+    //       <View style={{marginVertical: hp(2)}}>
+    //         <ShimmerPlaceHolder
+    //           LinearGradient={LinearGradient}
+    //           style={{
+    //             height: hp(60),
+    //             width: wp(90),
+    //             marginBottom: hp(2),
+    //             borderRadius: wp(4),
+    //           }}
+    //           autoRun={true}
+    //           visible={false}
+    //         />
+    //       </View>
+    //     )}
+    //     keyExtractor={(_, index) => index.toString()}
+    //   />
+    // </View>
+    ''
   ) : (
     <SafeAreaView style={styles.container}>
       <StatusBar backgroundColor="#fff" barStyle="dark-content" />

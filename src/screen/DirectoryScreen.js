@@ -346,8 +346,9 @@ const Directory = props => {
               source={{uri: item?.image}}
               resizeMode="contain"
               style={{width: wp(25),
-                //  height: hp(10.5),
-                 aspectRatio: 12 / 10,
+                 height: hp(10.5),
+                //  borderWidth: wp(.1),
+                //  aspectRatio: 12 / 10,
                 // aspectRatio: 1.2/1,
                   alignSelf: 'center'}}
             />

@@ -222,7 +222,7 @@ const HomeScreen = props => {
     };
     const truncatedString = truncateString(item?.name, 3);
     return (
-      <View style={{marginHorizontal: wp(2), flex: 1}}>
+      <View style={{marginHorizontal: wp(2), flex: 1,  }}>
         <LinearGradient
           start={{x: 0, y: 0}}
           end={{x: 1, y: 1}}
@@ -283,8 +283,9 @@ const HomeScreen = props => {
         ))}
       </View> */}
         <Text
-          numberOfLines={1}
+         numberOfLines={2}
           style={[
+            
             styles.tt,
             styles.categoryName,
             selectedCategory?.id === item?.id && {
@@ -466,84 +467,85 @@ const HomeScreen = props => {
   };
 
   return loading ? (
-    <View style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>
-      <ShimmerPlaceHolder
-        LinearGradient={LinearGradient}
-        style={{
-          width: '100%',
-          height: hp(5),
-          marginVertical: hp(5),
-          alignSelf: 'center',
-        }}
-        autoRun={true}
-        visible={false}
-      />
-      {/* Shimmer effect for WE ARE WeUNITE */}
-      <ShimmerPlaceHolder
-        LinearGradient={LinearGradient}
-        style={{
-          width: '40%',
-          height: hp(5),
-          marginBottom: hp(2),
-          alignSelf: 'center',
-        }}
-        autoRun={true}
-        visible={false}
-      />
-      {/* Shimmer effect for other text */}
-      <ShimmerPlaceHolder
-        LinearGradient={LinearGradient}
-        style={{
-          width: '90%',
-          height: hp(10),
-          marginBottom: hp(2),
-          alignSelf: 'center',
-        }}
-        autoRun={true}
-        visible={false}
-      />
-      {/* Shimmer effect for category */}
-      <FlatList
-        data={[1, 2, 3, 4]} // Placeholder data
-        renderItem={() => (
-          <ShimmerPlaceHolder
-            LinearGradient={LinearGradient}
-            style={{
-              height: hp(10),
-              width: hp(10),
-              marginBottom: hp(2),
-              marginHorizontal: wp(2),
-            }}
-            autoRun={true}
-            visible={false}
-          />
-        )}
-        keyExtractor={(_, index) => index.toString()}
-        horizontal={true}
-        showsHorizontalScrollIndicator={false}
-      />
-      {/* Shimmer effect for post */}
-      <FlatList
-        data={[1, 2, 3]} // Placeholder data
-        showsVerticalScrollIndicator={false}
-        renderItem={() => (
-          <View style={{marginVertical: hp(2)}}>
-            <ShimmerPlaceHolder
-              LinearGradient={LinearGradient}
-              style={{
-                height: hp(60),
-                width: wp(90),
-                marginBottom: hp(2),
-                borderRadius: wp(4),
-              }}
-              autoRun={true}
-              visible={false}
-            />
-          </View>
-        )}
-        keyExtractor={(_, index) => index.toString()}
-      />
-    </View>
+    // <View style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>
+    //   <ShimmerPlaceHolder
+    //     LinearGradient={LinearGradient}
+    //     style={{
+    //       width: '100%',
+    //       height: hp(5),
+    //       marginVertical: hp(5),
+    //       alignSelf: 'center',
+    //     }}
+    //     autoRun={true}
+    //     visible={false}
+    //   />
+    //   {/* Shimmer effect for WE ARE WeUNITE */}
+    //   <ShimmerPlaceHolder
+    //     LinearGradient={LinearGradient}
+    //     style={{
+    //       width: '40%',
+    //       height: hp(5),
+    //       marginBottom: hp(2),
+    //       alignSelf: 'center',
+    //     }}
+    //     autoRun={true}
+    //     visible={false}
+    //   />
+    //   {/* Shimmer effect for other text */}
+    //   <ShimmerPlaceHolder
+    //     LinearGradient={LinearGradient}
+    //     style={{
+    //       width: '90%',
+    //       height: hp(10),
+    //       marginBottom: hp(2),
+    //       alignSelf: 'center',
+    //     }}
+    //     autoRun={true}
+    //     visible={false}
+    //   />
+    //   {/* Shimmer effect for category */}
+    //   <FlatList
+    //     data={[1, 2, 3, 4]} // Placeholder data
+    //     renderItem={() => (
+    //       <ShimmerPlaceHolder
+    //         LinearGradient={LinearGradient}
+    //         style={{
+    //           height: hp(10),
+    //           width: hp(10),
+    //           marginBottom: hp(2),
+    //           marginHorizontal: wp(2),
+    //         }}
+    //         autoRun={true}
+    //         visible={false}
+    //       />
+    //     )}
+    //     keyExtractor={(_, index) => index.toString()}
+    //     horizontal={true}
+    //     showsHorizontalScrollIndicator={false}
+    //   />
+    //   {/* Shimmer effect for post */}
+    //   <FlatList
+    //     data={[1, 2, 3]} // Placeholder data
+    //     showsVerticalScrollIndicator={false}
+    //     renderItem={() => (
+    //       <View style={{marginVertical: hp(2)}}>
+    //         <ShimmerPlaceHolder
+    //           LinearGradient={LinearGradient}
+    //           style={{
+    //             height: hp(60),
+    //             width: wp(90),
+    //             marginBottom: hp(2),
+    //             borderRadius: wp(4),
+    //           }}
+    //           autoRun={true}
+    //           visible={false}
+    //         />
+    //       </View>
+    //     )}
+    //     keyExtractor={(_, index) => index.toString()}
+    //   />
+    // </View>
+    ''
   ) : (
     <SafeAreaView style={styles.container}>
       <StatusBar backgroundColor="#fff" barStyle="dark-content" />
@@ -842,6 +844,7 @@ const styles = StyleSheet.create({
   },
   categoryContainer: {
     paddingVertical: hp(2),
+  
     height: hp(11),
     width: hp(11),
     alignItems: 'center',
@@ -854,7 +857,8 @@ const styles = StyleSheet.create({
     // // width: hp(8),
     // alignSelf: 'center',
     // tintColor: '#706F6F',
-    height: hp(6.5),
+    // height: hp(6.5),
+       height: hp(6.5),
     aspectRatio: 1 / 1,
     // width: hp(8),
     alignSelf: 'center',
@@ -864,11 +868,14 @@ const styles = StyleSheet.create({
     width: wp(20),
   },
   categoryName: {
+    // borderWidth: wp(.1),
     color: '#6C3082',
     fontFamily: 'Poppins-Regi',
-    fontSize: hp(2),
+    fontSize: hp(1.8),
     marginTop: hp(0.5),
     // fontWeight: "600",
+    width: hp(11),
+    // borderWidth: wp(.1),
     alignSelf: 'center',
     // marginTop: hp(1),
     textAlign: 'center',

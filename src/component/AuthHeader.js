@@ -86,8 +86,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
   },
   titleText: {
+   
+  
     position: 'absolute',
-    width: '100%',
+    // alignSelf: "center",
+    justifyContent: "center",
+    width: '70%',
+    // borderWidth: wp(.1),
+    marginLeft: wp(15.5),
     textAlign: 'center',
     zIndex: -999,
     fontWeight: '400',

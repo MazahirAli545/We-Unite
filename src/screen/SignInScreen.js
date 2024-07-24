@@ -131,14 +131,16 @@ const SignInScreen = props => {
         password: inputs.password,
       };
 
+      console.log("PARAMS =>>>>",params);
       setLoading(true);
       // calling api
 
       const response = await makeRequest('login', params, true);
+      console.log("thhthtMMMMMMMMMMMM",response)
 
       if (response) {
         const {Status, message, Token, Data} = response;
-
+console.log("thhtht",response)
         if (Status === true) {
           await storeData(async_keys.auth_token, Token);
           await storeData(async_keys.user_detail, Data);

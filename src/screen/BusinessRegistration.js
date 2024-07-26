@@ -239,8 +239,8 @@ const BusinessRegistration = props => {
   const handleProfilePicFileUpload = async () => {
     launchImageLibrary({mediaType: 'photo'}, async response => {
       if (!response.didCancel && !response.error) {
-        const newWidth = 270;
-        const newHeight = 201;
+        const newWidth = 500;
+        const newHeight = 500;
 
         const resizedImageURI = await ImageResizer.createResizedImage(
           response.assets[0].uri,
@@ -277,10 +277,8 @@ const BusinessRegistration = props => {
 
       const data = await takePicture(options);
 
-      const newWidth = 270;
-      const newHeight = 201;
-
-      console.log("Original Image Data:", data);
+      const newWidth = 500;
+      const newHeight = 500;
 
       const resizedImageURI = await ImageResizer.createResizedImage(
         data.uri,
@@ -289,8 +287,6 @@ const BusinessRegistration = props => {
         'JPEG',
         100,
       );
-      
-      console.log("Resized Image Data:", resizedImageURI);
 
       console.log({data, resizedImageURI});
 
@@ -313,7 +309,7 @@ const BusinessRegistration = props => {
     } catch (error) {
       console.log(error);
     }
-  }; 
+  };
 
   const handleBusinessFileUpload = async () => {
     const newWidth = 500;

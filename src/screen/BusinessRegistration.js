@@ -1019,19 +1019,19 @@ const BusinessRegistration = props => {
               )}
 
               <Dropdown
-                style={[
-                  styles.dropdown,
-                  {
-                    borderWidth: 1,
-                    borderColor: '#D0D0D0',
-                    borderRadius: wp(100),
-                    marginHorizontal: wp(8),
-                    marginTop: hp(2),
-                    paddingHorizontal: wp(5),
-                    paddingVertical: hp(1),
-                    color: '#000',
-                  },
-                ]}
+                // style={[
+                //   styles.dropdown,
+                //   {
+                //     borderWidth: 1,
+                //     borderColor: '#D0D0D0',
+                //     borderRadius: wp(100),
+                //     marginHorizontal: wp(8),
+                //     marginTop: hp(2),
+                //     paddingHorizontal: wp(5),
+                //     paddingVertical: hp(1),
+                //     color: '#000',
+                //   },
+                // ]}
                 itemTextStyle={{color: '#000'}}
                 placeholderStyle={styles.placeholderStyle}
                 selectedTextStyle={styles.selectedTextStyle}
@@ -1047,6 +1047,10 @@ const BusinessRegistration = props => {
                   handleInputs('selectedCategory', item.id);
                   setSelectedCategory(item.id);
                 }}
+                style={Platform.select({
+                  ios: [styles.dropdown, {paddingVertical: hp(2)}],
+                  android: styles.dropdown,
+                })}
               />
 
               {error.selectedCategory && (
@@ -1063,19 +1067,19 @@ const BusinessRegistration = props => {
               )}
 
               <Dropdown
-                style={[
-                  styles.dropdown,
-                  {
-                    borderWidth: 1,
-                    borderColor: '#D0D0D0',
-                    borderRadius: wp(100),
-                    marginHorizontal: wp(8),
-                    marginTop: hp(2),
-                    paddingHorizontal: wp(5),
-                    paddingVertical: hp(1),
-                    color: '#000',
-                  },
-                ]}
+                // style={[
+                //   styles.dropdown,
+                //   {
+                //     borderWidth: 1,
+                //     borderColor: '#D0D0D0',
+                //     borderRadius: wp(100),
+                //     marginHorizontal: wp(8),
+                //     marginTop: hp(2),
+                //     paddingHorizontal: wp(5),
+                //     paddingVertical: hp(1),
+                //     color: '#000',
+                //   },
+                // ]}
                 itemTextStyle={{color: '#000'}}
                 placeholderStyle={styles.placeholderStyle}
                 selectedTextStyle={styles.selectedTextStyle}
@@ -1091,6 +1095,10 @@ const BusinessRegistration = props => {
                   handleInputs('selectedCountry', item.id);
                   setSelectedCountry(item.id);
                 }}
+                style={Platform.select({
+                  ios: [styles.dropdown, {paddingVertical: hp(2)}],
+                  android: styles.dropdown,
+                })}
               />
               {error.selectedCountry && (
                 <Text
@@ -1173,7 +1181,7 @@ const BusinessRegistration = props => {
                 </Text>
               )}
 
-              <TextInput
+              {/* <TextInput
                 multiline
                 placeholder="BUSINESS DESCRIPTION"
                 placeholderTextColor="#706F6F"
@@ -1183,7 +1191,6 @@ const BusinessRegistration = props => {
                   handleInputs('description', text);
                   handleDescriptionChange(text);
                 }}
-                
                 // style={Platform.select({
                 //   ios: [
                 //     styles.inputContainer,
@@ -1204,6 +1211,34 @@ const BusinessRegistration = props => {
                 //     },
                 //   ],
                 // })}
+                style={Platform.select({
+                  ios: [styles.inputContainer, {paddingVertical: hp(2)}],
+                  android: styles.inputContainer,
+                })}
+              />
+              {error.description && (
+                <Text
+                  style={{
+                    color: '#D70000',
+                    fontSize: wp(3),
+                    fontWeight: '500',
+                    top: 5,
+                    marginHorizontal: wp(8),
+                  }}>
+                  {MessageProvider.empty_business_desc}
+                </Text>
+              )} */}
+
+              <TextInput
+                placeholder="BUSINESS DESCRIPTION"
+                placeholderTextColor="#706F6F"
+                textColor="#000"
+                value={description}
+                onChangeText={text => {
+                  handleInputs('description', text);
+                  handleDescriptionChange(text);
+                }}
+                // style={styles.inputContainer}
                 style={Platform.select({
                   ios: [styles.inputContainer, {paddingVertical: hp(2)}],
                   android: styles.inputContainer,
@@ -1713,6 +1748,14 @@ const styles = StyleSheet.create({
   },
   dropdown: {
     color: '#000',
+    borderWidth: 1,
+    borderColor: '#D0D0D0',
+    borderRadius: wp(100),
+    marginHorizontal: wp(8),
+    marginTop: hp(2),
+    paddingHorizontal: wp(5),
+    paddingVertical: hp(1),
+    // color: '#000',
   },
   placeholderStyle: {
     color: '#706F6F',

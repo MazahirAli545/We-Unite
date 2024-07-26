@@ -1,62 +1,71 @@
-# Resolve react_native_pods.rb with node to allow for hoisting
-require Pod::Executable.execute_command('node', ['-p',
-  'require.resolve(
-    "react-native/scripts/react_native_pods.rb",
-    {paths: [process.argv[1]]},
-  )', __dir__]).strip
+# Define the platform and minimum iOS version supported
+platform :ios, '12.4'
 
-platform :ios, min_ios_version_supported
-prepare_react_native_project!
+# Prepare the React Native project
+require 'open3'
+require 'pathname'
 
-# If you are using a `react-native-flipper` your iOS build will fail when `NO_FLIPPER=1` is set.
-# because `react-native-flipper` depends on (FlipperKit,...) that will be excluded
-#
-# To fix this you can also exclude `react-native-flipper` using a `react-native.config.js`
-# ```js
-# module.exports = {
-#   dependencies: {
-#     ...(process.env.NO_FLIPPER ? { 'react-native-flipper': { platforms: { ios: null } } } : {}),
-# ```
-flipper_config = ENV['NO_FLIPPER'] == "1" ? FlipperConfiguration.disabled : FlipperConfiguration.enabled
-
-linkage = ENV['USE_FRAMEWORKS']
-if linkage != nil
-  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
-  use_frameworks! :linkage => linkage.to_sym
+def resolve_react_native_pods_rb
+  node_path = 'node'
+  react_native_pods_script = <<~NODE
+    require.resolve('react-native/scripts/react_native_pods.rb', { paths: [process.argv[1]] })
+  NODE
+  dir = __dir__
+  cmd = "#{node_path} -p \"#{react_native_pods_script}\" \"#{dir}\""
+  stdout, stderr, status = Open3.capture3(cmd)
+  unless status.success?
+    Pod::UI.puts "Error resolving react_native_pods.rb: #{stderr}".red
+    exit 1
+  end
+  stdout.strip
 end
 
+# Load the resolved react_native_pods.rb
+require File.expand_path(resolve_react_native_pods_rb)
+
+# Flipper configuration based on the environment variable
+flipper_config = FlipperConfiguration.disabled
+
+# Use frameworks if specified
+linkage = ENV['USE_FRAMEWORKS']
+if linkage
+  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+  use_frameworks! linkage.to_sym
+end
+
+# Define the main target
 target 'WeUnite' do
   config = use_native_modules!
 
-  # Flags change depending on the env values.
+  # Default flags
   flags = get_default_flags()
 
+  # React Native configuration
   use_react_native!(
-    :path => config[:reactNativePath],
-    # Hermes is now enabled by default. Disable by setting this flag to false.
-    :hermes_enabled => true,
-    :fabric_enabled => flags[:fabric_enabled],
-    # Enables Flipper.
-    #
-    # Note that if you have use_frameworks! enabled, Flipper will not work and
-    # you should disable the next line.
-    :flipper_configuration => flipper_config,
-    # An absolute path to your application root.
-    :app_path => "#{Pod::Config.instance.installation_root}/.."
+    path: config[:reactNativePath],
+    hermes_enabled: true, # Enable Hermes by default
+    fabric_enabled: flags[:fabric_enabled],
+    flipper_configuration: flipper_config, # Enable Flipper
+    app_path: "#{Pod::Config.instance.installation_root}/.."
   )
 
+  # Define the test target
   target 'WeUniteTests' do
     inherit! :complete
-    # Pods for testing
   end
 
+  # Post-install hook
   post_install do |installer|
-    # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
     react_native_post_install(
       installer,
       config[:reactNativePath],
-      :mac_catalyst_enabled => false
+      mac_catalyst_enabled: false
     )
     __apply_Xcode_12_5_M1_post_install_workaround(installer)
   end
+end
+
+# Disable Flipper if necessary
+if ENV['NO_FLIPPER'] == "1"
+  disable_flipper_pods!
 end

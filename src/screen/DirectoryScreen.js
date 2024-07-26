@@ -10,6 +10,7 @@ import {
   FlatList,
   ScrollView,
   TextInput,
+  ImageBackground,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -342,16 +343,21 @@ const Directory = props => {
               paddingHorizontal: wp(4),
               flexDirection: 'row',
             }}>
+              {/* <View style={{borderRadius: wp(3), borderWidth: wp(.2)}}> */}
             <Image
               source={{uri: item?.image}}
               resizeMode="contain"
+              borderRadius={wp(3)}
               style={{width: wp(25),
                  height: hp(10.5),
+                 borderRadius: wp(3),
+                 backgroundColor: "#fff",
                 //  borderWidth: wp(.1),
                 //  aspectRatio: 12 / 10,
                 // aspectRatio: 1.2/1,
                   alignSelf: 'center'}}
             />
+            {/* </View> */}
             <View style={{marginLeft: wp(4), alignSelf: 'center', flex: 1}}>
               <Text
                 numberOfLines={1}

@@ -11,6 +11,7 @@ import {
   ScrollView,
   TextInput,
   ImageBackground,
+  Platform,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -254,7 +255,7 @@ const Directory = props => {
         </View> */}
 
         <Text
-             numberOfLines={2}
+          numberOfLines={2}
           style={[
             styles.tt,
             styles.categoryName,
@@ -343,19 +344,42 @@ const Directory = props => {
               paddingHorizontal: wp(4),
               flexDirection: 'row',
             }}>
-              {/* <View style={{borderRadius: wp(3), borderWidth: wp(.2)}}> */}
+            {/* <View style={{borderRadius: wp(3), borderWidth: wp(.2)}}> */}
             <Image
               source={{uri: item?.image}}
-              resizeMode="contain"
+              resizeMode={Platform.OS === 'ios' ? 'stretch' : 'contain'}
               borderRadius={wp(3)}
-              style={{width: wp(25),
-                 height: hp(10.5),
-                 borderRadius: wp(3),
-                 backgroundColor: "#fff",
-                //  borderWidth: wp(.1),
-                //  aspectRatio: 12 / 10,
-                // aspectRatio: 1.2/1,
-                  alignSelf: 'center'}}
+              // style={{
+              //   width: wp(25),
+              //   height: hp(10.5),
+              //   borderRadius: wp(3),
+              //    backgroundColor: "#fff",
+              //   //  borderWidth: wp(.1),
+              //   //  aspectRatio: 12 / 10,
+              //   // aspectRatio: 1.2/1,
+              //   alignSelf: 'center',
+              // }}
+
+              // style={Platform.select({
+              //   ios: [styles.imagecontainer, {paddingVertical: hp(2)}],
+              //   android: styles.imagecontainer,
+              // })}
+              style={Platform.select({
+                ios: {
+                  width: wp(25),
+                  height: hp(10.5),
+                  // borderRadius: wp(3),
+                  backgroundColor: '#fff',
+                  alignSelf: 'center',
+                },
+                android: {
+                  width: wp(25),
+                  height: hp(10.5),
+                  borderRadius: wp(3),
+                  backgroundColor: '#fff',
+                  alignSelf: 'center',
+                },
+              })}
             />
             {/* </View> */}
             <View style={{marginLeft: wp(4), alignSelf: 'center', flex: 1}}>
@@ -663,7 +687,7 @@ const Directory = props => {
 
         <Image
           source={Design_3}
-          resizeMode="center"
+          resizeMode="contain"
           style={{width: '30%', alignSelf: 'center', marginTop: hp(-1)}}
         />
 
@@ -792,20 +816,26 @@ const styles = StyleSheet.create({
   tt: {
     width: wp(20),
   },
+  imagecontainer: {
+    width: wp(25),
+    height: hp(10.5),
+    borderRadius: wp(3),
+    backgroundColor: '#fff',
+    alignSelf: 'center',
+  },
   categoryName: {
     // color: '#706F6F',
     // alignSelf: 'center',
     // // marginTop: hp(1),
     // textAlign: 'center',
-//     color: '#6C3082',
-//     fontFamily: 'Poppins-Regi',
-// fontSize: hp(2),
-// marginTop: hp(.5),
-//     // fontWeight: "600",
-//     alignSelf: 'center',
-//     // marginTop: hp(1),
+    //     color: '#6C3082',
+    //     fontFamily: 'Poppins-Regi',
+    // fontSize: hp(2),
+    // marginTop: hp(.5),
+    //     // fontWeight: "600",
+    //     alignSelf: 'center',
+    //     // marginTop: hp(1),
     // textAlign: 'center',
-
 
     color: '#6C3082',
     fontFamily: 'Poppins-Regi',

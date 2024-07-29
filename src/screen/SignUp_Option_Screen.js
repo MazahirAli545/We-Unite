@@ -78,7 +78,7 @@ const SignUpScreen = props => {
 
             <Image
               source={Design}
-              resizeMode="center"
+              resizeMode="contain"
               style={{
                 width: wp(50),
                 alignSelf: 'center',

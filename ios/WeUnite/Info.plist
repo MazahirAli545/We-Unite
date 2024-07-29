@@ -9,22 +9,20 @@
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
-        <key>CFBundleTypeName</key>
-        <string>My Document Type</string>
-        <key>CFBundleTypeExtensions</key>
-        <array>
-            <string>myext</string>
-        </array>
-        <key>CFBundleTypeRole</key>
-        <string>Editor</string>
-        <key>LSHandlerRank</key>
-        <string>Owner</string>
-    </dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>myext</string>
+			</array>
+			<key>CFBundleTypeName</key>
+			<string>My Document Type</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+		</dict>
 	</array>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
-	<key>CFBundleIdentifier</key>
-	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -73,25 +71,25 @@
 	<string>WeUnite needs access to the photo library to allow users to select photos for their profiles.</string>
 	<key>UIAppFonts</key>
 	<array>
-	<string>AntDesign.ttf</string>
- 		<string>Entypo.ttf</string>
- 		<string>EvilIcons.ttf</string>
- 		<string>Feather.ttf</string>
- 		<string>FontAwesome.ttf</string>
- 		<string>FontAwesome5_Brands.ttf</string>
- 		<string>FontAwesome5_Regular.ttf</string>
- 		<string>FontAwesome5_Solid.ttf</string>
- 		<string>FontAwesome6_Brands.ttf</string>
- 		<string>FontAwesome6_Regular.ttf</string>
- 		<string>FontAwesome6_Solid.ttf</string>
- 		<string>Foundation.ttf</string>
- 		<string>Ionicons.ttf</string>
- 		<string>MaterialIcons.ttf</string>
- 		<string>MaterialCommunityIcons.ttf</string>
- 		<string>SimpleLineIcons.ttf</string>
- 		<string>Octicons.ttf</string>
- 		<string>Zocial.ttf</string>
- 		<string>Fontisto.ttf</string>
+		<string>AntDesign.ttf</string>
+		<string>Entypo.ttf</string>
+		<string>EvilIcons.ttf</string>
+		<string>Feather.ttf</string>
+		<string>FontAwesome.ttf</string>
+		<string>FontAwesome5_Brands.ttf</string>
+		<string>FontAwesome5_Regular.ttf</string>
+		<string>FontAwesome5_Solid.ttf</string>
+		<string>FontAwesome6_Brands.ttf</string>
+		<string>FontAwesome6_Regular.ttf</string>
+		<string>FontAwesome6_Solid.ttf</string>
+		<string>Foundation.ttf</string>
+		<string>Ionicons.ttf</string>
+		<string>MaterialIcons.ttf</string>
+		<string>MaterialCommunityIcons.ttf</string>
+		<string>SimpleLineIcons.ttf</string>
+		<string>Octicons.ttf</string>
+		<string>Zocial.ttf</string>
+		<string>Fontisto.ttf</string>
 		<string>Lobster-Regular.ttf</string>
 		<string>Ionicons.ttf</string>
 		<string>AntDesign.ttf</string>
@@ -130,6 +128,8 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
+	<key>UISupportsDocumentBrowser</key>
+	<false/>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
 </dict>

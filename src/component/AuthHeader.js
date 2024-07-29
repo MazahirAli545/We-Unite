@@ -28,14 +28,17 @@ const AuthHeader = ({title, backDisable}) => {
       <StatusBar backgroundColor="#fff" barStyle="dark-content" />
 
       <View style={styles.homeContainer}>
-        <TouchableOpacity disabled={backDisable}
+        <TouchableOpacity
+          disabled={backDisable}
           onPress={() => {
             navigation.goBack();
           }}>
-
           <Image
             source={back_button}
-            style={[styles.backIconContainer, {height: hp(3), aspectRatio: 1 / 1}]}
+            style={[
+              styles.backIconContainer,
+              {height: hp(3), aspectRatio: 1 / 1},
+            ]}
           />
         </TouchableOpacity>
         {/* <Icon
@@ -55,13 +58,13 @@ const AuthHeader = ({title, backDisable}) => {
       </View>
       <Image
         source={Design}
-        resizeMode="center"
+        resizeMode="contain"
         style={{
           marginTop: hp(1),
           height: hp(2.5),
           aspectRatio: 7.5 / 1,
           alignSelf: 'center',
-          tintColor: title === 'Profile' ? '#fff' : null
+          tintColor: title === 'Profile' ? '#fff' : null,
         }}
       />
     </View>
@@ -81,16 +84,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   backIconContainer: {
-    marginLeft: wp(8 ),
+    marginLeft: wp(8),
     padding: 5,
     paddingHorizontal: 10,
   },
   titleText: {
-   
-  
     position: 'absolute',
     // alignSelf: "center",
-    justifyContent: "center",
+    justifyContent: 'center',
     width: '70%',
     // borderWidth: wp(.1),
     marginLeft: wp(15.5),

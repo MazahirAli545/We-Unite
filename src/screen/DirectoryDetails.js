@@ -10,6 +10,7 @@ import {
   FlatList,
   ScrollView,
   Linking,
+  Platform,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -75,14 +76,27 @@ const DirectoryDetails = props => {
         }}>
         <Image
           source={{uri: item?.image}}
-          style={{
-            
-            height: hp(20),
-            width: hp(30),
-            borderRadius: wp(5),
-            marginBottom: hp(1),
-          }}
-            resizeMode="contain"
+          // style={{
+          //   height: hp(20),
+          //   width: hp(30),
+          //   borderRadius: wp(5),
+          //   marginBottom: hp(1),
+          // }}
+          resizeMode={Platform.OS === 'ios' ? 'stretch' : 'contain'}
+          style={Platform.select({
+            ios: {
+              height: hp(20),
+              width: hp(30),
+              borderRadius: wp(5),
+              marginBottom: hp(1),
+            },
+            android: {
+              height: hp(20),
+              width: hp(30),
+              borderRadius: wp(5),
+              marginBottom: hp(1),
+            },
+          })}
         />
       </View>
     );
@@ -304,6 +318,7 @@ const DirectoryDetails = props => {
           <Text
             style={{
               color: '#6C3082',
+
               fontSize: wp(6),
               marginTop: hp(2),
               letterSpacing: 1,
@@ -323,7 +338,7 @@ const DirectoryDetails = props => {
             </Text>
             <Image
               source={Design}
-              resizeMode="center"
+              resizeMode="contain"
               style={{
                 //   marginTop: hp(1),
                 height: hp(4),
@@ -344,7 +359,12 @@ const DirectoryDetails = props => {
           </Text>
 
           <Text
-            style={{color: '#706F6F', marginVertical: hp(1), fontSize: wp(4), fontFamily: "Poppins-Light" }}>
+            style={{
+              color: '#706F6F',
+              marginVertical: hp(1),
+              fontSize: wp(4),
+              fontFamily: 'Poppins-Light',
+            }}>
             {directory?.description}
           </Text>
 
@@ -355,7 +375,7 @@ const DirectoryDetails = props => {
               marginTop: hp(3),
               justifyContent: 'space-around',
               width: '70%',
-              marginBottom: hp(13)
+              marginBottom: hp(13),
             }}>
             {directory.facebook && (
               <TouchableOpacity onPress={handleFacebook}>
@@ -369,7 +389,7 @@ const DirectoryDetails = props => {
               <TouchableOpacity onPress={handleInsta}>
                 <Image
                   source={Instagram}
-                  style={{height: hp(6), aspectRatio:1/1}}
+                  style={{height: hp(6), aspectRatio: 1 / 1}}
                 />
               </TouchableOpacity>
             )}
@@ -390,51 +410,50 @@ const DirectoryDetails = props => {
           </View>
 
           <View
-        style={{
-          backgroundColor: '#fff',
-          borderWidth: 1,
-          paddingHorizontal: wp(3),
-          paddingVertical: hp(1),
-          marginTop: hp(2),
-          borderRadius: wp(100),
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          marginVertical: hp(2),
-          position: 'absolute',
-          bottom: 5,
-          // marginHorizontal: wp(6),
-        }}>
-        <View style={{flex: 1}}>
-          <Text style={{color: '#6C3082'}}>WE OFFER YOU:</Text>
-          <Text numberOfLines={2} style={{color: '#6B6B6B'}}>
-            {directory?.Offer}
-          </Text>
-        </View>
-        <LinearGradient
-          start={{x: 0, y: 0}}
-          end={{x: 1, y: 1}}
-          colors={['#701750', '#D80D54']}
-          style={{
-            borderRadius: wp(100),
-          }}>
-          <TouchableOpacity
-            onPress={() => handleRedeem(directory)}
             style={{
-              alignItems: 'center',
-              flex: 1,
+              backgroundColor: '#fff',
+              borderWidth: 1,
               paddingHorizontal: wp(3),
-              // borderWidth: 1,
-              justifyContent: 'center',
+              paddingVertical: hp(1),
+              marginTop: hp(2),
+              borderRadius: wp(100),
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              marginVertical: hp(2),
+              position: 'absolute',
+              bottom: 5,
+              // marginHorizontal: wp(6),
             }}>
-            <Text style={{color: '#fff', fontSize: wp(3.5)}}>REDEEM OFFER</Text>
-          </TouchableOpacity>
-        </LinearGradient>
-      </View>
-      
+            <View style={{flex: 1}}>
+              <Text style={{color: '#6C3082'}}>WE OFFER YOU:</Text>
+              <Text numberOfLines={2} style={{color: '#6B6B6B'}}>
+                {directory?.Offer}
+              </Text>
+            </View>
+            <LinearGradient
+              start={{x: 0, y: 0}}
+              end={{x: 1, y: 1}}
+              colors={['#701750', '#D80D54']}
+              style={{
+                borderRadius: wp(100),
+              }}>
+              <TouchableOpacity
+                onPress={() => handleRedeem(directory)}
+                style={{
+                  alignItems: 'center',
+                  flex: 1,
+                  paddingHorizontal: wp(3),
+                  // borderWidth: 1,
+                  justifyContent: 'center',
+                }}>
+                <Text style={{color: '#fff', fontSize: wp(3.5)}}>
+                  REDEEM OFFER
+                </Text>
+              </TouchableOpacity>
+            </LinearGradient>
+          </View>
         </View>
       </ScrollView>
-
-     
     </SafeAreaView>
   );
 };

@@ -662,7 +662,7 @@ const Events = props => {
 
           <Image
             source={Design_3}
-            resizeMode="center"
+            resizeMode="contain"
             style={{width: '30%', alignSelf: 'center', marginTop: hp(-1)}}
           />
         </View>
@@ -716,7 +716,7 @@ const Events = props => {
                 </Text>
                 <Image
                   source={Design}
-                  resizeMode="center"
+                  resizeMode="contain"
                   style={{
                     //   marginTop: hp(1),
                     height: hp(3),
@@ -826,7 +826,7 @@ const Events = props => {
                     </Text>
                     <Image
                       source={Design}
-                      resizeMode="center"
+                      resizeMode="contain"
                       style={{
                         //   marginTop: hp(1),
                         height: hp(3),

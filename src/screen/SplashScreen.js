@@ -19,8 +19,8 @@ import OnBoarding_Image from '../provider/local_Image_Provider/png/OnBoarding_Im
 import logo from '../provider/local_Image_Provider/png/logo.png';
 
 import SubmitButton from '../component/SubmitButton';
-import { AuthContext } from '../provider/Context';
-import { async_keys, getData } from '../api/UserPreference';
+import {AuthContext} from '../provider/Context';
+import {async_keys, getData} from '../api/UserPreference';
 
 // create a component
 const SplashScreen = () => {
@@ -28,7 +28,7 @@ const SplashScreen = () => {
 
   useEffect(() => {
     const timeOutID = setTimeout(async () => authCheck(), 1000);
-    
+
     return () => clearTimeout(timeOutID);
   }, []);
 
@@ -64,16 +64,16 @@ const SplashScreen = () => {
           height: '100%',
           justifyContent: 'center',
         }}>
-          <Image
-            source={logo}
-            resizeMode="center"
-            style={{
-              height: hp(20),
-              aspectRatio: 1.3 / 1,
-              //   marginVertical: hp(1),
-              alignSelf: 'center',
-            }}
-          />
+        <Image
+          source={logo}
+          resizeMode="contain"
+          style={{
+            height: hp(20),
+            aspectRatio: 1.3 / 1,
+            //   marginVertical: hp(1),
+            alignSelf: 'center',
+          }}
+        />
       </LinearGradient>
     </ImageBackground>
   );
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     height: '100%',
-    flexDirection: 'column-reverse'
+    flexDirection: 'column-reverse',
   },
 });
 

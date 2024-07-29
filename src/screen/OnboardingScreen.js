@@ -61,7 +61,7 @@ const Onboarding = props => {
             }}>
             <Image
               source={logo}
-              resizeMode="center"
+              resizeMode="contain"
               style={{
                 height: hp(20),
                 aspectRatio: 1.3 / 1,

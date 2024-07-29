@@ -48,7 +48,7 @@ const TabView = props => {
               {
                 color: title === 'Home' ? '#D60B52' : '#D60B52',
                 // fontFamily: title === 'Home' ? 'Roboto-Bold' : 'Roboto-Regular',
-                fontWeight: title === "Home" ? '400' : '400',
+                fontWeight: title === 'Home' ? '400' : '400',
               },
             ]}>
             Home
@@ -73,8 +73,8 @@ const TabView = props => {
               {
                 color: title === 'Directory' ? '#D60B52' : '#D60B52',
                 // fontFamily:
-                  // title === 'Directory' ? 'Roboto-Bold' : 'Roboto-Regular',
-                  fontWeight: title === "Directory" ? '400' : '400',
+                // title === 'Directory' ? 'Roboto-Bold' : 'Roboto-Regular',
+                fontWeight: title === 'Directory' ? '400' : '400',
               },
             ]}>
             Directory
@@ -100,7 +100,7 @@ const TabView = props => {
                 color: title === 'Events' ? '#D60B52' : '#D60B52',
                 // fontFamily:
                 //   title === 'Events' ? 'Roboto-Bold' : 'Roboto-Regular',
-                fontWeight: title === "Events" ? '400' : '400',
+                fontWeight: title === 'Events' ? '400' : '400',
               },
             ]}>
             Events
@@ -124,9 +124,9 @@ const TabView = props => {
               styles.footerText,
               {
                 color: title === 'Profile' ? '#D60B52' : '#D60B52',
-                fontFamily: "Poppins-Regular",
+                fontFamily: 'Poppins-Regular',
                 //   title === 'Profile' ? 'Roboto-Bold' : 'Roboto-Regular',
-                fontWeight: title === "Profile" ? '400' : '400',
+                fontWeight: title === 'Profile' ? '400' : '400',
               },
             ]}>
             Profile
@@ -144,11 +144,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: wp(5),
-    paddingVertical: wp(1.5),
+    paddingVertical: wp(0.8),
     elevation: 4,
     shadowColor: '#000',
     borderTopWidth: 0.3,
-    borderTopColor: '#ccc'
+    borderTopColor: '#ccc',
   },
   iconStyle: {
     height: hp(4),

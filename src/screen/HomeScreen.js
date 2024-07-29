@@ -222,7 +222,7 @@ const HomeScreen = props => {
     };
     const truncatedString = truncateString(item?.name, 3);
     return (
-      <View style={{marginHorizontal: wp(2), flex: 1,  }}>
+      <View style={{marginHorizontal: wp(2), flex: 1}}>
         <LinearGradient
           start={{x: 0, y: 0}}
           end={{x: 1, y: 1}}
@@ -283,9 +283,8 @@ const HomeScreen = props => {
         ))}
       </View> */}
         <Text
-         numberOfLines={2}
+          numberOfLines={2}
           style={[
-            
             styles.tt,
             styles.categoryName,
             selectedCategory?.id === item?.id && {
@@ -721,7 +720,7 @@ const HomeScreen = props => {
 
         <Image
           source={Design_3}
-          resizeMode="center"
+          resizeMode="contain"
           style={{width: '30%', alignSelf: 'center', marginTop: hp(-1)}}
         />
       </View>
@@ -756,7 +755,7 @@ const HomeScreen = props => {
           </Text>
           <Image
             source={Design_2}
-            resizeMode="center"
+            resizeMode="contain"
             style={{width: '60%', marginVertical: hp(2), alignSelf: 'center'}}
           />
 
@@ -844,7 +843,7 @@ const styles = StyleSheet.create({
   },
   categoryContainer: {
     paddingVertical: hp(2),
-  
+
     height: hp(11),
     width: hp(11),
     alignItems: 'center',
@@ -858,7 +857,7 @@ const styles = StyleSheet.create({
     // alignSelf: 'center',
     // tintColor: '#706F6F',
     // height: hp(6.5),
-       height: hp(6.5),
+    height: hp(6.5),
     aspectRatio: 1 / 1,
     // width: hp(8),
     alignSelf: 'center',

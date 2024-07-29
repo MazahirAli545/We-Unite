@@ -318,6 +318,7 @@ const DirectoryDetails = props => {
           <Text
             style={{
               color: '#6C3082',
+
               fontSize: wp(6),
               marginTop: hp(2),
               letterSpacing: 1,
@@ -337,7 +338,7 @@ const DirectoryDetails = props => {
             </Text>
             <Image
               source={Design}
-              resizeMode="center"
+              resizeMode="contain"
               style={{
                 //   marginTop: hp(1),
                 height: hp(4),

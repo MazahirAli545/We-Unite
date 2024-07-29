@@ -87,7 +87,7 @@ const RedeemScreen = props => {
             marginVertical: hp(2),
             textTransform: 'uppercase',
           }}>
-          Redeem
+          Redeem offer
         </Text>
         <View style={{justifyContent: 'center', flex: 1, alignItems: 'center'}}>
           <View

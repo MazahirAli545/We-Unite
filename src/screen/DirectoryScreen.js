@@ -687,7 +687,7 @@ const Directory = props => {
 
         <Image
           source={Design_3}
-          resizeMode="center"
+          resizeMode="contain"
           style={{width: '30%', alignSelf: 'center', marginTop: hp(-1)}}
         />
 

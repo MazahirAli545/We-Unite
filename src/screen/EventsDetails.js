@@ -100,9 +100,9 @@ const EventsDetails = props => {
                   backgroundColor: '#fff',
                   // paddingVertical: hp(3),
                   // paddingHorizontal: wp(4),
-                  alignSelf: "center",
-                  justifyContent: "center",
-                  height:hp(9),
+                  alignSelf: 'center',
+                  justifyContent: 'center',
+                  height: hp(9),
                   // paddingHorizontal: wp(4),
                   width: wp(15),
                   alignItems: 'center',
@@ -156,6 +156,7 @@ const EventsDetails = props => {
                 marginTop: wp(2),
                 fontWeight: '500',
                 fontFamily: 'Lobster-Regular',
+                // fontFamily: 'Poppins-Regular',
               }}>
               {Events?.name}
             </Text>
@@ -164,7 +165,7 @@ const EventsDetails = props => {
             </Text>
             <Image
               source={Design}
-              resizeMode="center"
+              resizeMode="contain"
               style={{
                 height: hp(4),
                 aspectRatio: 4 / 1,
@@ -177,6 +178,8 @@ const EventsDetails = props => {
               color: '#706F6F',
               textTransform: 'uppercase',
               fontSize: wp(4),
+              fontFamily: 'Poppins-Regular',
+              // fontFamily: 'Poppins-SemiBold',
             }}>
             Description
           </Text>

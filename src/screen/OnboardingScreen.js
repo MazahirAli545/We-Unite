@@ -1,5 +1,5 @@
 //import liraries
-import React, {Component} from 'react';
+import React, {Component, useContext} from 'react';
 import {
   View,
   Text,
@@ -7,6 +7,7 @@ import {
   ImageBackground,
   Image,
   TouchableOpacity,
+  Platform,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -17,14 +18,20 @@ import LinearGradient from 'react-native-linear-gradient';
 //images
 import OnBoarding_Image from '../provider/local_Image_Provider/png/OnBoarding_Image.png';
 import logo from '../provider/local_Image_Provider/png/logo.png';
-
 import SubmitButton from '../component/SubmitButton';
+import SkipButton from '../component/SkipButton';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import {AuthContext} from '../provider/Context';
 
 // create a component
 const Onboarding = props => {
+  const {setMainRoute} = useContext(AuthContext);
   const handleStarted = () => {
     props.navigation.navigate('SignUP');
+  };
+
+  const handleSkip = () => {
+    setMainRoute('LoginStack');
   };
 
   const handleSignIn = () => {
@@ -37,6 +44,27 @@ const Onboarding = props => {
         source={OnBoarding_Image}
         resizeMode="cover"
         style={styles.container}>
+        {Platform.OS === 'ios' ? (
+          <View
+            style={{
+              position: 'absolute',
+              top: 0,
+              alignSelf: 'flex-end',
+            }}>
+            <SkipButton
+              title="SKIP"
+              onPress={handleSkip}
+              style={
+                {
+                  // marginTop: hp(3),
+                }
+              }
+            />
+          </View>
+        ) : (
+          ''
+        )}
+
         <LinearGradient
           colors={[
             'rgba(255, 255, 255, 0)',
@@ -59,6 +87,8 @@ const Onboarding = props => {
               marginTop: hp(25),
               // flexDirection: 'column',
             }}>
+            {/* {Platform.OS === 'ios' ? <View><Text>hiii</Text></View>} */}
+            {/* {Platform.OS === 'ios' ? <View><Text>hiii</Text></View> : ''} */}
             <Image
               source={logo}
               resizeMode="contain"

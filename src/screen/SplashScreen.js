@@ -42,6 +42,8 @@ const SplashScreen = () => {
     } else {
       setMainRoute('LogoutStack');
     }
+
+    // setMainRoute(auth_token ? 'Home' : '');
   };
 
   return (

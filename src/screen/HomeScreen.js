@@ -33,6 +33,8 @@ import Design_3 from '../provider/local_Image_Provider/png/Design_3.png';
 import homePostCard from '../provider/local_Image_Provider/png/homePostCard.png';
 import globe from '../provider/local_Image_Provider/png/globe.png';
 import AllIcon from '../provider/local_Image_Provider/png/All.png';
+import AllIcon2 from '../provider/local_Image_Provider/png/All_icon2.png';
+
 
 import {makeRequest} from '../api/ApiInfo';
 import {Dropdown} from 'react-native-element-dropdown';
@@ -243,10 +245,11 @@ const HomeScreen = props => {
             ]}>
             {item?.name === 'All' ? (
               <Image
-                source={AllIcon}
+                // source={AllIcon}
+                source={AllIcon2}
                 resizeMode="contain"
                 style={[
-                  styles.categoryIcon,
+                  styles.categoryIconAll,
                   selectedCategory?.id === item?.id && {tintColor: '#fff'},
                 ]}
               />
@@ -857,11 +860,24 @@ const styles = StyleSheet.create({
     // alignSelf: 'center',
     // tintColor: '#706F6F',
     // height: hp(6.5),
-    height: hp(6.5),
+    height: hp(9),
     aspectRatio: 1 / 1,
     // width: hp(8),
     alignSelf: 'center',
     tintColor: '#706F6F',
+  },
+  categoryIconAll: {
+    // height: hp(6),
+    // aspectRatio: 1 / 1,
+    // // width: hp(8),
+    // alignSelf: 'center',
+    // tintColor: '#706F6F',
+    // height: hp(6.5),
+    height: hp(9),
+    aspectRatio: 1 / 1,
+    // width: hp(8),
+    alignSelf: 'center',
+    // tintColor: '#706F6F',
   },
   tt: {
     width: wp(20),
@@ -870,7 +886,7 @@ const styles = StyleSheet.create({
     // borderWidth: wp(.1),
     color: '#6C3082',
     fontFamily: 'Poppins-Regi',
-    fontSize: hp(1.8),
+    fontSize: hp(1.5),
     marginTop: hp(0.5),
     // fontWeight: "600",
     width: hp(11),

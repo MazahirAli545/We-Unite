@@ -24,6 +24,8 @@ import RenderHtml from 'react-native-render-html';
 import {makeRequest} from '../api/ApiInfo';
 import AppLoader from '../component/AppLoader';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import FooterComponent from '../component/FooterComponent';
+import pin from '../provider/local_Image_Provider/png/pin.png';
 
 // create a component
 const EventsDetails = props => {
@@ -160,9 +162,15 @@ const EventsDetails = props => {
               }}>
               {Events?.name}
             </Text>
-            <Text style={{color: '#8F959D', fontStyle: 'italic'}}>
+            <View style={{flexDirection: 'row', alignItems: 'center'}}>
+            <Image
+                    source={pin}
+                    style={{width: hp(2), aspectRatio: 1 / 1}}
+                  />
+            <Text style={{color: '#8F959D', fontStyle: 'italic', marginLeft: wp(1)}}>
               {Events?.location}
             </Text>
+            </View>
             <Image
               source={Design}
               resizeMode="contain"
@@ -190,6 +198,7 @@ const EventsDetails = props => {
           />
         </View>
       </ScrollView>
+      <FooterComponent title="Events" />
     </SafeAreaView>
   );
 };

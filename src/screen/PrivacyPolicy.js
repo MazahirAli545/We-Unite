@@ -9,7 +9,7 @@ import AuthHeader from '../component/AuthHeader';
 import {makeRequest} from '../api/ApiInfo';
 import RenderHTML from 'react-native-render-html';
 import {SafeAreaView} from 'react-native-safe-area-context';
-
+import FooterComponent from '../component/FooterComponent';
 // create a component
 const Privacy = () => {
   const [detail, setDetail] = useState([]);
@@ -44,13 +44,14 @@ const Privacy = () => {
     <SafeAreaView style={styles.container}>
       <AuthHeader title="PRIVACY POLICY" />
 
-      <ScrollView style={{marginHorizontal: wp(6), flex: 1}}>
+      <ScrollView showsVerticalScrollIndicator={false} style={{marginHorizontal: wp(6), flex: 1}}>
         <RenderHTML
           contentWidth={wp(100)}
           source={{html: detail?.privicy_policy}}
           tagsStyles={tagsStyles}
         />
       </ScrollView>
+      <FooterComponent title="Home" />
     </SafeAreaView>
   );
 };

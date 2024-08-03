@@ -32,6 +32,7 @@ import profilePhoto from '../provider/local_Image_Provider/png/profilePhoto.png'
 import businessProfile from '../provider/local_Image_Provider/png/businessProfile.png';
 import Search from '../provider/local_Image_Provider/png/search.png';
 import AllIcon from '../provider/local_Image_Provider/png/All.png';
+import AllIcon2 from '../provider/local_Image_Provider/png/All_icon2.png';
 
 import FooterComponent from '../component/FooterComponent';
 import {SafeAreaView} from 'react-native-safe-area-context';
@@ -214,10 +215,10 @@ const Directory = props => {
             ]}>
             {item?.name === 'All' ? (
               <Image
-                source={AllIcon}
+                source={AllIcon2}
                 resizeMode="contain"
                 style={[
-                  styles.categoryIcon,
+                  styles.categoryIconAll,
                   selectedCategory?.id === item.id && {tintColor: '#fff'},
                 ]}
               />
@@ -385,9 +386,11 @@ const Directory = props => {
             <View style={{marginLeft: wp(4), alignSelf: 'center', flex: 1}}>
               <Text
                 numberOfLines={1}
+                
                 style={{
                   color: '#D60B52',
                   fontSize: wp(4.5),
+                  textTransform: "uppercase"
                   // borderWidth: wp(0.3),
                   // width: wp(55),
                 }}>
@@ -404,14 +407,12 @@ const Directory = props => {
                 }}>
                 {item?.posted_by}
               </Text>
-              <Text
+              {/* <Text
                 numberOfLines={1}
                 style={{color: '#6B6B6B', fontSize: wp(4)}}>
                 {item?.Offer}
-                {/* {directory?.Offer?.length > 20
-                  ? directory?.Offer?.slice(0, 20) + '...'
-                  : directory?.Offer} */}
-              </Text>
+               
+              </Text> */}
             </View>
           </TouchableOpacity>
         </LinearGradient>
@@ -806,8 +807,8 @@ const styles = StyleSheet.create({
     // // width: hp(8),
     // alignSelf: 'center',
     // tintColor: '#706F6F',
-
-    height: hp(6.5),
+    // height: hp(6.5),
+    height: hp(9),
     aspectRatio: 1 / 1,
     // width: hp(8),
     alignSelf: 'center',
@@ -824,22 +825,10 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   categoryName: {
-    // color: '#706F6F',
-    // alignSelf: 'center',
-    // // marginTop: hp(1),
-    // textAlign: 'center',
-    //     color: '#6C3082',
-    //     fontFamily: 'Poppins-Regi',
-    // fontSize: hp(2),
-    // marginTop: hp(.5),
-    //     // fontWeight: "600",
-    //     alignSelf: 'center',
-    //     // marginTop: hp(1),
-    // textAlign: 'center',
-
+    // borderWidth: wp(.1),
     color: '#6C3082',
     fontFamily: 'Poppins-Regi',
-    fontSize: hp(1.8),
+    fontSize: hp(1.5),
     marginTop: hp(0.5),
     // fontWeight: "600",
     width: hp(11),
@@ -858,6 +847,19 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#ccc',
     elevation: 5,
+  },
+  categoryIconAll: {
+    // height: hp(6),
+    // aspectRatio: 1 / 1,
+    // // width: hp(8),
+    // alignSelf: 'center',
+    // tintColor: '#706F6F',
+    // height: hp(6.5),
+    height: hp(9),
+    aspectRatio: 1 / 1,
+    // width: hp(8),
+    alignSelf: 'center',
+    // tintColor: '#706F6F',
   },
 });
 

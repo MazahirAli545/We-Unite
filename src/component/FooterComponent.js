@@ -151,12 +151,12 @@ const styles = StyleSheet.create({
     borderTopColor: '#ccc',
   },
   iconStyle: {
-    height: hp(4),
+    height: hp(3.4),
     aspectRatio: 1 / 1,
     marginTop: hp(1.3),
   },
   footerText: {
-    fontSize: wp(4.1),
+    fontSize: wp(3.7),
     marginBottom: hp(1),
   },
   footerContainer: {

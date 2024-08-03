@@ -18,7 +18,7 @@ import {
 } from 'react-native-responsive-screen';
 
 import AuthHeader from '../component/AuthHeader';
-
+// import LinearGradient from 'react-native-linear-gradient';
 import PostImage from '../provider/local_Image_Provider/png/Image.png';
 import homePostCard from '../provider/local_Image_Provider/png/homePostCard.png';
 import Design from '../provider/local_Image_Provider/png/Design.png';
@@ -30,6 +30,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import {makeRequest} from '../api/ApiInfo';
 import ShimmerPlaceholder from 'react-native-shimmer-placeholder';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import FooterComponent from '../component/FooterComponent';
 
 // create a component
 const DirectoryDetails = props => {
@@ -82,7 +83,7 @@ const DirectoryDetails = props => {
           //   borderRadius: wp(5),
           //   marginBottom: hp(1),
           // }}
-          resizeMode={Platform.OS === 'ios' ? 'stretch' : 'contain'}
+          resizeMode={Platform.OS === 'ios' ? 'stretch' : 'stretch'}
           style={Platform.select({
             ios: {
               height: hp(20),
@@ -259,7 +260,44 @@ const DirectoryDetails = props => {
               paddingVertical: hp(3),
               flexDirection: 'row',
             }}>
+ {/* <LinearGradient
+      colors={['#D90E55', '#6C3082']}
+      style={{
+        borderRadius: wp(100),
+        padding: 2, // Adjust the padding to match the border width
+        paddingVertical: hp(2),
+        backgroundColor: '#fff',
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: wp(100),
+        borderColor: '#6C3082',
+        borderWidth: 1,
+        marginRight: hp(2),
+      }}
+    >
             <TouchableOpacity
+              onPress={handleWebsite}
+              style={{
+               
+              }}>
+              <Text
+                style={
+                
+                  {
+                    textAlign: 'justify',
+                    fontWeight: '400',
+                    color: '#D90E55',
+                    textTransform: 'uppercase',
+                    fontSize: wp(3.5),
+                  }
+                }>
+                website
+              </Text>
+            </TouchableOpacity>
+            </LinearGradient> */}
+
+<TouchableOpacity
               onPress={handleWebsite}
               style={{
                 paddingVertical: hp(2),
@@ -287,6 +325,7 @@ const DirectoryDetails = props => {
               </Text>
             </TouchableOpacity>
 
+            
             <TouchableOpacity
               onPress={handleEmail}
               style={{
@@ -330,6 +369,7 @@ const DirectoryDetails = props => {
           <View>
             <Text
               style={{
+                textTransform: "uppercase",
                 color: '#D90E55',
                 fontSize: wp(8),
                 fontWeight: '500',
@@ -454,6 +494,7 @@ const DirectoryDetails = props => {
           </View>
         </View>
       </ScrollView>
+      <FooterComponent title="Directory" />
     </SafeAreaView>
   );
 };

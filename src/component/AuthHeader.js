@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
     marginLeft: wp(15.5),
     textAlign: 'center',
     zIndex: -999,
-    fontWeight: '400',
+    fontWeight: '500',
     color: '#6C3082',
     fontSize: wp(4.5),
     textTransform: 'uppercase',

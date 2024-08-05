@@ -9,10 +9,16 @@ import RenderHTML from 'react-native-render-html';
 import AuthHeader from '../component/AuthHeader';
 import {makeRequest} from '../api/ApiInfo';
 import {SafeAreaView} from 'react-native-safe-area-context';
-
+import WebView from 'react-native-webview';
 // create a component
 const Terms = () => {
   const [detail, setDetail] = useState([]);
+
+  const content = detail?.terms_and_condetions;
+
+
+  
+
 
   useEffect(() => {
     getTerm();
@@ -34,17 +40,19 @@ const Terms = () => {
     }
   };
 
-  const tagsStyles = {
-    body: {
-      color: 'black',
-    },
+
+  const stripHtmlTags = (str) => {
+    if (typeof str !== 'string') {
+      return '';
+    }
+    return str.replace(/<[^>]*>/g, '');
   };
 
   return (
     <SafeAreaView style={styles.container}>
       <AuthHeader title="TERMS & CONDITIONS" />
 
-      <ScrollView
+      {/* <ScrollView
         showsVerticalScrollIndicator={false}
         style={{marginHorizontal: wp(6), flex: 1}}>
         <RenderHTML
@@ -52,6 +60,10 @@ const Terms = () => {
           contentWidth={wp(100)}
           tagsStyles={tagsStyles}
         />
+      </ScrollView> */}
+
+<ScrollView showsVerticalScrollIndicator={false}  style={{marginHorizontal: wp(6), flex: 1, height: hp(100)}}>
+         <Text style={{lineHeight: hp(3.4), color: "#706F6F", fontFamily: "Poppins-Regular",   fontWeight: '200', marginVertical: hp(2)}}>{stripHtmlTags(content)}</Text>
       </ScrollView>
     </SafeAreaView>
   );

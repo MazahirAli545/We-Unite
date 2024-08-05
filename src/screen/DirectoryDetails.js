@@ -36,6 +36,8 @@ import FooterComponent from '../component/FooterComponent';
 const DirectoryDetails = props => {
   const [loading, setLoading] = useState(false);
 
+  
+
   const id = props.route?.params?.id;
 
   const [directory, setDirectory] = useState({});
@@ -260,12 +262,14 @@ const DirectoryDetails = props => {
               paddingVertical: hp(3),
               flexDirection: 'row',
             }}>
- {/* <LinearGradient
+ <LinearGradient
+ start={{x: 0, y: 0}}
+ end={{x: 0, y: 1}}
       colors={['#D90E55', '#6C3082']}
       style={{
         borderRadius: wp(100),
-        padding: 2, // Adjust the padding to match the border width
-        paddingVertical: hp(2),
+        padding: .8, // Adjust the padding to match the border width
+     
         backgroundColor: '#fff',
         flex: 1,
         alignItems: 'center',
@@ -279,7 +283,15 @@ const DirectoryDetails = props => {
             <TouchableOpacity
               onPress={handleWebsite}
               style={{
-               
+               backgroundColor: "#fff",
+               width: wp(39.3),
+              //  height: hp(3)
+              paddingVertical: hp(2.4),
+              borderRadius: wp(100),
+              alignSelf: "center",
+              justifyContent: "center",
+              alignItems: "center"
+
               }}>
               <Text
                 style={
@@ -295,9 +307,9 @@ const DirectoryDetails = props => {
                 website
               </Text>
             </TouchableOpacity>
-            </LinearGradient> */}
+            </LinearGradient>
 
-<TouchableOpacity
+{/* <TouchableOpacity
               onPress={handleWebsite}
               style={{
                 paddingVertical: hp(2),
@@ -323,21 +335,39 @@ const DirectoryDetails = props => {
                 ]}>
                 website
               </Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
 
-            
+<LinearGradient
+ start={{x: 0, y: 0}}
+ end={{x: 0, y: 1}}
+      colors={['#D90E55', '#6C3082']}
+      style={{
+        borderRadius: wp(100),
+        padding: .8, // Adjust the padding to match the border width
+     
+        backgroundColor: '#fff',
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: wp(100),
+        borderColor: '#6C3082',
+        borderWidth: 1,
+        marginRight: hp(2),
+      }}
+    >
             <TouchableOpacity
               onPress={handleEmail}
               style={{
-                backgroundColor: '#fff',
-                flex: 1,
-                paddingVertical: hp(2),
-                alignItems: 'center',
-                justifyContent: 'center',
-                borderRadius: wp(100),
-                borderColor: '#6C3082',
-                borderWidth: 1,
-              }}>
+                backgroundColor: "#fff",
+                width: wp(39.3),
+               //  height: hp(3)
+               paddingVertical: hp(2.4),
+               borderRadius: wp(100),
+               alignSelf: "center",
+               justifyContent: "center",
+               alignItems: "center"
+ 
+               }}>
               <Text
                 style={[
                   styles.tabText,
@@ -352,6 +382,7 @@ const DirectoryDetails = props => {
                 Email
               </Text>
             </TouchableOpacity>
+            </LinearGradient>
           </View>
 
           <Text

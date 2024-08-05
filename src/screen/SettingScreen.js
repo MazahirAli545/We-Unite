@@ -138,6 +138,9 @@ const Setting = props => {
   const handleAbout = () => {
     props.navigation.navigate('About');
   };
+  const handleHelp = () => {
+    props.navigation.navigate('Help');
+  };
 
   // if (profile?.role === '2') {
   //   setIsEnabled(true);
@@ -768,13 +771,15 @@ const Setting = props => {
               />
             </View>
           </TouchableOpacity>
-          <View
+          <TouchableOpacity
+          onPress={handleHelp}
             style={{
               marginHorizontal: wp(3),
               marginBottom: hp(4),
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}>
+              
             <View style={{flexDirection: 'row', alignItems: 'center'}}>
               <Image source={question} style={{height: hp(3), width: hp(3)}} />
               <Text
@@ -799,7 +804,7 @@ const Setting = props => {
                 }}
               />
             </View>
-          </View>
+          </TouchableOpacity>
           <TouchableOpacity
             onPress={handleTerm}
             style={{

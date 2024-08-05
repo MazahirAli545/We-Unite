@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   Image,
   FlatList,
+  ScrollView
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -23,6 +24,7 @@ import {makeRequest} from '../api/ApiInfo';
 import AppLoader from '../component/AppLoader';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import pin from '../provider/local_Image_Provider/png/pin.png';
+import FooterComponent from '../component/FooterComponent';
 
 // create a component
 const PopularEvents = props => {
@@ -215,7 +217,7 @@ const PopularEvents = props => {
     <SafeAreaView style={styles.container}>
       <AuthHeader title="All Events" />
       <AppLoader loading={loader} />
-
+    
       <View style={{marginHorizontal: wp(6), marginVertical: hp(2)}}>
         <Text
           style={{
@@ -227,7 +229,7 @@ const PopularEvents = props => {
           Popular Events List
         </Text>
       </View>
-
+      <ScrollView showsVerticalScrollIndicator={false}>
       <FlatList
         data={popular}
         renderItem={postItem}
@@ -245,6 +247,8 @@ const PopularEvents = props => {
         keyExtractor={item => item.key}
         style={{marginBottom: hp(2)}}
       />
+ </ScrollView>
+       <FooterComponent title="Events" />
     </SafeAreaView>
   );
 };

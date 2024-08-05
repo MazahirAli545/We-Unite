@@ -702,7 +702,7 @@ const Setting = props => {
             </View>
           )}
 
-          <View
+          {/* <View
             style={{
               marginHorizontal: wp(3),
               marginBottom: hp(4),
@@ -735,7 +735,7 @@ const Setting = props => {
                 }}
               />
             </View>
-          </View>
+          </View> */}
           <TouchableOpacity
             onPress={handleAbout}
             style={{

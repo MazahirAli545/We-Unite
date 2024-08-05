@@ -28,6 +28,7 @@ import About from '../screen/About';
 import PrivacyPolicy from '../screen/PrivacyPolicy';
 import Terms from '../screen/Terms&Condition';
 import BusinessProfile from '../screen/BusinessProfile';
+import Help from '../screen/Help';
 
 const LogoutNavigator = () => {
   const Stack = createNativeStackNavigator();
@@ -82,6 +83,7 @@ const LoginNavigator = () => {
       <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
       <Stack.Screen name="About" component={About} />
       <Stack.Screen name="RegisteredSuccess" component={RegisteredSuccess} />
+      <Stack.Screen name="Help" component={Help} />
     </Stack.Navigator>
   );
 };

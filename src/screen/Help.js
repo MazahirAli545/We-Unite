@@ -55,29 +55,29 @@ import Design from '../provider/local_Image_Provider/png/Design.png';
 // create a component
 const Help = props => {
   const [error, setError] = useState({
-    name: false,
-    lastName: false,
+    full_name: false,
     email: false,
-    number: false,
-    password: false,
-    profile: false,
+    mobile_number: false,
+    description: false
   });
 
   const [inputs, setInputs] = useState({
-    name: props.route?.params?.info?.givenName || '',
-    lastName: props.route?.params?.info?.familyName || '',
-    email: props.route?.params?.info?.email || '',
-    number: '',
-    password: '',
-    profile: null,
+    full_name: '',
+    email: '',
+    mobile_number: '',
+    description: '',
+
   });
+  console.log('YYYYYYYYYYYYYYYYYYYpp',inputs);
+  
 
   const [loading, setLoading] = useState(false); // State to manage loading
 
-  const [name, setName] = useState('');
+  const [full_name, setFullName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
-  const [number, setNumber] = useState('');
+  const [mobile_number, setMobileNumber] = useState('');
+  const [description, setDescription] = useState('');
   const [password, setPassword] = useState('');
   const [profilePicture, setProfilePicture] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
@@ -87,129 +87,148 @@ const Help = props => {
 
   const userInfo = props.route?.params?.info;
 
-  const handleNameChange = text => {
+  const handlefullNameChange = text => {
     //  Remove non-alphabetic characters using a regular expression
     const sanitizedText = text.replace(/[^a-zA-Z\s]/g, '');
     setError({...error, name: false});
-    setName(sanitizedText);
+    setFullName(sanitizedText);
   };
 
-  const handleLastChange = text => {
-    //  Remove non-alphabetic characters using a regular expression
-    const sanitizedText = text.replace(/[^a-zA-Z\s]/g, '');
-    setError({...error, lastName: false});
-    setLastName(sanitizedText);
-  };
+//   const handleLastChange = text => {
+//     //  Remove non-alphabetic characters using a regular expression
+//     const sanitizedText = text.replace(/[^a-zA-Z\s]/g, '');
+//     setError({...error, lastName: false});
+//     setLastName(sanitizedText);
+//   };
 
-  const handleEmailChange = text => {
-    setError({...error, email: false});
+//   const handleEmailChange = text => {
+//     setError({...error, email: false});
+//     setEmail(text);
+//   };
+
+const handleEmailChange = text => {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Simple email validation pattern
+    if (!emailPattern.test(text)) {
+      setError({...error, email: true});
+    } else {
+      setError({...error, email: false});
+    }
     setEmail(text);
   };
 
+
   const handleMobileChange = text => {
     setError({...error, number: false});
-    setNumber(text.replace(/[^0-9]/g, ''));
+    setMobileNumber(text.replace(/[^0-9]/g, ''));
   };
 
-  const handlePasswordChange = text => {
-    setError({...error, password: false});
-    setPassword(text);
+  const handledescriptionChange = text => {
+    //  Remove non-alphabetic characters using a regular expression
+    const sanitizedText = text.replace(/[^a-zA-Z\s]/g, '');
+    setError({...error, description: false});
+    setDescription(sanitizedText);
   };
+//   const handlePasswordChange = text => {
+//     setError({...error, password: false});
+//     setPassword(text);
+//   };
+
+
 
   const handleInputs = (key, val) => {
     setError({...error, [key]: false});
     setInputs({...inputs, [key]: val});
   };
 
-  const [hidePassword, setHidePassword] = useState(true);
+//   const [hidePassword, setHidePassword] = useState(true);
 
-  const setPasswordVisibility = () => {
-    setHidePassword(!hidePassword);
-  };
+//   const setPasswordVisibility = () => {
+//     setHidePassword(!hidePassword);
+//   };
 
-  // Image Upload Functionality
-  const handleCombinedUpload = () => {
-    setModalVisible(true);
-  };
+//   // Image Upload Functionality
+//   const handleCombinedUpload = () => {
+//     setModalVisible(true);
+//   };
 
-  // Camera Modal Functions
-  const handleShowCamera = () => {
-    setModalVisible(false);
-    setShowCamera(true);
-  };
+//   // Camera Modal Functions
+//   const handleShowCamera = () => {
+//     setModalVisible(false);
+//     setShowCamera(true);
+//   };
 
-  const handleProfilePicFileUpload = async () => {
-    launchImageLibrary({mediaType: 'photo'}, async response => {
-      if (!response.didCancel && !response.error) {
-        const newWidth = 500;
-        const newHeight = 500;
+//   const handleProfilePicFileUpload = async () => {
+//     launchImageLibrary({mediaType: 'photo'}, async response => {
+//       if (!response.didCancel && !response.error) {
+//         const newWidth = 500;
+//         const newHeight = 500;
 
-        const resizedImageURI = await ImageResizer.createResizedImage(
-          response.assets[0].uri,
-          newWidth,
-          newHeight,
-          'JPEG',
-          100,
-        );
+//         const resizedImageURI = await ImageResizer.createResizedImage(
+//           response.assets[0].uri,
+//           newWidth,
+//           newHeight,
+//           'JPEG',
+//           100,
+//         );
 
-        setShowCamera(false);
-        setModalVisible(false);
-        setProfilePicture({
-          name: response.assets[0].fileName,
-          type: 'image/jpeg',
-          uri: resizedImageURI.uri,
-        });
-        setInputs({
-          ...inputs,
-          profile: {
-            name: resizedImageURI.name,
-            type: 'image/jpeg',
-            uri: resizedImageURI.uri,
-          },
-        });
-        setError({...error, profile: false});
-      }
-    });
-  };
+//         setShowCamera(false);
+//         setModalVisible(false);
+//         setProfilePicture({
+//           name: response.assets[0].fileName,
+//           type: 'image/jpeg',
+//           uri: resizedImageURI.uri,
+//         });
+//         setInputs({
+//           ...inputs,
+//           profile: {
+//             name: resizedImageURI.name,
+//             type: 'image/jpeg',
+//             uri: resizedImageURI.uri,
+//           },
+//         });
+//         setError({...error, profile: false});
+//       }
+//     });
+//   };
 
-  const handleProfileCameraUpload = async () => {
-    try {
-      // const {uri} = await takePicture(options);
-      const options = {quality: 0.5, base64: false};
+//   const handleProfileCameraUpload = async () => {
+//     try {
+//       // const {uri} = await takePicture(options);
+//       const options = {quality: 0.5, base64: false};
 
-      const data = await takePicture(options);
+//       const data = await takePicture(options);
 
-      const newWidth = 500;
-      const newHeight = 500;
+//       const newWidth = 500;
+//       const newHeight = 500;
 
-      const resizedImageURI = await ImageResizer.createResizedImage(
-        data.uri,
-        newWidth,
-        newHeight,
-        'JPEG',
-        100,
-      );
+//       const resizedImageURI = await ImageResizer.createResizedImage(
+//         data.uri,
+//         newWidth,
+//         newHeight,
+//         'JPEG',
+//         100,
+//       );
 
-      setShowCamera(false);
-      setModalVisible(false);
-      setProfilePicture({
-        name: resizedImageURI.name,
-        type: 'image/jpeg',
-        uri: resizedImageURI.uri,
-      });
-      setInputs({
-        ...inputs,
-        profile: {
-          name: resizedImageURI.name,
-          type: 'image/jpeg',
-          uri: resizedImageURI.uri,
-        },
-      });
-      setError({...error, profile: false});
-    } catch (error) {
-      console.log(error);
-    }
-  };
+//       setShowCamera(false);
+//       setModalVisible(false);
+//       setProfilePicture({
+//         name: resizedImageURI.name,
+//         type: 'image/jpeg',
+//         uri: resizedImageURI.uri,
+//       });
+//       setInputs({
+//         ...inputs,
+//         profile: {
+//           name: resizedImageURI.name,
+//           type: 'image/jpeg',
+//           uri: resizedImageURI.uri,
+//         },
+//       });
+//       setError({...error, profile: false});
+//     } catch (error) {
+//       console.log(error);
+//     }
+//   };
 
   // useEffect(() => {
   //   setTimeout(() => {
@@ -217,54 +236,68 @@ const Help = props => {
   //   }, 2000); // Change the delay time according to your needs
   // }, []);
 
-  const handleSignIn = () => {
-    props.navigation.navigate('SignIn');
-  };
+//   const handleSignIn = () => {
+//     props.navigation.navigate('SignIn');
+//   };
 
-  const handleTerm = () => {
-    props.navigation.navigate('Terms');
-  };
+//   const handleTerm = () => {
+//     props.navigation.navigate('Terms');
+//   };
 
-  const handlePrivacy = () => {
-    props.navigation.navigate('PrivacyPolicy');
-  };
+//   const handlePrivacy = () => {
+//     props.navigation.navigate('PrivacyPolicy');
+//   };
+
 
   const handleSubmit = () => {
     const newErrors = {};
     let foundError = false;
 
-    for (let key in inputs) {
-      if (!inputs[key]?.toString()?.trim()) {
-        newErrors[key] = true;
-        foundError = true;
-      } else if (key === 'password') {
-        if (inputs[key].length < 6) {
-          newErrors[key] = true;
-          foundError = true;
-        }
-      } else if (key === 'number') {
-        if (inputs[key].length < 9) {
-          newErrors[key] = true;
-          foundError = true;
-        }
-      }
+
+    // for (let key in inputs) {
+    //   if (!inputs[key]?.toString()?.trim()) {
+    //     newErrors[key] = true;
+    //     foundError = true;
+    //   } 
+
+    //    else if (key === 'mobile_number') {
+    //     if (inputs[key].length < 10) {
+    //       newErrors[key] = true;
+    //       foundError = true;
+    //     }
+    //   }
+    // }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Simple email validation pattern
+
+  for (let key in inputs) {
+    if (!inputs[key]?.toString()?.trim()) {
+      newErrors[key] = true;
+      foundError = true;
+    } else if (key === 'email' && !emailPattern.test(inputs[key])) {
+      newErrors[key] = true;
+      foundError = true;
+    } else if (key === 'mobile_number' && inputs[key].length < 10) {
+      newErrors[key] = true;
+      foundError = true;
     }
+  }
 
     setError(newErrors);
     if (foundError) return; // Prevent navigation if there are errors
 
     // preparing params
     const params = {
-      name: inputs.name,
-      last_name: inputs.lastName,
+      full_name: inputs?.full_name,
       email: inputs.email,
-      mobile: inputs.number,
-      password: inputs.password,
-      profile: profilePicture,
+      mobile_number: inputs.mobile_number,
+     description: inputs.description
     };
 
+    console.log('545454545', params)
+
     setApiLoader(true);
-    makeRequest('user_register', params, true)
+    makeRequest('inquiry', params, true)
       .then(async result => {
         console.log('res', result);
         if (result) {
@@ -278,10 +311,11 @@ const Help = props => {
             );
           }
           if (result?.Status === true) {
-            props.navigation.navigate('OtpScreen', {
-              eMail: inputs?.email,
-              sign: false,
-            });
+        //     props.navigation.navigate('OtpScreen', {
+        //       eMail: inputs?.email,
+        //       sign: false,
+        //     }
+        // );
           }
         }
         setApiLoader(false);
@@ -429,20 +463,20 @@ const Help = props => {
         }}
       />
            <TextInput
-              placeholder="FIRST NAME"
+              placeholder="FULL NAME"
               placeholderTextColor="#706F6F"
               textColor="#000"
-              value={name}
+              value={full_name}
               onChangeText={text => {
-                handleInputs('name', text);
-                handleNameChange(text);
+                handleInputs('full_name', text);
+                handlefullNameChange(text);
               }} 
               style={Platform.select({
                 ios: [styles.inputContainer, {paddingVertical: hp(2)}],
                 android: styles.inputContainer,
               })}
             />
-            {error?.name && (
+            {error?.full_name && (
               <Text
                 style={{
                   color: '#D70000',
@@ -451,7 +485,7 @@ const Help = props => {
                   top: 5,
                   marginHorizontal: wp(8),
                 }}>
-                {MessageProvider.empty_name}
+                {MessageProvider.empty_fullname}
               </Text>
             )}
             {/* <TextInput
@@ -485,7 +519,7 @@ const Help = props => {
               placeholder="EMAIL"
               placeholderTextColor="#706F6F"
               textColor="#000"
-              value={inputs.email}
+              value={email}
               onChangeText={text => {
                 handleInputs('email', text);
                 handleEmailChange(text);
@@ -514,9 +548,9 @@ const Help = props => {
               textColor="#000"
               keyboardType="number-pad"
               maxLength={13}
-              value={number}
+              value={mobile_number}
               onChangeText={text => {
-                handleInputs('number', text);
+                handleInputs('mobile_number', text);
                 handleMobileChange(text);
               }}
               style={Platform.select({
@@ -524,7 +558,7 @@ const Help = props => {
                 android: styles.inputContainer,
               })}
             />
-            {error?.number && (
+            {error?.mobile_number && (
               <Text
                 style={{
                   color: '#D70000',
@@ -533,7 +567,7 @@ const Help = props => {
                   top: 5,
                   marginHorizontal: wp(8),
                 }}>
-                {MessageProvider.number}
+                {MessageProvider.number1}
               </Text>
             )}
 
@@ -548,16 +582,16 @@ const Help = props => {
                 placeholderTextColor={'#706F6F'}
                 textColor="#000"
                 style={styles.formText}
-                value={password}
+                value={description}
                 // secureTextEntry={hidePassword}
                 onChangeText={text => {
-                  handleInputs('password', text);
-                  handlePasswordChange(text);
+                  handleInputs('description', text);
+                  handledescriptionChange(text);
                 }}
               />
             
             </View>
-            {error?.password && (
+            {error?.description && (
               <Text
                 style={{
                   color: '#D70000',
@@ -566,7 +600,7 @@ const Help = props => {
                   top: 5,
                   marginHorizontal: wp(8),
                 }}>
-                {MessageProvider.password}
+                {MessageProvider.description}
               </Text>
             )}
 

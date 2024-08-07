@@ -17,7 +17,43 @@ const Terms = () => {
   const content = detail?.terms_and_condetions;
 
 
+
   
+
+  // Inject CSS to adjust the font properties and text alignment
+  const injectedCSS = `
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap');
+      body {
+        font-size: 42px; /* Font size */
+        font-family: 'Poppins', sans-serif; /* Font family */
+        font-weight: 400; /* Font weight */
+        line-height: 58px; /* Line height */
+        color: #706F6F; /* Text color */
+        text-align: justify; /* Text alignment */
+         letter-spacing: 0.02em;
+      }
+        h1, h2, h3, h4, h5, h6 {
+        font-family: 'Poppins', sans-serif; /* Font family for headers */
+        color: #6C3082; /* Text color for headers */
+       letter-spacing: 0.15em;
+      }
+     
+    </style>
+  `;
+
+  const htmlContent = `
+    <!DOCTYPE html>
+    <html>
+      <head>
+        ${injectedCSS}
+      </head>
+      <body>
+        ${content}
+      </body>
+    </html>
+  `;
+ 
 
 
   useEffect(() => {
@@ -52,18 +88,18 @@ const Terms = () => {
     <SafeAreaView style={styles.container}>
       <AuthHeader title="TERMS & CONDITIONS" />
 
-      {/* <ScrollView
-        showsVerticalScrollIndicator={false}
-        style={{marginHorizontal: wp(6), flex: 1}}>
-        <RenderHTML
-          source={{html: detail?.terms_and_condetions}}
-          contentWidth={wp(100)}
-          tagsStyles={tagsStyles}
-        />
-      </ScrollView> */}
+   
 
 <ScrollView showsVerticalScrollIndicator={false}  style={{marginHorizontal: wp(6), flex: 1, height: hp(100)}}>
-         <Text style={{lineHeight: hp(3.4), color: "#706F6F", fontFamily: "Poppins-Regular",   fontWeight: '200', marginVertical: hp(2)}}>{stripHtmlTags(content)}</Text>
+
+<WebView
+        source={{ html: htmlContent }}
+        showsVerticalScrollIndicator={false}
+        style={{
+          height: hp('78%'),
+          
+        }}
+      />
       </ScrollView>
     </SafeAreaView>
   );

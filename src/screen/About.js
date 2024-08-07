@@ -1,13 +1,12 @@
 //import liraries
 import React, {Component, useEffect, useState} from 'react';
-import {View, Text, StyleSheet, ScrollView, Image} from 'react-native';
+import {View, Text, StyleSheet, ScrollView, Image, Dimensions} from 'react-native';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
   widthPercentageToDP,
 } from 'react-native-responsive-screen';
 import AuthHeader from '../component/AuthHeader';
-import RenderHTML from 'react-native-render-html';
 import {makeRequest} from '../api/ApiInfo';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import FooterComponent from '../component/FooterComponent';
@@ -15,21 +14,108 @@ import {WebView} from 'react-native-webview';
 import saharImage from '../provider/local_Image_Provider/png/saharImage.png';
 import Design from '../provider/local_Image_Provider/png/Design.png';
 import GroupImage from '../provider/local_Image_Provider/png/GroupImage.png';
+import GirlPower from '../provider/local_Image_Provider/png/GirlPower.png';
+import GroupofGirls from '../provider/local_Image_Provider/png/GroupofGirls.png';
+import RenderHtml from 'react-native-render-html';
+import { ColorProperties } from 'react-native-reanimated/lib/typescript/Colors';
+import { Colors } from 'react-native/Libraries/NewAppScreen';
+import { color } from '@rneui/base';
 
 // create a component
 const Privacy = () => {
+ 
+
+  const { width } = Dimensions.get('window');
+ 
+
   const [detail, setDetail] = useState([]);
 
   const content1 = detail?.about;
   const content2 = detail?.empower_technology;
   const content3 = detail?.how_it_starts;
   const content5 = detail?.vision;
+
+  console.log('wwewewewewe',detail)
   // console.log('33333333', content);
   // const content = 'https://weunitewomen.com/about';
 
   // if (!content) {
   //   return <Text>No content available</Text>;
   // }
+
+  const injectedCSS = `
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap');
+    body {
+      font-size: 42px; /* Font size */
+      font-family: 'Poppins', sans-serif; /* Font family */
+      font-weight: 400; /* Font weight */
+      line-height: 58px; /* Line height */
+      color: #706F6F; /* Text color */
+      text-align: justify; /* Text alignment */
+       letter-spacing: 0.02em;
+    }
+      h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', sans-serif; /* Font family for headers */
+      color: #6C3082; /* Text color for headers */
+     letter-spacing: 0.15em;
+     text-align: center;
+     font-size: 62px;
+     margin-top: 70px;
+ 
+    }
+   
+  </style>
+`;
+
+const htmlContent = `
+  <!DOCTYPE html>
+  <html>
+    <head>
+      ${injectedCSS}
+    </head>
+    <body>
+      ${content3}
+    </body>
+  </html>
+`;
+
+const htmlContent1 = `
+  <!DOCTYPE html>
+  <html>
+    <head>
+      ${injectedCSS}
+    </head>
+    <body>
+      ${content1}
+    </body>
+  </html>
+`;
+
+const htmlContent2 = `
+  <!DOCTYPE html>
+  <html>
+    <head>
+      ${injectedCSS}
+    </head>
+    <body>
+      ${content2}
+    </body>
+  </html>
+`;
+
+const htmlContent3 = `
+  <!DOCTYPE html>
+  <html>
+    <head>
+      ${injectedCSS}
+    </head>
+    <body>
+      ${content5}
+    </body>
+  </html>
+`;
+
 
   useEffect(() => {
     getTerm();
@@ -59,47 +145,35 @@ const Privacy = () => {
     return str.replace(/<[^>]*>/g, '');
   };
 
+  const tagsStyles = {
+    h1: {
+      fontSize: 24,
+      color: 'blue',
+      textAlign: 'center',
+    },
+    p: {
+      fontSize: 16,
+      color: 'black',
+      margin: 10,
+      color: "#706F6F"
+    },
+    strong: {
+      fontWeight: 'bold',
+    },
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <AuthHeader title="WE UNITE" />
 
-      <View
-        style={{
-          alignSelf: 'center',
-        }}>
-        <Text
-          style={{
-            color: '#D60B52',
-            fontSize: wp(5.7),
-            fontWeight: '500',
-            // fontStyle: 'italic',
-            fontFamily: 'Lobster-Regular',
-            textAlign: 'center',
-          }}>
-          Where creativity, business and {'\n'} unique visions meet
-        </Text>
-
-        <Text
-          style={{
-            color: '#979797',
-            fontSize: wp(3.3),
-            fontWeight: '300',
-            // fontStyle: 'italic',
-            fontFamily: 'Poppins-Regular',
-            textAlign: 'center',
-            marginTop: hp(2),
-          }}>
-          Lorem ipsum dolor sit amet, consectetur{'\n'}adipiscing elit, sed do
-          eiusmod tempor incididunt{'\n'}ut labore et dolore magna
-        </Text>
-      </View>
+   
     
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        style={{marginHorizontal: wp(6), flex: 1, height: hp(100)}}>
+        style={{marginHorizontal: wp(3), flex: 1, height: hp(100)}}>
 
-<View
+{/* <View
         style={{
           alignSelf: 'center',
         }}>
@@ -128,13 +202,13 @@ const Privacy = () => {
           Lorem ipsum dolor sit amet, consectetur{'\n'}adipiscing elit, sed do
           eiusmod tempor incididunt{'\n'}ut labore et dolore magna
         </Text>
-      </View>
+      </View> */}
 
       
             <View
         style={{
           alignSelf: 'center',
-          marginTop: hp(6),
+          marginTop: hp(4),
           justifyContent: 'center',
         }}>
         <Image
@@ -164,7 +238,7 @@ const Privacy = () => {
           }}
         />
       </View>
-        <Text
+        {/* <Text
           style={{
             lineHeight: hp(3.4),
             fontFamily: 'Poppins-Regular',
@@ -173,9 +247,18 @@ const Privacy = () => {
             color: '#706F6F',
           }}>
           {stripHtmlTags(content1)}
-        </Text>
+        </Text> */}
 
-        <Image
+<View style={{flex:1}}> 
+<ScrollView showsVerticalScrollIndicator={false} >
+
+<RenderHtml
+        contentWidth={width}
+        source={{ html: htmlContent1 }}
+        tagsStyles={tagsStyles}
+      />
+
+<Image
           source={Design}
           resizeMode="contain"
           style={{
@@ -186,8 +269,12 @@ const Privacy = () => {
             //   tintColor: title === 'Profile' ? '#fff' : null,
           }}
         />
+        </ScrollView>
+        </View>
 
-        <Image source={GroupImage} style={{height: hp(30), aspectRatio: 1/.68,  marginTop: hp(7), alignSelf: "center"}}/>
+       
+
+        <Image source={GroupImage} style={{height: hp(33), width: wp(100),  marginTop: hp(7), alignSelf: "center"}}/>
    
         <Text
           style={{
@@ -211,6 +298,122 @@ const Privacy = () => {
           }}
         />
 
+
+{/* <ScrollView showsVerticalScrollIndicator={false}  style={{marginHorizontal: wp(6), }}>
+<View style={{flex:1}}> */}
+
+<View style={{flex:1}}> 
+<ScrollView showsVerticalScrollIndicator={false} style={{flex: 1}}>
+        {/* <WebView
+        source={{ html: htmlContent }}
+        showsVerticalScrollIndicator={false}
+        style={{
+          height: hp('75%'),
+          
+        }}
+      /> */}
+
+<RenderHtml
+        contentWidth={width}
+        source={{ html: htmlContent2 }}
+        tagsStyles={tagsStyles}
+      />
+
+<Image
+          source={Design}
+          resizeMode="contain"
+          style={{
+            // marginTop: hp(2),
+            height: hp(3.2),
+            aspectRatio: 7.5 / 1,
+            alignSelf: 'center',
+            //   tintColor: title === 'Profile' ? '#fff' : null,
+          }}
+        />
+      </ScrollView>
+      </View>
+       {/* 
+       </View>
+      </ScrollView> */}
+     
+
+     <Image source={GirlPower} style={{height: hp(33), width: wp(100),   marginTop: hp(7), alignSelf: "center"}}/>
+
+     <Text
+          style={{
+            fontSize: hp(3.5),
+            fontFamily: 'Lobster-Regular',
+            color: '#6C3082',
+            alignSelf: 'center',
+            marginTop: hp(2.5),
+            textAlign: "center"
+          }}>
+  What Makes We Unite Empowerment Stand Out?
+        </Text>
+        <Image
+          source={Design}
+          resizeMode="contain"
+          style={{
+            marginTop: hp(1),
+            height: hp(1.95),
+            aspectRatio: 7.5 / 1,
+            alignSelf: 'center',
+            //   tintColor: title === 'Profile' ? '#fff' : null,
+          }}
+        />
+
+<Image
+          source={Design}
+          resizeMode="contain"
+          style={{
+            // marginTop: hp(2),
+            height: hp(3.2),
+            aspectRatio: 7.5 / 1,
+            alignSelf: 'center',
+            //   tintColor: title === 'Profile' ? '#fff' : null,
+          }}
+        />
+
+
+
+<Image source={GroupofGirls} style={{height: hp(33), width: wp(100),   marginTop: hp(7), alignSelf: "center"}}/>
+
+<Text
+     style={{
+       fontSize: hp(3.5),
+       fontFamily: 'Poppins-Regular',
+       color: '#6C3082',
+       alignSelf: 'center',
+       marginTop: hp(2.5),
+       textAlign: "center",
+       fontWeight: "400",
+       letterSpacing: hp(.2)
+     }}>
+EMPOWERMENT THROUGH TECHNOLOGY
+   </Text>
+   <Image
+     source={Design}
+     resizeMode="contain"
+     style={{
+       marginTop: hp(1),
+       height: hp(1.95),
+       aspectRatio: 7.5 / 1,
+       alignSelf: 'center',
+       //   tintColor: title === 'Profile' ? '#fff' : null,
+     }}
+   />
+
+<Image
+     source={Design}
+     resizeMode="contain"
+     style={{
+       // marginTop: hp(2),
+       height: hp(3.2),
+       aspectRatio: 7.5 / 1,
+       alignSelf: 'center',
+       //   tintColor: title === 'Profile' ? '#fff' : null,
+     }}
+   />
       </ScrollView>
 
       <FooterComponent title="Home" />
@@ -228,3 +431,6 @@ const styles = StyleSheet.create({
 
 //make this component available to the app
 export default Privacy;
+
+///////////////////////////////////////////////////////////////
+

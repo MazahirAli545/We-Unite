@@ -85,7 +85,7 @@ const DirectoryDetails = props => {
           //   borderRadius: wp(5),
           //   marginBottom: hp(1),
           // }}
-          resizeMode={Platform.OS === 'ios' ? 'stretch' : 'stretch'}
+          resizeMode={Platform.OS === 'ios' ? 'cover' : 'cover'}
           style={Platform.select({
             ios: {
               height: hp(20),
@@ -257,7 +257,7 @@ const DirectoryDetails = props => {
             showsHorizontalScrollIndicator={false}
             renderItem={renderImage}
           />
-          <View
+          {/* <View
             style={{
               paddingVertical: hp(3),
               flexDirection: 'row',
@@ -309,33 +309,7 @@ const DirectoryDetails = props => {
             </TouchableOpacity>
             </LinearGradient>
 
-{/* <TouchableOpacity
-              onPress={handleWebsite}
-              style={{
-                paddingVertical: hp(2),
-                backgroundColor: '#fff',
-                flex: 1,
-                alignItems: 'center',
-                justifyContent: 'center',
-                borderRadius: wp(100),
-                borderColor: '#6C3082',
-                borderWidth: 1,
-                marginRight: hp(2),
-              }}>
-              <Text
-                style={[
-                  styles.tabText,
-                  {
-                    textAlign: 'justify',
-                    fontWeight: '400',
-                    color: '#D90E55',
-                    textTransform: 'uppercase',
-                    fontSize: wp(3.5),
-                  },
-                ]}>
-                website
-              </Text>
-            </TouchableOpacity> */}
+
 
 <LinearGradient
  start={{x: 0, y: 0}}
@@ -383,7 +357,190 @@ const DirectoryDetails = props => {
               </Text>
             </TouchableOpacity>
             </LinearGradient>
-          </View>
+          </View> */}
+
+          {/* <View
+  style={{
+    paddingVertical: hp(3),
+    flexDirection: 'row',
+  }}>
+  <LinearGradient
+    start={{x: 0, y: 0}}
+    end={{x: 0, y: 1}}
+    colors={['#D90E55', '#6C3082']}
+    style={{
+      borderRadius: wp(100),
+      padding: .8, // Adjust the padding to match the border width
+      backgroundColor: '#fff',
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: wp(100),
+      borderColor: '#6C3082',
+      borderWidth: 1,
+      marginRight: hp(2),
+    }}
+  >
+    <TouchableOpacity
+      onPress={handleWebsite}
+      style={{
+        backgroundColor: "#fff",
+        width: wp(39.3), // Increased width
+        paddingVertical: hp(1.5), // Decreased height
+        borderRadius: wp(100),
+        alignSelf: "center",
+        justifyContent: "center",
+        alignItems: "center"
+      }}>
+      <Text
+        style={{
+          textAlign: 'justify',
+          fontWeight: '400',
+          color: '#D90E55',
+          textTransform: 'uppercase',
+          fontSize: wp(3.5),
+        }}>
+        website
+      </Text>
+    </TouchableOpacity>
+  </LinearGradient>
+
+  <LinearGradient
+    start={{x: 0, y: 0}}
+    end={{x: 0, y: 1}}
+    colors={['#D90E55', '#6C3082']}
+    style={{
+      borderRadius: wp(100),
+      padding: .8, // Adjust the padding to match the border width
+      backgroundColor: '#fff',
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: wp(100),
+      borderColor: '#6C3082',
+      borderWidth: 1,
+      marginRight: hp(2),
+    }}
+  >
+    <TouchableOpacity
+      onPress={handleEmail}
+      style={{
+        backgroundColor: "#fff",
+        width: wp(39.3), // Increased width
+        paddingVertical: hp(1.5), // Decreased height
+        borderRadius: wp(100),
+        alignSelf: "center",
+        justifyContent: "center",
+        alignItems: "center"
+      }}>
+      <Text
+        style={{
+          textAlign: 'justify',
+          fontWeight: '400',
+          color: '#D90E55',
+          textTransform: 'uppercase',
+          fontSize: wp(3.5),
+        }}>
+        Email
+      </Text>
+    </TouchableOpacity>
+  </LinearGradient>
+</View> */}
+
+
+<View
+  style={{
+    paddingVertical: hp(3),
+    justifyContent: "space-between",
+    flexDirection: 'row',
+  }}>
+  <LinearGradient
+    start={{x: 0, y: 0}}
+    end={{x: 0, y: 1}}
+    colors={['#D90E55', '#6C3082']}
+    style={{
+      borderRadius: wp(100),
+      padding: .5, // Adjusted padding to match the border width
+      backgroundColor: '#fff',
+      width: wp(43), // Increased width
+      height: hp(7), // Increased height
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: wp(100),
+      borderColor: '#6C3082',
+      borderWidth: 1.5, // Slightly increased border width
+      marginRight: hp(1.5),
+    }}
+  >
+    <TouchableOpacity
+      onPress={handleWebsite}
+      style={{
+        backgroundColor: "#fff",
+        width: wp(42), // Slightly increased width
+        paddingVertical: hp(2.1), // Slightly increased height
+        borderRadius: wp(100),
+        alignSelf: "center",
+        justifyContent: "center",
+        alignItems: "center"
+      }}>
+      <Text
+        style={{
+          textAlign: 'justify',
+          fontWeight: '400',
+          color: '#D90E55',
+          textTransform: 'uppercase',
+          fontSize: wp(3.5),
+        }}>
+        website
+      </Text>
+    </TouchableOpacity>
+  </LinearGradient>
+
+  <LinearGradient
+    start={{x: 0, y: 0}}
+    end={{x: 0, y: 1}}
+    colors={['#D90E55', '#6C3082']}
+    style={{
+      borderRadius: wp(100),
+      padding: .5, // Adjusted padding to match the border width
+      backgroundColor: '#fff',
+      width: wp(43), // Increased width
+      height: hp(7), // Increased height
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: wp(100),
+      borderColor: '#6C3082',
+      borderWidth: 1.5, // Slightly increased border width
+      // marginRight: hp(2),
+    }}
+  >
+    <TouchableOpacity
+      onPress={handleEmail}
+      style={{
+        backgroundColor: "#fff",
+        width: wp(42), // Slightly increased width
+        paddingVertical: hp(2.1), // Slightly increased height
+        borderRadius: wp(100),
+        alignSelf: "center",
+        justifyContent: "center",
+        alignItems: "center"
+      }}>
+      <Text
+        style={{
+          textAlign: 'justify',
+          fontWeight: '400',
+          color: '#D90E55',
+          textTransform: 'uppercase',
+          fontSize: wp(3.5),
+        }}>
+        Email
+      </Text>
+    </TouchableOpacity>
+  </LinearGradient>
+</View>
+
+
+
 
           <Text
             style={{

@@ -19,7 +19,7 @@ import GroupofGirls from '../provider/local_Image_Provider/png/GroupofGirls.png'
 import RenderHtml from 'react-native-render-html';
 import { ColorProperties } from 'react-native-reanimated/lib/typescript/Colors';
 import { Colors } from 'react-native/Libraries/NewAppScreen';
-import { color } from '@rneui/base';
+import { color, fonts } from '@rneui/base';
 
 // create a component
 const Privacy = () => {
@@ -33,7 +33,7 @@ const Privacy = () => {
   const content1 = detail?.about;
   const content2 = detail?.empower_technology;
   const content3 = detail?.how_it_starts;
-  const content5 = detail?.vision;
+  const content4 = detail?.vision;
 
   console.log('wwewewewewe',detail)
   // console.log('33333333', content);
@@ -43,78 +43,78 @@ const Privacy = () => {
   //   return <Text>No content available</Text>;
   // }
 
-  const injectedCSS = `
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap');
-    body {
-      font-size: 42px; /* Font size */
-      font-family: 'Poppins', sans-serif; /* Font family */
-      font-weight: 400; /* Font weight */
-      line-height: 58px; /* Line height */
-      color: #706F6F; /* Text color */
-      text-align: justify; /* Text alignment */
-       letter-spacing: 0.02em;
-    }
-      h1, h2, h3, h4, h5, h6 {
-      font-family: 'Poppins', sans-serif; /* Font family for headers */
-      color: #6C3082; /* Text color for headers */
-     letter-spacing: 0.15em;
-     text-align: center;
-     font-size: 62px;
-     margin-top: 70px;
+//   const injectedCSS = `
+//   <style>
+//     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap');
+//     body {
+//       font-size: 12px; /* Font size */
+//       font-family: 'Poppins', sans-serif; /* Font family */
+//       font-weight: 400; /* Font weight */
+//       line-height: 58px; /* Line height */
+//       color: #706F6F; /* Text color */
+//       text-align : center
+//        letter-spacing: 0.02em;
+//     }
+//       h1, h2, h3, h4, h5, h6 {
+//       font-family: 'Poppins', sans-serif; /* Font family for headers */
+//       color: #6C3082; /* Text color for headers */
+//      letter-spacing: 0.15em;
+//      text-align: center;
+//      font-size: 62px;
+//      margin-top: 70px;
  
-    }
+//     }
    
-  </style>
-`;
+//   </style>
+// `;
 
-const htmlContent = `
-  <!DOCTYPE html>
-  <html>
-    <head>
-      ${injectedCSS}
-    </head>
-    <body>
-      ${content3}
-    </body>
-  </html>
-`;
+// const htmlContent = `
+//   <!DOCTYPE html>
+//   <html>
+//     <head>
+//       ${injectedCSS}
+//     </head>
+//     <body>
+//       ${content3}
+//     </body>
+//   </html>
+// `;
 
-const htmlContent1 = `
-  <!DOCTYPE html>
-  <html>
-    <head>
-      ${injectedCSS}
-    </head>
-    <body>
-      ${content1}
-    </body>
-  </html>
-`;
+// const htmlContent1 = `
+//   <!DOCTYPE html>
+//   <html>
+//     <head>
+//       ${injectedCSS}
+//     </head>
+//     <body>
+//       ${content1}
+//     </body>
+//   </html>
+// `;
 
-const htmlContent2 = `
-  <!DOCTYPE html>
-  <html>
-    <head>
-      ${injectedCSS}
-    </head>
-    <body>
-      ${content2}
-    </body>
-  </html>
-`;
+// const htmlContent2 = `
+//   <!DOCTYPE html>
+//   <html>
+//     <head>
+//       ${injectedCSS}
+//     </head>
+//     <body>
+//       ${content2}
+//     </body>
+//   </html>
+// `;
 
-const htmlContent3 = `
-  <!DOCTYPE html>
-  <html>
-    <head>
-      ${injectedCSS}
-    </head>
-    <body>
-      ${content5}
-    </body>
-  </html>
-`;
+// const htmlContent3 = `
+//   <!DOCTYPE html>
+//   <html>
+//     <head>
+//       ${injectedCSS}
+//     </head>
+//     <body>
+//       ${content5}
+//     </body>
+//   </html>
+// `;
 
 
   useEffect(() => {
@@ -145,21 +145,56 @@ const htmlContent3 = `
     return str.replace(/<[^>]*>/g, '');
   };
 
+  // const tagsStyles = {
+  //   h1: {
+  //     fontSize: 24,
+  //     // color: 'blue',
+  //     textAlign: 'center',
+  //   },
+  //   p: {
+  //     fontSize: 16,
+  //     // color: 'black',
+  //     margin: 10,
+  //     // color: "#706F6F"
+
+  //   },
+  //   strong: {
+  //     fontWeight: 'bold',
+  //   },
+  // };
+
   const tagsStyles = {
-    h1: {
-      fontSize: 24,
-      color: 'blue',
-      textAlign: 'center',
+    body: {
+      // fontFamily: 'Poppins-Regular',
+      color: '#706F6F',
+      padding: 10,
+    
     },
+    h3: {
+      color: '#6C3082',
+      textAlign: "Left",
+      fontSize: 24,
+
+      // marginBottom: 20,
+      
+    },
+    // h2: {
+    //   color: '#D60B52',
+    //   fontSize: 20,
+    //   marginBottom: 15,
+    // },
     p: {
       fontSize: 16,
-      color: 'black',
-      margin: 10,
-      color: "#706F6F"
+      lineHeight: 24,
+      marginBottom: 15,
+      color: '#706F6F',
+      textAlign: 'justify'
+      
     },
-    strong: {
-      fontWeight: 'bold',
-    },
+    // a: {
+    //   color: '#1E90FF',
+    //   textDecoration: 'none',
+    // },
   };
 
   return (
@@ -254,7 +289,7 @@ const htmlContent3 = `
 
 <RenderHtml
         contentWidth={width}
-        source={{ html: htmlContent1 }}
+        source={{ html: content1 }}
         tagsStyles={tagsStyles}
       />
 
@@ -315,7 +350,7 @@ const htmlContent3 = `
 
 <RenderHtml
         contentWidth={width}
-        source={{ html: htmlContent2 }}
+        source={{ html: content3 }}
         tagsStyles={tagsStyles}
       />
 
@@ -350,6 +385,7 @@ const htmlContent3 = `
           }}>
   What Makes We Unite Empowerment Stand Out?
         </Text>
+       
         <Image
           source={Design}
           resizeMode="contain"
@@ -361,6 +397,11 @@ const htmlContent3 = `
             //   tintColor: title === 'Profile' ? '#fff' : null,
           }}
         />
+         <RenderHtml
+        contentWidth={width}
+        source={{ html: content4 }}
+        tagsStyles={tagsStyles}
+      />
 
 <Image
           source={Design}
@@ -402,6 +443,13 @@ EMPOWERMENT THROUGH TECHNOLOGY
        //   tintColor: title === 'Profile' ? '#fff' : null,
      }}
    />
+
+<RenderHtml
+        contentWidth={width}
+        source={{ html: content2 }}
+        tagsStyles={tagsStyles}
+      />
+
 
 <Image
      source={Design}

@@ -68,6 +68,17 @@ const HomeScreen = props => {
   const [thumbnailUri, setThumbnailUri] = useState(false);
   const [thumbnails, setThumbnails] = useState([]);
 
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const toggleExpand = () => {
+    setIsExpanded(!isExpanded);
+  };
+
+
+ 
+///////////////////////////////
+  
+
   const focus = useIsFocused();
   useEffect(() => {
     getDetail();
@@ -78,6 +89,8 @@ const HomeScreen = props => {
     getHome();
     getCountry();
   }, []);
+
+
 
   // useEffect(() => {
   //   const generateThumbnail = async () => {
@@ -314,6 +327,49 @@ const HomeScreen = props => {
     );
   };
 
+
+  // const ExpandableText = ({ description }) => {
+  //   const [isExpanded, setIsExpanded] = useState(false);
+  //   const previewLength = 90; // Set your preview character length
+  //   const visibleText = isExpanded ? description : description.slice(0, previewLength);
+  
+  //   const toggleExpand = () => {
+  //     setIsExpanded(!isExpanded);
+  //   };
+  
+  //   return (
+  //     <View style={{ alignSelf: 'center', marginHorizontal: wp(6), flexDirection: "row" }}>
+  //       <Text
+  //       // numberOfLines={3}
+  //         style={{
+  //           color: '#fff',
+  //           fontFamily: 'Poppins-Italic',
+  //           textAlign: 'justify',
+  //           fontSize: 14,
+  //         }}>
+  //         {visibleText}
+  //         {!isExpanded && description.length > previewLength && '...'} {description.length > previewLength && (
+  //         <TouchableOpacity onPress={toggleExpand}>
+  //           <Text
+  //             style={{
+  //               color: '#fff',
+  //               fontFamily: 'Poppins-Bold',
+  //               fontSize: 14,
+  //               // marginTop: 10,
+  //               alignSelf: 'center',
+  //             }}>
+  //             {isExpanded ? 'Show Less' : 'Read More'}
+  //           </Text>
+  //         </TouchableOpacity>
+  //       )}
+  //       </Text>
+  
+       
+  //     </View>
+  //   );
+  // };
+
+
   const [isPlaying, setIsPlaying] = useState(false);
 
   const togglePlay = () => {
@@ -440,9 +496,10 @@ const HomeScreen = props => {
             )}
           </View>
 
-          <View style={{alignSelf: 'center', marginHorizontal: wp(6)}}>
+          <View style={{alignSelf: 'center', marginHorizontal: wp(6), }}>
             <Text
-              numberOfLines={3}
+              // numberOfLines={3}
+              numberOfLines={isExpanded ? undefined : 3}
               style={{
                 color: '#fff',
                 fontFamily: 'Poppins-Italic',
@@ -452,9 +509,34 @@ const HomeScreen = props => {
 
                 fontSize: hp(2.1),
               }}>
-              {item?.description}
-            </Text>
+              {item?.description} 
+            </Text> 
+            
+            <Text
+        onPress={toggleExpand}
+          style={{
+            // borderBottomWidth: wp(.1),
+            color: '#fff',
+            fontFamily: 'Poppins-Medium',
+            alignSelf: "flex-start",
+            textAlign: 'center',
+            fontSize: hp(2.1),
+            marginTop: hp(.3),
+            textDecorationLine: "underline"
+            
+          }}>
+          {isExpanded ? 'show less' : 'read more'}
+        </Text>
+ 
+
+   
+             
+
+          
           </View>
+
+          {/* <ExpandableText description={item?.description} /> */}
+
         </View>
       </ImageBackground>
     );

@@ -14,10 +14,8 @@ import WebView from 'react-native-webview';
 // create a component
 const Privacy = () => {
   const [detail, setDetail] = useState([]);
- 
-  const content = detail?.privicy_policy;
 
-  
+  const content = detail?.privicy_policy;
 
   // Inject CSS to adjust the font properties and text alignment
   const injectedCSS = `
@@ -26,8 +24,7 @@ const Privacy = () => {
       body {
         font-size: 42px; /* Font size */
         font-family: 'Poppins', sans-serif; /* Font family */
-        font-weight: 400; /* Font weight */
-        line-height: 58px; /* Line height */
+        font-weight: 400; /* Font weight */ line-height: 58px; /* Line height */
         color: #706F6F; /* Text color */
         text-align: justify; /* Text alignment */
          letter-spacing: 0.02em;
@@ -52,8 +49,7 @@ const Privacy = () => {
       </body>
     </html>
   `;
- 
-  
+
   useEffect(() => {
     getTerm();
   }, []);
@@ -85,21 +81,20 @@ const Privacy = () => {
     <SafeAreaView style={styles.container}>
       <AuthHeader title="PRIVACY POLICY" />
 
-<View style={{flex:1}}>
-      <ScrollView showsVerticalScrollIndicator={false}  style={{marginHorizontal: wp(6), }}>
- 
-         <WebView
-        source={{ html: htmlContent }}
-        showsVerticalScrollIndicator={false}
-        style={{
-          height: hp('78%'),
-          
-        }}
-      />
-    
-      </ScrollView>
+      <View style={{flex: 1}}>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          style={{marginHorizontal: wp(6)}}>
+          <WebView
+            source={{html: htmlContent}}
+            showsVerticalScrollIndicator={false}
+            style={{
+              height: hp('78%'),
+            }}
+          />
+        </ScrollView>
       </View>
-  
+
       <FooterComponent title="Home" />
     </SafeAreaView>
   );

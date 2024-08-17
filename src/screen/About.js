@@ -362,6 +362,7 @@ const Privacy = () => {
             height: hp(3.2),
             aspectRatio: 7.5 / 1,
             alignSelf: 'center',
+            
             //   tintColor: title === 'Profile' ? '#fff' : null,
           }}
         />
@@ -460,6 +461,7 @@ EMPOWERMENT THROUGH TECHNOLOGY
        aspectRatio: 7.5 / 1,
        alignSelf: 'center',
        //   tintColor: title === 'Profile' ? '#fff' : null,
+       marginBottom: hp(3)
      }}
    />
       </ScrollView>

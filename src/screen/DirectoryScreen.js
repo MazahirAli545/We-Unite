@@ -367,16 +367,18 @@ const Directory = props => {
               // })}
               style={Platform.select({
                 ios: {
-                  width: wp(25),
+                  // width: wp(25),
                   height: hp(10.5),
-                  // borderRadius: wp(3),
+                  aspectRatio: 1/1,
+                  borderRadius: wp(100),
                   backgroundColor: '#fff',
                   alignSelf: 'center',
                 },
                 android: {
-                  width: wp(25),
+                  // width: wp(25),
                   height: hp(10.5),
-                  borderRadius: wp(3),
+                  aspectRatio: 1/1,
+                  borderRadius: wp(100),
                   backgroundColor: '#fff',
                   alignSelf: 'center',
                 },

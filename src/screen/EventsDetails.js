@@ -59,10 +59,37 @@ const EventsDetails = props => {
 
   const tagsStyles = {
     body: {
-      color: 'black',
+      // fontFamily: 'Poppins-Regular',
+      color: '#706F6F',
+      // padding: 10,
+    
     },
-  };
+    // h: {
+    //   color: '#6C3082',
+    //   textAlign: "Left",
+    //   fontSize: 24,
 
+    //   // marginBottom: 20,
+      
+    // },
+    // h2: {
+    //   color: '#D60B52',
+    //   fontSize: 20,
+    //   marginBottom: 15,
+    // },
+    p: {
+      fontSize: 16,
+      lineHeight: 22,
+      marginBottom: 15,
+      color: '#706F6F',
+      textAlign: 'justify'
+      
+    },
+    // a: {
+    //   color: '#1E90FF',
+    //   textDecoration: 'none',
+    // },
+  };
   return (
     <SafeAreaView style={styles.container}>
       <AuthHeader title="Event Details" />

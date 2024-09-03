@@ -295,14 +295,14 @@ const handleEmailChange = text => {
     };
 
     console.log('545454545', params)
-
+props.navigation.navigate('Setting')
     setApiLoader(true);
     makeRequest('inquiry', params, true)
       .then(async result => {
         console.log('res', result);
         if (result) {
           if (Platform.OS == 'ios') {
-            alert(result?.message);
+            Alert(result?.message);
           } else {
             ToastAndroid.showWithGravity(
               result?.message,
@@ -421,7 +421,7 @@ const handleEmailChange = text => {
         </View>
         <AppLoader loading={apiLoader} />
         <ScrollView>
-          <View style={{flex: 1, justifyContent: 'center', marginTop: hp(3)}}>
+          <View style={{flex: 1, justifyContent: 'center'}}>
           <Text
           style={{
             fontFamily: 'Poppins-Italic',

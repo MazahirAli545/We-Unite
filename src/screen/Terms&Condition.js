@@ -23,11 +23,11 @@ const Terms = () => {
   // Inject CSS to adjust the font properties and text alignment
   const injectedCSS = `
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
       body {
-        font-size: 42px; /* Font size */
+        font-size: 35px; /* Font size */
         font-family: 'Poppins', sans-serif; /* Font family */
-        font-weight: 400; /* Font weight */
+        font-weight: 300; /* Font weight */
         line-height: 58px; /* Line height */
         color: #706F6F; /* Text color */
         text-align: justify; /* Text alignment */
@@ -37,6 +37,8 @@ const Terms = () => {
         font-family: 'Poppins', sans-serif; /* Font family for headers */
         color: #6C3082; /* Text color for headers */
        letter-spacing: 0.15em;
+       text-transform: uppercase;
+       font-weight: 400;
       }
      
     </style>
@@ -46,6 +48,7 @@ const Terms = () => {
     <!DOCTYPE html>
     <html>
       <head>
+   
         ${injectedCSS}
       </head>
       <body>
@@ -96,7 +99,7 @@ const Terms = () => {
         source={{ html: htmlContent }}
         showsVerticalScrollIndicator={false}
         style={{
-          height: hp('78%'),
+          height: hp('88%'),
           
         }}
       />

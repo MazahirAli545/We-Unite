@@ -37,7 +37,7 @@ const AuthHeader = ({title, backDisable}) => {
             source={back_button}
             style={[
               styles.backIconContainer,
-              {height: hp(3), aspectRatio: 1 / 1},
+              {height: hp(2.5), aspectRatio: 1 / 1},
             ]}
           />
         </TouchableOpacity>
@@ -86,7 +86,8 @@ const styles = StyleSheet.create({
   backIconContainer: {
     marginLeft: wp(8),
     padding: 5,
-    paddingHorizontal: 10,
+    // borderWidth: wp(.1),
+    // paddingHorizontal: 10,
   },
   titleText: {
     position: 'absolute',

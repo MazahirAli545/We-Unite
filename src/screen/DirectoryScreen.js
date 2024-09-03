@@ -651,7 +651,7 @@ const Directory = props => {
                   }}
                   style={{
                     color: '#000',
-                    marginLeft: wp(2),
+                    marginLeft: wp(1),
                     marginVertical: hp(0.5),
                   }}>
                   All

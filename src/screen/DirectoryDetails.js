@@ -454,24 +454,7 @@ const DirectoryDetails = props => {
     justifyContent: "space-between",
     flexDirection: 'row',
   }}>
-  <LinearGradient
-    start={{x: 0, y: 0}}
-    end={{x: 0, y: 1}}
-    colors={['#D90E55', '#6C3082']}
-    style={{
-      borderRadius: wp(100),
-      padding: .5, // Adjusted padding to match the border width
-      backgroundColor: '#fff',
-      width: wp(43), // Increased width
-      height: hp(7), // Increased height
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: wp(100),
-      borderColor: '#6C3082',
-      borderWidth: 1.5, // Slightly increased border width
-      marginRight: hp(1.5),
-    }}
-  >
+  
     <TouchableOpacity
       onPress={handleWebsite}
       style={{
@@ -481,7 +464,9 @@ const DirectoryDetails = props => {
         borderRadius: wp(100),
         alignSelf: "center",
         justifyContent: "center",
-        alignItems: "center"
+        alignItems: "center",
+          borderWidth: wp(.4),
+        borderColor: "#D60B52"
       }}>
       <Text
         style={{
@@ -494,26 +479,9 @@ const DirectoryDetails = props => {
         website
       </Text>
     </TouchableOpacity>
-  </LinearGradient>
+ 
 
-  <LinearGradient
-    start={{x: 0, y: 0}}
-    end={{x: 0, y: 1}}
-    colors={['#D90E55', '#6C3082']}
-    style={{
-      borderRadius: wp(100),
-      padding: .5, // Adjusted padding to match the border width
-      backgroundColor: '#fff',
-      width: wp(43), // Increased width
-      height: hp(7), // Increased height
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: wp(100),
-      borderColor: '#6C3082',
-      borderWidth: 1.5, // Slightly increased border width
-      // marginRight: hp(2),
-    }}
-  >
+ 
     <TouchableOpacity
       onPress={handleEmail}
       style={{
@@ -523,7 +491,9 @@ const DirectoryDetails = props => {
         borderRadius: wp(100),
         alignSelf: "center",
         justifyContent: "center",
-        alignItems: "center"
+        alignItems: "center",
+        borderWidth: wp(.4),
+        borderColor: "#D60B52"
       }}>
       <Text
         style={{
@@ -536,7 +506,7 @@ const DirectoryDetails = props => {
         Email
       </Text>
     </TouchableOpacity>
-  </LinearGradient>
+
 </View>
 
 
@@ -559,7 +529,7 @@ const DirectoryDetails = props => {
               style={{
                 textTransform: "uppercase",
                 color: '#D90E55',
-                fontSize: wp(8),
+                fontSize: wp(6),
                 fontWeight: '500',
               }}>
               {directory?.title}

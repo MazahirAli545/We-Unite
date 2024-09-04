@@ -39,6 +39,11 @@ import {FlatList} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import AppLoader from '../component/AppLoader';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import abouticon from '../provider/local_Image_Provider/png/abouticon.png';
+import termsandconditions from '../provider/local_Image_Provider/png/termsandcondition.png';
+import privacypolicy from '../provider/local_Image_Provider/png/privacypolicy.png';
+import manageoffer from '../provider/local_Image_Provider/png/manageoffer.png';
+import deleteicon from '../provider/local_Image_Provider/png/deleteicon.png';
 
 // create a component
 const Setting = props => {
@@ -345,6 +350,7 @@ const Setting = props => {
               <Image
                 source={arrowIcon}
                 resizeMode="cover"
+                tintColor= '#D60B52'
                 style={{
                   height: hp(2.5),
                   aspectRatio: 1 / 1,
@@ -372,7 +378,7 @@ const Setting = props => {
               }}>
               <View style={{flexDirection: 'row', alignItems: 'center'}}>
                 <Image
-                  source={editIcon}
+                  source={manageoffer}
                   style={{height: hp(3), width: hp(3)}}
                 />
                 <Text
@@ -403,6 +409,7 @@ const Setting = props => {
                   <Image
                     source={arrowIcon}
                     resizeMode="cover"
+                          tintColor= '#D60B52'
                     style={{
                       height: hp(2.5),
                       aspectRatio: 1 / 1,
@@ -748,13 +755,14 @@ const Setting = props => {
               justifyContent: 'space-between',
             }}>
             <View style={{flexDirection: 'row', alignItems: 'center'}}>
-              <Image source={editIcon} style={{height: hp(3), width: hp(3)}} />
+              <Image source={abouticon} style={{height: hp(3), width: hp(3)}} />
               <Text
                 style={{
                   color: '#706F6F',
                   textTransform: 'uppercase',
                   marginLeft: wp(2),
                   alignSelf: 'center',
+                  
                 }}>
                 About Weunite
               </Text>
@@ -763,6 +771,7 @@ const Setting = props => {
               <Image
                 source={arrowIcon}
                 resizeMode="cover"
+                tintColor= '#D60B52'
                 style={{
                   height: hp(2.5),
                   aspectRatio: 1 / 1,
@@ -814,7 +823,7 @@ const Setting = props => {
               justifyContent: 'space-between',
             }}>
             <View style={{flexDirection: 'row', alignItems: 'center'}}>
-              <Image source={question} style={{height: hp(3), width: hp(3)}} />
+              <Image source={termsandconditions} style={{height: hp(3), width: hp(3)}} />
               <Text
                 style={{
                   color: '#706F6F',
@@ -849,7 +858,7 @@ const Setting = props => {
               justifyContent: 'space-between',
             }}>
             <View style={{flexDirection: 'row', alignItems: 'center'}}>
-              <Image source={question} style={{height: hp(3), width: hp(3)}} />
+              <Image source={deleteicon} style={{height: hp(3), width: hp(3)}} />
               <Text
                 style={{
                   color: '#706F6F',
@@ -884,7 +893,7 @@ const Setting = props => {
               justifyContent: 'space-between',
             }}>
             <View style={{flexDirection: 'row', alignItems: 'center'}}>
-              <Image source={question} style={{height: hp(3), width: hp(3)}} />
+              <Image source={privacypolicy} style={{height: hp(3), width: hp(3)}} />
               <Text
                 style={{
                   color: '#706F6F',

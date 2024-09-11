@@ -35,7 +35,6 @@ import globe from '../provider/local_Image_Provider/png/globe.png';
 import AllIcon from '../provider/local_Image_Provider/png/All.png';
 import AllIcon2 from '../provider/local_Image_Provider/png/All_icon2.png';
 
-
 import {makeRequest} from '../api/ApiInfo';
 import {Dropdown} from 'react-native-element-dropdown';
 
@@ -74,10 +73,7 @@ const HomeScreen = props => {
     setIsExpanded(!isExpanded);
   };
 
-
- 
-///////////////////////////////
-  
+  ///////////////////////////////
 
   const focus = useIsFocused();
   useEffect(() => {
@@ -89,8 +85,6 @@ const HomeScreen = props => {
     getHome();
     getCountry();
   }, []);
-
-
 
   // useEffect(() => {
   //   const generateThumbnail = async () => {
@@ -302,7 +296,21 @@ const HomeScreen = props => {
           numberOfLines={2}
           style={[
             styles.tt,
-            styles.categoryName,
+            // styles.categoryName,
+            {
+              color: '#6C3082',
+              fontFamily: 'Poppins-Regular',
+              // fontSize: hp(1.5),
+
+              fontSize: Platform.OS ? hp(1.2) : hp(1.5),
+              marginTop: hp(0.5),
+              // fontWeight: "600",
+              width: hp(11),
+              // borderWidth: wp(.1),
+              alignSelf: 'center',
+              // marginTop: hp(1),
+              textAlign: 'center',
+            },
             selectedCategory?.id === item?.id && {
               color: 'purple',
             },
@@ -326,10 +334,6 @@ const HomeScreen = props => {
       </View>
     );
   };
-
-
-
-
 
   const [isPlaying, setIsPlaying] = useState(false);
 
@@ -457,7 +461,7 @@ const HomeScreen = props => {
             )}
           </View>
 
-          <View style={{alignSelf: 'center', marginHorizontal: wp(5.5), }}>
+          <View style={{alignSelf: 'center', marginHorizontal: wp(5.5)}}>
             <Text
               // numberOfLines={3}
               numberOfLines={isExpanded ? undefined : 3}
@@ -465,40 +469,32 @@ const HomeScreen = props => {
                 color: '#fff',
                 fontFamily: 'Poppins-Regular',
                 alignSelf: 'center',
-                fontWeight: "400",
+                fontWeight: '400',
                 // alignContent: "center",
                 textAlign: 'left',
 
                 fontSize: hp(1.9),
               }}>
-              {item?.description} 
-            </Text> 
-            
+              {item?.description}
+            </Text>
+
             <Text
-        onPress={toggleExpand}
-          style={{
-            // borderBottomWidth: wp(.1),
-            color: '#fff',
-            fontFamily: 'Poppins-Medium',
-            alignSelf: "flex-start",
-            textAlign: 'center',
-            fontSize: hp(1.9),
-            marginTop: hp(.3),
-            textDecorationLine: "underline"
-            
-          }}>
-          {isExpanded ? 'show less' : 'read more'}
-        </Text>
- 
-
-   
-             
-
-          
+              onPress={toggleExpand}
+              style={{
+                // borderBottomWidth: wp(.1),
+                color: '#fff',
+                fontFamily: 'Poppins-Medium',
+                alignSelf: 'flex-start',
+                textAlign: 'center',
+                fontSize: hp(1.9),
+                marginTop: hp(0.3),
+                textDecorationLine: 'underline',
+              }}>
+              {isExpanded ? 'show less' : 'read more'}
+            </Text>
           </View>
 
           {/* <ExpandableText description={item?.description} /> */}
-
         </View>
       </ImageBackground>
     );
@@ -929,8 +925,9 @@ const styles = StyleSheet.create({
   categoryName: {
     // borderWidth: wp(.1),
     color: '#6C3082',
-    fontFamily: 'Poppins-Regi',
-    fontSize: hp(1.5),
+    fontFamily: 'Poppins-Regular',
+    // fontSize: hp(1.5),
+    fontSize: hp(1.2),
     marginTop: hp(0.5),
     // fontWeight: "600",
     width: hp(11),

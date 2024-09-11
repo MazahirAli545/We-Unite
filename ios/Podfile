@@ -1,5 +1,5 @@
 # Define the platform and minimum iOS version supported
-platform :ios, '12.4'
+platform :ios, '13.0'
 
 # Prepare the React Native project
 require 'open3'
@@ -26,12 +26,12 @@ require File.expand_path(resolve_react_native_pods_rb)
 # Flipper configuration based on the environment variable
 flipper_config = FlipperConfiguration.disabled
 
-# Use frameworks if specified
-linkage = ENV['USE_FRAMEWORKS']
-if linkage
-  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
-  use_frameworks! linkage.to_sym
-end
+ # Use frameworks if specified
+ linkage = ENV['USE_FRAMEWORKS']
+ if linkage
+   Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+   use_frameworks! linkage.to_sym
+ end
 
 # Define the main target
 target 'WeUnite' do

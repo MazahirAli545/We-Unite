@@ -25,9 +25,9 @@
 		91584929DE444FBF95CC2C86 /* Poppins-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4BD018DA95EC45DE9D9C3AA0 /* Poppins-LightItalic.ttf */; };
 		991308B2534F4C3E89775886 /* Poppins-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B4F52889DE5740BE8538E8CE /* Poppins-Light.ttf */; };
 		A1358221486B47C19F5C9486 /* Poppins-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 79C9AAAF5D5540F8A419C154 /* Poppins-ExtraLight.ttf */; };
+		AC9D96E32AA94DE08E48562C /* Lobster-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 44380AA088014954B6AFC884 /* Lobster-Regular.ttf */; };
 		C1A228FBCDF5E90FA27919BA /* libPods-WeUnite-WeUniteTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 968CAC95BA00CBA36FD9DEFB /* libPods-WeUnite-WeUniteTests.a */; };
 		D1C5D4D648EFB3F6578F4BF6 /* libPods-WeUnite.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D2A1E66A43ABFB762D0EDE83 /* libPods-WeUnite.a */; };
-		AC9D96E32AA94DE08E48562C /* Lobster-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 44380AA088014954B6AFC884 /* Lobster-Regular.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -73,6 +73,7 @@
 		3DF66DB32C4127CC00E2235F /* Octicons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Octicons.ttf; sourceTree = "<group>"; };
 		3DF66DB42C4127CC00E2235F /* SimpleLineIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = SimpleLineIcons.ttf; sourceTree = "<group>"; };
 		3DF66DB52C4127CC00E2235F /* Zocial.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Zocial.ttf; sourceTree = "<group>"; };
+		44380AA088014954B6AFC884 /* Lobster-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Lobster-Regular.ttf"; path = "../assets/fonts/Lobster-Regular.ttf"; sourceTree = "<group>"; };
 		4BD018DA95EC45DE9D9C3AA0 /* Poppins-LightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-LightItalic.ttf"; path = "../assets/fonts/Poppins-LightItalic.ttf"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-WeUnite.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-WeUnite.release.xcconfig"; path = "Target Support Files/Pods-WeUnite/Pods-WeUnite.release.xcconfig"; sourceTree = "<group>"; };
 		5932533C2CC342099A56A51A /* Poppins-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-SemiBold.ttf"; path = "../assets/fonts/Poppins-SemiBold.ttf"; sourceTree = "<group>"; };
@@ -97,7 +98,6 @@
 		D2A1E66A43ABFB762D0EDE83 /* libPods-WeUnite.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-WeUnite.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F2F529924119747409558241 /* Pods-WeUniteTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-WeUniteTests.release.xcconfig"; path = "Target Support Files/Pods-WeUniteTests/Pods-WeUniteTests.release.xcconfig"; sourceTree = "<group>"; };
-		44380AA088014954B6AFC884 /* Lobster-Regular.ttf */ = {isa = PBXFileReference; name = "Lobster-Regular.ttf"; path = "../assets/fonts/Lobster-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -270,8 +270,8 @@
 				00E356EA1AD99517003FC87E /* Sources */,
 				00E356EB1AD99517003FC87E /* Frameworks */,
 				00E356EC1AD99517003FC87E /* Resources */,
-				A300C813E5508E4B39CA844A /* [CP] Embed Pods Frameworks */,
 				0C3649A8C60F82150E38AFBD /* [CP] Copy Pods Resources */,
+				6088151566D15D40C1F8E42D /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -293,8 +293,8 @@
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
-				D1FD8D31B3CD9D4992D45FA1 /* [CP] Embed Pods Frameworks */,
 				1A6A17B3BDBF7273E9F4B628 /* [CP] Copy Pods Resources */,
+				D7509FBC2151DAEC2E72D9AD /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -425,7 +425,7 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-WeUnite/Pods-WeUnite-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		A300C813E5508E4B39CA844A /* [CP] Embed Pods Frameworks */ = {
+		6088151566D15D40C1F8E42D /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -486,7 +486,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		D1FD8D31B3CD9D4992D45FA1 /* [CP] Embed Pods Frameworks */ = {
+		D7509FBC2151DAEC2E72D9AD /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -625,7 +625,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.9;
+				MARKETING_VERSION = 1.2.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -666,7 +666,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.9;
+				MARKETING_VERSION = 1.2.0;
+				"MARKETING_VERSION[sdk=*]" = 1.2.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",

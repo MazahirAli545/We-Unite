@@ -259,7 +259,21 @@ const Directory = props => {
           numberOfLines={2}
           style={[
             styles.tt,
-            styles.categoryName,
+            // styles.categoryName,
+            {
+              color: '#6C3082',
+              fontFamily: 'Poppins-Regular',
+              // fontSize: hp(1.5),
+
+              fontSize: Platform.OS ? hp(1.2) : hp(1.5),
+              marginTop: hp(0.5),
+              // fontWeight: "600",
+              width: hp(11),
+              // borderWidth: wp(.1),
+              alignSelf: 'center',
+              // marginTop: hp(1),
+              textAlign: 'center',
+            },
             selectedCategory?.id === item?.id && {
               color: 'purple',
             },
@@ -369,7 +383,7 @@ const Directory = props => {
                 ios: {
                   // width: wp(25),
                   height: hp(10.5),
-                  aspectRatio: 1/1,
+                  aspectRatio: 1 / 1,
                   borderRadius: wp(100),
                   backgroundColor: '#fff',
                   alignSelf: 'center',
@@ -377,7 +391,7 @@ const Directory = props => {
                 android: {
                   // width: wp(25),
                   height: hp(10.5),
-                  aspectRatio: 1/1,
+                  aspectRatio: 1 / 1,
                   borderRadius: wp(100),
                   backgroundColor: '#fff',
                   alignSelf: 'center',
@@ -388,11 +402,10 @@ const Directory = props => {
             <View style={{marginLeft: wp(4), alignSelf: 'center', flex: 1}}>
               <Text
                 numberOfLines={1}
-                
                 style={{
                   color: '#D60B52',
                   fontSize: wp(4.5),
-                  textTransform: "uppercase"
+                  textTransform: 'uppercase',
                   // borderWidth: wp(0.3),
                   // width: wp(55),
                 }}>

@@ -35,6 +35,7 @@ import globe from '../provider/local_Image_Provider/png/globe.png';
 import AllIcon from '../provider/local_Image_Provider/png/All.png';
 import AllIcon2 from '../provider/local_Image_Provider/png/All_icon2.png';
 
+
 import {makeRequest} from '../api/ApiInfo';
 import {Dropdown} from 'react-native-element-dropdown';
 
@@ -52,6 +53,7 @@ import VideoPlayer from 'react-native-video-player';
 import Entypo from 'react-native-vector-icons/Entypo';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Iconss from 'react-native-vector-icons/Ionicons';
+import IconHeart from 'react-native-vector-icons/FontAwesome'; 
 // create a component
 
 const HomeScreen = props => {
@@ -67,13 +69,42 @@ const HomeScreen = props => {
   const [thumbnailUri, setThumbnailUri] = useState(false);
   const [thumbnails, setThumbnails] = useState([]);
 
-  const [isExpanded, setIsExpanded] = useState(false);
+  // const [isExpanded, setIsExpanded] = useState(false);
 
-  const toggleExpand = () => {
-    setIsExpanded(!isExpanded);
-  };
+  // const toggleExpand = () => {
+  //   setIsExpanded(!isExpanded);
+  // };
 
-  ///////////////////////////////
+  const [expandedItems, setExpandedItems] = useState({});  // Track expansion state for each item
+const [readMoreItems, setReadMoreItems] = useState({}); 
+
+const toggleExpand = (itemKey) => {
+  setExpandedItems(prevState => ({
+    ...prevState,
+    [itemKey]: !prevState[itemKey]
+  }));
+};
+
+// Handle text layout to decide whether to show "read more" for each item
+const handleTextLayout = (e, itemKey) => {
+  const { lines } = e.nativeEvent;
+
+  if (lines.length > 3) {
+    setReadMoreItems(prevState => ({
+      ...prevState,
+      [itemKey]: true  // Show "read more" only for this item
+    }));
+  } else {
+    setReadMoreItems(prevState => ({
+      ...prevState,
+      [itemKey]: false  // Hide "read more" for this item
+    }));
+  }
+};
+
+ 
+///////////////////////////////
+  
 
   const focus = useIsFocused();
   useEffect(() => {
@@ -85,6 +116,8 @@ const HomeScreen = props => {
     getHome();
     getCountry();
   }, []);
+
+
 
   // useEffect(() => {
   //   const generateThumbnail = async () => {
@@ -222,6 +255,8 @@ const HomeScreen = props => {
   };
 
   const categoryItem = ({item}) => {
+    // console.log("ewewe", item)
+    // console.log('IMAGEEEEE', item?.images )
     // const categoryNameWords = item?.name?.split(' ');÷
     const truncateString = (str, num) => {
       if (str?.length <= num) {
@@ -263,6 +298,7 @@ const HomeScreen = props => {
             ) : (
               <Image
                 source={{uri: item?.images}}
+                
                 resizeMode="contain"
                 style={[
                   styles.categoryIcon,
@@ -292,6 +328,31 @@ const HomeScreen = props => {
           </Text>
         ))}
       </View> */}
+        {/* <Text
+          numberOfLines={2}
+          style={[
+            styles.tt,
+            styles.categoryName,
+            selectedCategory?.id === item?.id && {
+              color: 'purple',
+            },
+          ]}>
+          {item?.name.includes('&') ? (
+            <>
+              {item?.name.split('&')[0]} &{'\n'}
+              {item?.name.split('&')[1]}
+            </>
+          ) : item?.name.includes(' ') ? (
+            item?.name.split(' ').map((part, index) => (
+              <Text key={index}>
+                {part}
+                {index !== item?.name.split(' ').length - 1 && '\n'}
+              </Text>
+            ))
+          ) : (
+            item?.name
+          )}
+        </Text> */}
         <Text
           numberOfLines={2}
           style={[
@@ -317,31 +378,48 @@ const HomeScreen = props => {
           ]}>
           {item?.name.includes('&') ? (
             <>
-              {item?.name.split('&')[0]} &{'\n'}
-              {item?.name.split('&')[1]}
+              {item.name.split('&')[0]} &{'\n'}
+              {item.name.split('&')[1]}
             </>
-          ) : item?.name.includes(' ') ? (
-            item?.name.split(' ').map((part, index) => (
+          ) : item.name.includes(' ') ? (
+            item.name.split(' ').map((part, index) => (
               <Text key={index}>
                 {part}
-                {index !== item?.name.split(' ').length - 1 && '\n'}
+                {index !== item.name.split(' ').length - 1 && '\n'}
               </Text>
             ))
           ) : (
-            item?.name
+            item.name
           )}
         </Text>
       </View>
     );
   };
 
-  const [isPlaying, setIsPlaying] = useState(false);
 
-  const togglePlay = () => {
-    setIsPlaying(!isPlaying);
+
+
+
+  const [isPlaying, setIsPlaying] = useState({});
+  const [likes, setLikes] = useState({}); // State to track likes
+
+  const togglePlay = (itemKey) => {
+    setIsPlaying((prev) => ({ ...prev, [itemKey]: !prev[itemKey] }));
+  };
+
+  const toggleLike = (itemKey) => {
+    setLikes((prev) => ({
+      ...prev,
+      [itemKey]: !prev[itemKey], // Toggle like status
+    }));
   };
 
   const postItem = ({item}) => {
+    const itemKey = item?.id; // Assuming `id` is unique for each item
+    const isItemPlaying = isPlaying[itemKey];
+    const isItemLiked = likes[itemKey];
+
+
     setThumbnailUri(item?.src);
     return (
       <ImageBackground
@@ -403,7 +481,7 @@ const HomeScreen = props => {
                   justifyContent: 'center',
                   alignSelf: 'center',
                 }}
-                onPress={togglePlay}>
+                onPress={() => togglePlay(itemKey)}>
                 {/* <Iconss  name={isPlaying ? "play" : "pause"} size={50} color="#FFF" style={{alignSelf: "center", justifyContent: "center", }}/> */}
                 <VideoPlayer
                   video={{
@@ -455,46 +533,84 @@ const HomeScreen = props => {
                   borderRadius={wp(3)}
                   resizeMode="contain"
                   // autoRun={true}
-                  paused={isPlaying}
+                  paused={isItemPlaying}
                 />
               </TouchableOpacity>
             )}
+
+<TouchableOpacity
+              onPress={() => toggleLike(itemKey)}
+              style={{
+                top: 0,
+                right: 0,
+                marginRight: wp(4),
+             
+                position: "absolute",
+                marginTop: hp(2),
+               
+                borderRadius: wp(2),
+               
+                alignSelf: 'center',
+              }}>
+                 <IconHeart
+                name={isItemLiked ? 'heart' : 'heart-o'} // 'heart' for filled, 'heart-o' for outline
+                size={24}
+                color={isItemLiked ? 'red' : '#fff'} // Change color based on liked status
+              />
+              {/* <Text style={{ color: '#fff', fontSize: wp(4) }}>
+                {isItemLiked ? 'Liked' : 'Like'}
+              </Text> */}
+            </TouchableOpacity>
           </View>
 
-          <View style={{alignSelf: 'center', marginHorizontal: wp(5.5)}}>
+          <View style={{alignSelf: 'center', marginHorizontal: wp(5.5), }}>
             <Text
               // numberOfLines={3}
-              numberOfLines={isExpanded ? undefined : 3}
+              // numberOfLines={isExpanded ? undefined : 3}
+              onTextLayout={(e) => handleTextLayout(e, itemKey)}
+              numberOfLines={expandedItems[itemKey] ? undefined : 3}
               style={{
                 color: '#fff',
                 fontFamily: 'Poppins-Regular',
                 alignSelf: 'center',
-                fontWeight: '400',
+                fontWeight: "400",
                 // alignContent: "center",
                 textAlign: 'left',
 
                 fontSize: hp(1.9),
               }}>
-              {item?.description}
-            </Text>
-
+              {item?.description} 
+            </Text> 
+            
+            {readMoreItems[itemKey] && (
             <Text
-              onPress={toggleExpand}
-              style={{
-                // borderBottomWidth: wp(.1),
-                color: '#fff',
-                fontFamily: 'Poppins-Medium',
-                alignSelf: 'flex-start',
-                textAlign: 'center',
-                fontSize: hp(1.9),
-                marginTop: hp(0.3),
-                textDecorationLine: 'underline',
-              }}>
-              {isExpanded ? 'show less' : 'read more'}
-            </Text>
+        // onPress={toggleExpand}
+        onPress={() => toggleExpand(itemKey)} 
+          style={{
+            // borderBottomWidth: wp(.1),
+            color: '#fff',
+            fontFamily: 'Poppins-Medium',
+            alignSelf: "flex-start",
+            textAlign: 'center',
+            fontSize: hp(1.9),
+            marginTop: hp(.3),
+            textDecorationLine: "underline"
+            
+          }}>
+          {/* {isExpanded ? 'show less' : 'read more'} */}
+          {expandedItems[itemKey] ? 'show less' : 'read more'}
+        </Text>
+
+ 
+)}
+   
+             
+   
+          
           </View>
 
           {/* <ExpandableText description={item?.description} /> */}
+
         </View>
       </ImageBackground>
     );
@@ -791,6 +907,8 @@ const HomeScreen = props => {
               textAlign: 'center',
               fontStyle: 'italic',
               alignSelf: 'center',
+              fontSize: wp(3.5),
+              fontFamily: "Poppins-Regular"
             }}>
             WeUnite is devoted to creating a welcoming space, uniting women
             across diverse backgrounds and industries to uplift and empower each
@@ -925,9 +1043,8 @@ const styles = StyleSheet.create({
   categoryName: {
     // borderWidth: wp(.1),
     color: '#6C3082',
-    fontFamily: 'Poppins-Regular',
-    // fontSize: hp(1.5),
-    fontSize: hp(1.2),
+    fontFamily: 'Poppins-Regi',
+    fontSize: hp(1.5),
     marginTop: hp(0.5),
     // fontWeight: "600",
     width: hp(11),

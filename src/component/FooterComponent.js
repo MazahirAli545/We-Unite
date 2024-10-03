@@ -18,6 +18,7 @@ import Directory from '../provider/local_Image_Provider/png/Directory.png';
 import Events from '../provider/local_Image_Provider/png/Events.png';
 import Profile from '../provider/local_Image_Provider/png/Profile.png';
 import LinearGradient from 'react-native-linear-gradient';
+import abouticon from '../provider/local_Image_Provider/png/Aboutusimage.png';
 
 const TabView = props => {
   const navigation = useNavigation();
@@ -107,6 +108,8 @@ const TabView = props => {
           </Text>
         </TouchableOpacity>
 
+        
+
         <TouchableOpacity
           style={{alignItems: 'center'}}
           onPress={() => navigation.navigate('Setting')}>
@@ -132,6 +135,37 @@ const TabView = props => {
             Profile
           </Text>
         </TouchableOpacity>
+
+         {/* About Navigtion part */}
+
+         <TouchableOpacity
+          style={{alignItems: 'center'}}
+          onPress={() => navigation.navigate('About')}>
+          <Image
+            source={abouticon}
+            resizeMode="contain"
+            style={[
+              styles.iconStyle,
+              // {tintColor: title === 'WE UNITE' ? '#D60B52' : '#929291'},
+              {tintColor: title === 'About' ? '#D60B52' : '#929291'}
+            ]}
+          />
+
+          <Text
+            style={[
+              styles.footerText,
+              {
+                color: title === 'About' ? '#D60B52' : '#D60B52',
+                fontFamily: 'Poppins-Regular',
+                //   title === 'Profile' ? 'Roboto-Bold' : 'Roboto-Regular',
+                fontWeight: title === 'About' ? '400' : '400',
+              },
+            ]}>
+            About
+          </Text>
+        </TouchableOpacity>
+
+
       </LinearGradient>
     </View>
   );

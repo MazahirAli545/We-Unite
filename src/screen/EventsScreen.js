@@ -371,7 +371,7 @@ const Events = props => {
                 <Text
                   style={{
                     color: '#6C3082',
-                    fontSize: wp(4),
+                    fontSize: wp(3.5),
                     //   fontStyle: 'italic',
                     // marginTop: hp(1),
                     textTransform: 'uppercase',

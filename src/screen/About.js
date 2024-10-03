@@ -18,7 +18,7 @@ import {makeRequest} from '../api/ApiInfo';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import FooterComponent from '../component/FooterComponent';
 import {WebView} from 'react-native-webview';
-import saharImage from '../provider/local_Image_Provider/png/saharImage.png';
+
 import Design from '../provider/local_Image_Provider/png/Design.png';
 import GroupImage from '../provider/local_Image_Provider/png/GroupImage.png';
 import GirlPower from '../provider/local_Image_Provider/png/GirlPower.png';
@@ -27,6 +27,13 @@ import RenderHtml from 'react-native-render-html';
 import {ColorProperties} from 'react-native-reanimated/lib/typescript/Colors';
 import {Colors} from 'react-native/Libraries/NewAppScreen';
 import {color, fonts} from '@rneui/base';
+
+import LubnaAllana from '../provider/local_Image_Provider/png/LubnaAllana.png';
+import Maryam from '../provider/local_Image_Provider/png/Maryam.png';
+import Ingie from '../provider/local_Image_Provider/png/Ingie.png';
+import Jeehan from '../provider/local_Image_Provider/png/Jeehan.png';
+import Mona from '../provider/local_Image_Provider/png/Mona.png';
+import saharImage from '../provider/local_Image_Provider/png/saharImage.png';
 
 // create a component
 const Privacy = () => {
@@ -40,85 +47,6 @@ const Privacy = () => {
   const content4 = detail?.vision;
 
   console.log('wwewewewewe', detail);
-  // console.log('33333333', content);
-  // const content = 'https://weunitewomen.com/about';
-
-  // if (!content) {
-  //   return <Text>No content available</Text>;
-  // }
-
-  //   const injectedCSS = `
-  //   <style>
-  //     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap');
-  //     body {
-  //       font-size: 12px; /* Font size */
-  //       font-family: 'Poppins', sans-serif; /* Font family */
-  //       font-weight: 400; /* Font weight */
-  //       line-height: 58px; /* Line height */
-  //       color: #706F6F; /* Text color */
-  //       text-align : center
-  //        letter-spacing: 0.02em;
-  //     }
-  //       h1, h2, h3, h4, h5, h6 {
-  //       font-family: 'Poppins', sans-serif; /* Font family for headers */
-  //       color: #6C3082; /* Text color for headers */
-  //      letter-spacing: 0.15em;
-  //      text-align: center;
-  //      font-size: 62px;
-  //      margin-top: 70px;
-
-  //     }
-
-  //   </style>
-  // `;
-
-  // const htmlContent = `
-  //   <!DOCTYPE html>
-  //   <html>
-  //     <head>
-  //       ${injectedCSS}
-  //     </head>
-  //     <body>
-  //       ${content3}
-  //     </body>
-  //   </html>
-  // `;
-
-  // const htmlContent1 = `
-  //   <!DOCTYPE html>
-  //   <html>
-  //     <head>
-  //       ${injectedCSS}
-  //     </head>
-  //     <body>
-  //       ${content1}
-  //     </body>
-  //   </html>
-  // `;
-
-  // const htmlContent2 = `
-  //   <!DOCTYPE html>
-  //   <html>
-  //     <head>
-  //       ${injectedCSS}
-  //     </head>
-  //     <body>
-  //       ${content2}
-  //     </body>
-  //   </html>
-  // `;
-
-  // const htmlContent3 = `
-  //   <!DOCTYPE html>
-  //   <html>
-  //     <head>
-  //       ${injectedCSS}
-  //     </head>
-  //     <body>
-  //       ${content5}
-  //     </body>
-  //   </html>
-  // `;
 
   useEffect(() => {
     getTerm();
@@ -141,61 +69,76 @@ const Privacy = () => {
     }
   };
 
-  const stripHtmlTags = str => {
-    if (typeof str !== 'string') {
-      return '';
+  const injectedCSS = `
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+    body {
+     font-size: 42px; /* Font size */
+      font-family: 'Poppins-Regular', sans-serif; /* Font family */
+      font-weight: 400; /* Font weight */ line-height: 58px; /* Line height */
+      color: #706F6F;
+      text-align: justify; 
+      letter-spacing: 0.02em;
+      line-height: 58px;
     }
-    return str.replace(/<[^>]*>/g, '');
-  };
+      h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', sans-serif; /* Font family for headers */
+      color: #6C3082; /* Text color for headers */
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+   
+  </style>
+`;
 
-  // const tagsStyles = {
-  //   h1: {
-  //     fontSize: 24,
-  //     // color: 'blue',
-  //     textAlign: 'center',
-  //   },
-  //   p: {
-  //     fontSize: 16,
-  //     // color: 'black',
-  //     margin: 10,
-  //     // color: "#706F6F"
+  const htmlContent1 = `
+  <!DOCTYPE html>
+  <html>
+    <head>
+      ${injectedCSS}
+    </head>
+    <body>
+      ${content1}
+    </body>
+  </html>
+`;
 
-  //   },
-  //   strong: {
-  //     fontWeight: 'bold',
-  //   },
-  // };
+  const htmlContent2 = `
+  <!DOCTYPE html>
+  <html>
+    <head>
+      ${injectedCSS}
+    </head>
+    <body>
+      ${content2}
+    </body>
+  </html>
+`;
 
-  const tagsStyles = {
-    body: {
-      // fontFamily: 'Poppins-Regular',
-      color: '#706F6F',
-      padding: 10,
-    },
-    h3: {
-      color: '#6C3082',
-      textAlign: 'Left',
-      fontSize: 24,
+  const htmlContent3 = `
+  <!DOCTYPE html>
+  <html>
+    <head>
+      ${injectedCSS}
+    </head>
+    <body>
+      ${content3}
+    </body>
+  </html>
+`;
 
-      // marginBottom: 20,
-    },
-    // h2: {
-    //   color: '#D60B52',
-    //   fontSize: 20,
-    //   marginBottom: 15,
-    // },
-    p: {
-      fontSize: 16,
-      lineHeight: 24,
-      marginBottom: 15,
-      color: '#706F6F',
-      textAlign: 'justify',
-    },
-    // a: {
-    //   color: '#1E90FF',
-    //   textDecoration: 'none',
-    // },
-  };
+  const htmlContent4 = `
+  <!DOCTYPE html>
+  <html>
+    <head>
+      ${injectedCSS}
+    </head>
+    <body>
+      ${content4}
+    </body>
+  </html>
+`;
 
   return (
     <SafeAreaView style={styles.container}>
@@ -204,47 +147,14 @@ const Privacy = () => {
       <ScrollView
         showsVerticalScrollIndicator={false}
         style={{marginHorizontal: wp(3), flex: 1, height: hp(100)}}>
-        {/* <View
-        style={{
-          alignSelf: 'center',
-        }}>
-        <Text
-          style={{
-            color: '#D60B52',
-            fontSize: wp(5.7),
-            fontWeight: '500',
-            // fontStyle: 'italic',
-            fontFamily: 'Lobster-Regular',
-            textAlign: 'center',
-          }}>
-          Where creativity, business and {'\n'} unique visions meet
-        </Text>
-
-        <Text
-          style={{
-            color: '#979797',
-            fontSize: wp(3.3),
-            fontWeight: '300',
-            // fontStyle: 'italic',
-            fontFamily: 'Poppins-Regular',
-            textAlign: 'center',
-            marginTop: hp(2),
-          }}>
-          Lorem ipsum dolor sit amet, consectetur{'\n'}adipiscing elit, sed do
-          eiusmod tempor incididunt{'\n'}ut labore et dolore magna
-        </Text>
-      </View> */}
-
         <View
           style={{
             alignSelf: 'center',
-            marginTop: hp(4),
+            // marginTop: hp(4),
+            marginTop: hp(2),
             justifyContent: 'center',
           }}>
-          <Image
-            source={saharImage}
-            style={{height: hp(20), aspectRatio: 1 / 1, alignSelf: 'center'}}
-          />
+         
 
           <Text
             style={{
@@ -252,7 +162,7 @@ const Privacy = () => {
               fontFamily: 'Lobster-Regular',
               color: '#6C3082',
               alignSelf: 'center',
-              marginTop: hp(2.5),
+              // marginTop: hp(2.5),
             }}>
             About We Unite
           </Text>
@@ -264,28 +174,221 @@ const Privacy = () => {
               height: hp(1.95),
               aspectRatio: 7.5 / 1,
               alignSelf: 'center',
-              //   tintColor: title === 'Profile' ? '#fff' : null,
             }}
           />
         </View>
-        {/* <Text
-          style={{
-            lineHeight: hp(3.4),
-            fontFamily: 'Poppins-Regular',
-            fontWeight: '200',
-            marginTop: hp(3),
-            color: '#706F6F',
-          }}>
-          {stripHtmlTags(content1)}
-        </Text> */}
 
         <View style={{flex: 1}}>
           <ScrollView showsVerticalScrollIndicator={false}>
-            <RenderHtml
-              contentWidth={width}
-              source={{html: content1}}
-              tagsStyles={tagsStyles}
+            <WebView
+              source={{html: htmlContent1}}
+              showsVerticalScrollIndicator={false}
+              style={{
+                height: hp('42%'),
+              }}
             />
+          </ScrollView>
+        </View>
+
+        <View
+              style={{
+                alignSelf: 'center',
+                // marginTop: hp(2),
+                justifyContent: 'center',
+                marginHorizontal: wp(10.31),
+                // flex: 1,
+              }}>
+              <Text
+                style={{
+                  fontSize: hp(3.5),
+                  fontFamily: 'Lobster-Regular',
+                  color: '#6C3082',
+                  alignSelf: 'center',
+                  marginTop: hp(2.5),
+                }}>
+                Members of the board
+              </Text>
+              <Image
+                source={Design}
+                resizeMode="contain"
+                style={{
+                  marginTop: hp(1),
+                  height: hp(1.95),
+                  aspectRatio: 7.5 / 1,
+                  alignSelf: 'center',
+                }}
+              />
+
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignSelf: 'center',
+                  justifyContent: "space-between",
+                  marginTop: hp(3)
+                }}>
+                <Image
+                  source={LubnaAllana}
+                  style={{width: hp(10), aspectRatio: 1/1}}
+                />
+
+                <View style={{marginLeft: wp(2)}}>
+                  <Text style={{fontSize: hp(2.4), fontFamily: "Lobster-Regular", color: "#6C3082"}}>Lubna Allana</Text>
+
+                  <Text style={{marginTop: hp(.3), fontSize: hp(1.7), color: "#D60B52", fontFamily: "Poppins-Light", fontWeight: "300", letterSpacing: 2 }}>
+                  Founder & Creative Director, LA MAISON Board Member, Allana Foundation (est. 1990)
+                  </Text>
+                </View>
+              </View>
+
+              <Text style={{color: "rgba(0, 0, 0, 0.6)", fontSize: hp(2), letterSpacing: 1, marginTop: hp(.5), fontWeight: "300", textAlign: "left"}}>
+                "Lubna brings her extensive experience in creative direction and
+                philanthropy to We Unite Women, leveraging her leadership in the
+                luxury fashion world."
+              </Text>
+
+
+              {/* Maryam othman */}
+
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignSelf: 'center',
+                  justifyContent: "space-between",
+                  marginTop: hp(3)
+                }}>
+                
+
+                <View style={{marginRight: wp(2)}}>
+                  <Text style={{fontSize: hp(2.4), fontFamily: "Lobster-Regular", color: "#6C3082", alignSelf: "flex-end", marginTop: hp(1)}}>Mariyam Othman</Text>
+
+                  <Text style={{marginTop: hp(.7), fontSize: hp(1.7), color: "#D60B52", fontFamily: "Poppins-Light", fontWeight: "300", letterSpacing: 2 }}>
+                  CEO, Rashid Center (since 1994)
+                  </Text>
+                </View>
+                <Image
+                  source={Maryam}
+                  style={{width: hp(10), aspectRatio: 1/1}}
+                />
+              </View>
+
+              <Text style={{color: "rgba(0, 0, 0, 0.6)", fontSize: hp(2), letterSpacing: 1, marginTop: hp(.2), fontWeight: "300", textAlign: "right" }}>
+              "With decades of leadership in the non-profit sector, Mariam has dedicated her life to improving education and health services for people of determination."
+              </Text>
+
+            {/* Ingie Chalhoub */}
+
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignSelf: 'center',
+                  justifyContent: "space-between",
+                  marginTop: hp(3)
+                }}>
+                <Image
+                  source={Ingie}
+                  style={{width: hp(10), aspectRatio: 1/1}}
+                />
+
+                <View style={{marginLeft: wp(2)}}>
+                  <Text style={{fontSize: hp(2.4), fontFamily: "Lobster-Regular", color: "#6C3082", marginTop: hp(1)}}>Ingie Chalhoub</Text>
+
+                  <Text style={{marginTop: hp(.3), fontSize: hp(1.7), color: "#D60B52", fontFamily: "Poppins-Light", fontWeight: "300", letterSpacing: 2 }}>
+                 Founder, Etoile Group (est. 1983)
+                  </Text>
+                </View>
+              </View>
+
+              <Text style={{color: "rgba(0, 0, 0, 0.6)", fontSize: hp(2), letterSpacing: 1, marginTop: hp(.5), fontWeight: "300", textAlign: "left"}}>
+                "A pioneer in the fashion industry, Ingie’s entrepreneurial journey has paved the way for countless women in business across the region."
+              </Text>
+
+
+            {/* Dr. Jeehan Abdul Qadir */}
+
+            <View
+                style={{
+                  flexDirection: 'row',
+                  alignSelf: 'center',
+                  justifyContent: "space-between",
+                  marginTop: hp(3)
+                }}>
+                
+
+                <View style={{marginRight: wp(2)}}>
+                  <Text style={{fontSize: hp(2.4), fontFamily: "Lobster-Regular", color: "#6C3082", alignSelf: "flex-end", marginTop: hp(1)}}>Dr. Jeehan Abdul Qadir</Text>
+
+                  <Text style={{marginTop: hp(.7), fontSize: hp(1.7), color: "#D60B52", fontFamily: "Poppins-Light", fontWeight: "300", letterSpacing: 2 }}>
+                  Founder, Etoile Group (est. 1983)
+                  </Text>
+                </View>
+                <Image
+                  source={Jeehan}
+                  style={{width: hp(10), aspectRatio: 1/1}}
+                />
+              </View>
+
+              <Text style={{color: "rgba(0, 0, 0, 0.6)", fontSize: hp(2), letterSpacing: 1, marginTop: hp(.2), fontWeight: "300", textAlign: "right" }}>
+              "Dr.Jeehan’s expertise in healthcare leadership has made her a trailblazer in cosmetic surgery and women's health empowerment."
+              </Text>
+
+              
+            {/* Mona Lutah */}
+
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignSelf: 'center',
+                  justifyContent: "space-between",
+                  marginTop: hp(3),
+                 
+                }}>
+                <Image
+                  source={Mona}
+                  style={{width: hp(10), aspectRatio: 1/1}}
+                />
+
+                <View style={{marginLeft: wp(2)}}>
+                  <Text style={{fontSize: hp(2.4), fontFamily: "Lobster-Regular", color: "#6C3082", marginTop: hp(1)}}>Mona Lutah</Text>
+
+                  <Text style={{marginTop: hp(.3), fontSize: hp(1.7), color: "#D60B52", fontFamily: "Poppins-Light", fontWeight: "300", letterSpacing: 2 }}>
+                Head of Private Education Sector, HRH Private Office for Healthcare (since 2006)
+                  </Text>
+                </View>
+              </View>
+
+              <Text style={{color: "rgba(0, 0, 0, 0.6)", fontSize: hp(2), letterSpacing: 1, marginTop: hp(.5), fontWeight: "300", textAlign: "left"}}>
+"Mona has championed private education and healthcare reforms, helping shape policies that support women's advancement in these sectors."
+              </Text>
+
+               {/*Sahar Madani */}
+
+            <View
+                style={{
+                  flexDirection: 'row',
+                  alignSelf: 'center',
+                  justifyContent: "space-between",
+                  marginTop: hp(3)
+                }}>
+                
+
+                <View style={{marginRight: wp(2)}}>
+                  <Text style={{fontSize: hp(2.4), fontFamily: "Lobster-Regular", color: "#6C3082", alignSelf: "flex-end", marginTop: hp(1)}}>Sahar Madani</Text>
+
+                  <Text style={{marginTop: hp(.7), fontSize: hp(1.7), color: "#D60B52", fontFamily: "Poppins-Light", fontWeight: "300", letterSpacing: 2 }}>
+                  Founder, We Unite Women | Advocate for Women Empowerment
+                  </Text>
+                </View>
+                <Image
+                  source={saharImage}
+                  style={{width: hp(10), aspectRatio: 1/1}}
+                />
+              </View>
+
+              <Text style={{color: "rgba(0, 0, 0, 0.6)", fontSize: hp(2), letterSpacing: 1, marginTop: hp(.2), fontWeight: "300", textAlign: "right" }}>
+              As the driving force behind We Unite Women, Sahar’s passion for advocacy is centered on creating impactful platforms for women to thrive."
+              </Text>
+
+            </View>
 
             <Image
               source={Design}
@@ -298,8 +401,6 @@ const Privacy = () => {
                 //   tintColor: title === 'Profile' ? '#fff' : null,
               }}
             />
-          </ScrollView>
-        </View>
 
         <Image
           source={GroupImage}
@@ -333,24 +434,20 @@ const Privacy = () => {
           }}
         />
 
-        {/* <ScrollView showsVerticalScrollIndicator={false}  style={{marginHorizontal: wp(6), }}>
-<View style={{flex:1}}> */}
-
         <View style={{flex: 1}}>
           <ScrollView showsVerticalScrollIndicator={false} style={{flex: 1}}>
-            {/* <WebView
-        source={{ html: htmlContent }}
-        showsVerticalScrollIndicator={false}
-        style={{
-          height: hp('75%'),
-          
-        }}
-      /> */}
-
-            <RenderHtml
+            {/* <RenderHtml
               contentWidth={width}
               source={{html: content3}}
               tagsStyles={tagsStyles}
+            /> */}
+
+            <WebView
+              source={{html: htmlContent3}}
+              showsVerticalScrollIndicator={false}
+              style={{
+                height: hp('55%'),
+              }}
             />
 
             <Image
@@ -404,10 +501,18 @@ const Privacy = () => {
             //   tintColor: title === 'Profile' ? '#fff' : null,
           }}
         />
-        <RenderHtml
+        {/* <RenderHtml
           contentWidth={width}
           source={{html: content4}}
           tagsStyles={tagsStyles}
+        /> */}
+
+        <WebView
+          source={{html: htmlContent4}}
+          showsVerticalScrollIndicator={false}
+          style={{
+            height: hp('65%'),
+          }}
         />
 
         <Image
@@ -456,10 +561,17 @@ const Privacy = () => {
           }}
         />
 
-        <RenderHtml
+        {/* <RenderHtml
           contentWidth={width}
           source={{html: content2}}
           tagsStyles={tagsStyles}
+        /> */}
+        <WebView
+          source={{html: htmlContent2}}
+          showsVerticalScrollIndicator={false}
+          style={{
+            height: hp('55%'),
+          }}
         />
 
         <Image

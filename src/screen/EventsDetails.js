@@ -90,6 +90,8 @@ const EventsDetails = props => {
     //   textDecoration: 'none',
     // },
   };
+
+  
   return (
     <SafeAreaView style={styles.container}>
       <AuthHeader title="Event Details" />

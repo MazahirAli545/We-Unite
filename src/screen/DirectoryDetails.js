@@ -560,8 +560,13 @@ const DirectoryDetails = props => {
             style={{
               color: '#706F6F',
               marginVertical: hp(1),
-              fontSize: wp(4),
-              fontFamily: 'Poppins-Light',
+              // fontSize: wp(4),
+              // fontFamily: 'Poppins-Light',
+              // color: '#fff',
+              
+              // marginTop: hp(1),
+              fontSize: wp(3.5),
+              fontFamily: 'Poppins-Regular',
             }}>
             {directory?.description}
           </Text>

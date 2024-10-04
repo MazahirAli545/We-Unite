@@ -408,6 +408,8 @@ const Directory = props => {
                   textTransform: 'uppercase',
                   // borderWidth: wp(0.3),
                   // width: wp(55),
+                  fontFamily: "Poppins-Regular",
+                  letterSpacing: wp(.17)
                 }}>
                 {item?.title}
               </Text>
@@ -419,6 +421,7 @@ const Directory = props => {
                   fontStyle: 'italic',
                   marginTop: hp(0.4),
                   marginBottom: hp(0.5),
+                  fontFamily: "Poppins-Regular",
                 }}>
                 {item?.posted_by}
               </Text>

@@ -35,7 +35,6 @@ import globe from '../provider/local_Image_Provider/png/globe.png';
 import AllIcon from '../provider/local_Image_Provider/png/All.png';
 import AllIcon2 from '../provider/local_Image_Provider/png/All_icon2.png';
 
-
 import {makeRequest} from '../api/ApiInfo';
 import {Dropdown} from 'react-native-element-dropdown';
 
@@ -53,7 +52,10 @@ import VideoPlayer from 'react-native-video-player';
 import Entypo from 'react-native-vector-icons/Entypo';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Iconss from 'react-native-vector-icons/Ionicons';
-import IconHeart from 'react-native-vector-icons/FontAwesome'; 
+import IconHeart from 'react-native-vector-icons/FontAwesome';
+import LikeButton from '../provider/local_Image_Provider/png/LikeButton.png';
+import LikeButton1 from '../provider/local_Image_Provider/png/LikeButton1.png';
+import UnLikeButton from '../provider/local_Image_Provider/png/UnLikeButton.png';
 // create a component
 
 const HomeScreen = props => {
@@ -75,36 +77,34 @@ const HomeScreen = props => {
   //   setIsExpanded(!isExpanded);
   // };
 
-  const [expandedItems, setExpandedItems] = useState({});  // Track expansion state for each item
-const [readMoreItems, setReadMoreItems] = useState({}); 
+  const [expandedItems, setExpandedItems] = useState({}); // Track expansion state for each item
+  const [readMoreItems, setReadMoreItems] = useState({});
 
-const toggleExpand = (itemKey) => {
-  setExpandedItems(prevState => ({
-    ...prevState,
-    [itemKey]: !prevState[itemKey]
-  }));
-};
-
-// Handle text layout to decide whether to show "read more" for each item
-const handleTextLayout = (e, itemKey) => {
-  const { lines } = e.nativeEvent;
-
-  if (lines.length > 3) {
-    setReadMoreItems(prevState => ({
+  const toggleExpand = itemKey => {
+    setExpandedItems(prevState => ({
       ...prevState,
-      [itemKey]: true  // Show "read more" only for this item
+      [itemKey]: !prevState[itemKey],
     }));
-  } else {
-    setReadMoreItems(prevState => ({
-      ...prevState,
-      [itemKey]: false  // Hide "read more" for this item
-    }));
-  }
-};
+  };
 
- 
-///////////////////////////////
-  
+  // Handle text layout to decide whether to show "read more" for each item
+  const handleTextLayout = (e, itemKey) => {
+    const {lines} = e.nativeEvent;
+
+    if (lines.length > 3) {
+      setReadMoreItems(prevState => ({
+        ...prevState,
+        [itemKey]: true, // Show "read more" only for this item
+      }));
+    } else {
+      setReadMoreItems(prevState => ({
+        ...prevState,
+        [itemKey]: false, // Hide "read more" for this item
+      }));
+    }
+  };
+
+  ///////////////////////////////
 
   const focus = useIsFocused();
   useEffect(() => {
@@ -116,8 +116,6 @@ const handleTextLayout = (e, itemKey) => {
     getHome();
     getCountry();
   }, []);
-
-
 
   // useEffect(() => {
   //   const generateThumbnail = async () => {
@@ -298,7 +296,6 @@ const handleTextLayout = (e, itemKey) => {
             ) : (
               <Image
                 source={{uri: item?.images}}
-                
                 resizeMode="contain"
                 style={[
                   styles.categoryIcon,
@@ -396,19 +393,15 @@ const handleTextLayout = (e, itemKey) => {
     );
   };
 
-
-
-
-
   const [isPlaying, setIsPlaying] = useState({});
   const [likes, setLikes] = useState({}); // State to track likes
 
-  const togglePlay = (itemKey) => {
-    setIsPlaying((prev) => ({ ...prev, [itemKey]: !prev[itemKey] }));
+  const togglePlay = itemKey => {
+    setIsPlaying(prev => ({...prev, [itemKey]: !prev[itemKey]}));
   };
 
-  const toggleLike = (itemKey) => {
-    setLikes((prev) => ({
+  const toggleLike = itemKey => {
+    setLikes(prev => ({
       ...prev,
       [itemKey]: !prev[itemKey], // Toggle like status
     }));
@@ -418,7 +411,6 @@ const handleTextLayout = (e, itemKey) => {
     const itemKey = item?.id; // Assuming `id` is unique for each item
     const isItemPlaying = isPlaying[itemKey];
     const isItemLiked = likes[itemKey];
-
 
     setThumbnailUri(item?.src);
     return (
@@ -439,7 +431,7 @@ const handleTextLayout = (e, itemKey) => {
           <Text
             style={{
               color: '#fff',
-              fontSize: wp(4.5),
+              fontSize: wp(4),
               fontWeight: '500',
               marginHorizontal: wp(6),
             }}>
@@ -538,79 +530,94 @@ const handleTextLayout = (e, itemKey) => {
               </TouchableOpacity>
             )}
 
-<TouchableOpacity
+            <TouchableOpacity
               onPress={() => toggleLike(itemKey)}
               style={{
-                top: 0,
-                right: 0,
-                marginRight: wp(4),
-             
-                position: "absolute",
-                marginTop: hp(2),
-               
-                borderRadius: wp(2),
-               
+                // top: 0,
+                // right: 0,
+                // marginRight: wp(4),
+                bottom: -14,
+                left: 10,
+                // top: 4,
+                // backgroundColor: isItemLiked ? "#D60B52" : "#D3D3D3",
+                // height: hp(4.5),
+                // aspectRatio: 1 / 1,
+                position: 'absolute',
+                // alignItems: 'center',
+                // justifyContent: 'center',
+                // marginTop: hp(2),
+
+                // borderRadius: wp(100),
+
                 alignSelf: 'center',
               }}>
-                 <IconHeart
+              {/* <IconHeart
                 name={isItemLiked ? 'heart' : 'heart-o'} // 'heart' for filled, 'heart-o' for outline
                 size={24}
                 color={isItemLiked ? 'red' : '#fff'} // Change color based on liked status
-              />
-              {/* <Text style={{ color: '#fff', fontSize: wp(4) }}>
-                {isItemLiked ? 'Liked' : 'Like'}
-              </Text> */}
+              /> */}
+
+              {isItemLiked ? (
+                <Image
+                  source={LikeButton1}
+                  style={{height: hp(4), aspectRatio: 1 / 1}}
+                />
+              ) : (
+                <Image
+                  source={UnLikeButton}
+                  style={{height: hp(4), aspectRatio: 1 / 1}}
+                />
+              )}
             </TouchableOpacity>
           </View>
 
-          <View style={{alignSelf: 'center', marginHorizontal: wp(5.5), }}>
+          <View style={{marginHorizontal: wp(5.5)}}>
             <Text
               // numberOfLines={3}
               // numberOfLines={isExpanded ? undefined : 3}
-              onTextLayout={(e) => handleTextLayout(e, itemKey)}
+              onTextLayout={e => handleTextLayout(e, itemKey)}
               numberOfLines={expandedItems[itemKey] ? undefined : 3}
               style={{
+                // color: '#fff',
+                // fontFamily: 'Poppins-Regular',
+                // // alignSelf: 'center',
+                // fontWeight: "400",
+                // // alignContent: "center",
+                // textAlign: 'left',
+
+                // fontSize: hp(1.9),
+
                 color: '#fff',
+                // textAlign: 'center',
+                // alignSelf: 'center',
+                marginTop: hp(1),
+                fontSize: wp(3.5),
                 fontFamily: 'Poppins-Regular',
-                alignSelf: 'center',
-                fontWeight: "400",
-                // alignContent: "center",
-                textAlign: 'left',
-
-                fontSize: hp(1.9),
               }}>
-              {item?.description} 
-            </Text> 
-            
-            {readMoreItems[itemKey] && (
-            <Text
-        // onPress={toggleExpand}
-        onPress={() => toggleExpand(itemKey)} 
-          style={{
-            // borderBottomWidth: wp(.1),
-            color: '#fff',
-            fontFamily: 'Poppins-Medium',
-            alignSelf: "flex-start",
-            textAlign: 'center',
-            fontSize: hp(1.9),
-            marginTop: hp(.3),
-            textDecorationLine: "underline"
-            
-          }}>
-          {/* {isExpanded ? 'show less' : 'read more'} */}
-          {expandedItems[itemKey] ? 'show less' : 'read more'}
-        </Text>
+              {item?.description}
+            </Text>
 
- 
-)}
-   
-             
-   
-          
+            {readMoreItems[itemKey] && (
+              <Text
+                // onPress={toggleExpand}
+                onPress={() => toggleExpand(itemKey)}
+                style={{
+                  // borderBottomWidth: wp(.1),
+                  color: '#fff',
+                  fontFamily: 'Poppins-Medium',
+                  alignSelf: 'flex-start',
+                  textAlign: 'center',
+                  fontSize: hp(1.9),
+                  marginTop: hp(0.3),
+                  textDecorationLine: 'underline',
+                }}>
+                {/* {isExpanded ? 'show less' : 'read more'} */}
+                {expandedItems[itemKey] ? 'show less' : 'read more'}
+              </Text>
+            )}
           </View>
 
           {/* <ExpandableText description={item?.description} /> */}
-
         </View>
       </ImageBackground>
     );
@@ -752,7 +759,8 @@ const handleTextLayout = (e, itemKey) => {
               fontFamily: 'Lobster-Regular',
               flex: 1,
             }}>
-            Hey {profile?.first_name}, how are you?
+            {/* Hey {profile?.first_name}, how are you? */}
+            Ahlan Wa Sahlan {profile?.first_name}
           </Text>
 
           <View style={{flexDirection: 'row'}}>
@@ -898,17 +906,16 @@ const handleTextLayout = (e, itemKey) => {
               letterSpacing: 2,
               alignSelf: 'center',
             }}>
-            WE ARE WeUNITE
+            We Unite
           </Text>
           <Text
             style={{
               marginTop: hp(2),
               color: '#828282',
               textAlign: 'center',
-              fontStyle: 'italic',
               alignSelf: 'center',
               fontSize: wp(3.5),
-              fontFamily: "Poppins-Regular"
+              fontFamily: 'Poppins-Regular',
             }}>
             WeUnite is devoted to creating a welcoming space, uniting women
             across diverse backgrounds and industries to uplift and empower each

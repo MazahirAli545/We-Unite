@@ -1,8 +1,9 @@
+
 /* eslint-disable react/self-closing-comp */
 /* eslint-disable react/no-unstable-nested-components */
 /* eslint-disable react-native/no-inline-styles */
 //import liraries
-import React, {Component, useContext, useEffect, useState} from 'react';
+import React, {Component, useContext, useEffect, useRef, useState} from 'react';
 import {
   View,
   Text,
@@ -46,7 +47,8 @@ import {CategoryContext, CountryContext} from '../provider/Context';
 // import Video from 'react-native-video';
 import {Icon} from '@rneui/themed';
 import {StatusBar} from 'react-native';
-import VideoPlayer from 'react-native-video-player';
+// import VideoPlayer from 'react-native-video-player';
+import VideoPlayer from 'react-native-video';
 // import {createThumbnail} from 'react-native-create-thumbnail';
 // import RNThumbnail from 'react-native-thumbnail';
 import Entypo from 'react-native-vector-icons/Entypo';
@@ -56,6 +58,11 @@ import IconHeart from 'react-native-vector-icons/FontAwesome';
 import LikeButton from '../provider/local_Image_Provider/png/LikeButton.png';
 import LikeButton1 from '../provider/local_Image_Provider/png/LikeButton1.png';
 import UnLikeButton from '../provider/local_Image_Provider/png/UnLikeButton.png';
+import { LogoutNavigator } from '../routes/StackNavigator';
+import { LoginNavigator } from '../routes/StackNavigator';
+
+// import { Item } from 'react-native-paper/lib/typescript/components/Drawer/Drawer';
+import { CommonActions } from '@react-navigation/native';
 // create a component
 
 const HomeScreen = props => {
@@ -65,17 +72,51 @@ const HomeScreen = props => {
   const [profile, setProfile] = useState([]);
   const [loading, setLoading] = useState(true); // State to manage loading
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
-
+  const [isDropdownVisible1, setIsDropdownVisible1] = useState(false);
   const {selectedCountry, setSelectedCountry} = useContext(CountryContext);
   const {selectedCategory, setSelectedCategory} = useContext(CategoryContext);
   const [thumbnailUri, setThumbnailUri] = useState(false);
   const [thumbnails, setThumbnails] = useState([]);
 
-  // const [isExpanded, setIsExpanded] = useState(false);
+  const [authToken, setAuthToken] = useState(null);
 
-  // const toggleExpand = () => {
-  //   setIsExpanded(!isExpanded);
-  // };
+  useEffect(() => {
+    const fetchAuthToken = async () => {
+      const token = await getData(async_keys.auth_token);
+      setAuthToken(token); // Set the token to state
+    };
+
+    fetchAuthToken(); // Call the function to fetch the token
+  }, []);
+
+  console.log("TOKEN", authToken)
+
+
+  const handlePressAuthVerify = () => {
+    if (authToken === null) {
+      toggleDropdown1();
+    } else {
+      toggleDropdown();
+    }
+  };
+
+  const handleCategorySelection = (item) => {
+   
+    if (authToken === null) {
+      toggleDropdown1(); 
+    } else {
+    
+      if (selectedCategory?.id === item?.id) {
+        setSelectedCategory({}); 
+      } else {
+        setSelectedCategory(item); 
+      }
+      handleDirectory(); 
+    }
+  };
+
+
+
 
   const [expandedItems, setExpandedItems] = useState({}); // Track expansion state for each item
   const [readMoreItems, setReadMoreItems] = useState({});
@@ -271,14 +312,7 @@ const HomeScreen = props => {
           colors={['#F1E8ED', '#FBE7EE']}
           style={{borderRadius: wp(6), alignItems: 'center'}}>
           <TouchableOpacity
-            onPress={() => {
-              if (selectedCategory?.id === item?.id) {
-                setSelectedCategory({});
-              } else {
-                setSelectedCategory(item);
-              }
-              handleDirectory();
-            }}
+            onPress={handleCategorySelection}
             style={[
               styles.categoryContainer,
               selectedCategory?.id === item?.id && {backgroundColor: 'purple'},
@@ -394,11 +428,11 @@ const HomeScreen = props => {
   };
 
   const [isPlaying, setIsPlaying] = useState({});
-  const [likes, setLikes] = useState({}); // State to track likes
+  const [likes, setLikes] = useState({}); 
 
-  const togglePlay = itemKey => {
-    setIsPlaying(prev => ({...prev, [itemKey]: !prev[itemKey]}));
-  };
+  // const togglePlay = itemKey => {
+  //   setIsPlaying(prev => ({...prev, [itemKey]: !prev[itemKey]}));
+  // };
 
   const toggleLike = itemKey => {
     setLikes(prev => ({
@@ -407,12 +441,45 @@ const HomeScreen = props => {
     }));
   };
 
-  const postItem = ({item}) => {
-    const itemKey = item?.id; // Assuming `id` is unique for each item
-    const isItemPlaying = isPlaying[itemKey];
-    const isItemLiked = likes[itemKey];
+  const [currentPlaying, setCurrentPlaying] = useState(null);
 
+  const togglePlay = key => {
+    if (currentPlaying === key) {
+      setCurrentPlaying(null); // Stop playing if the same video is pressed
+    } else {
+      setCurrentPlaying(key); // Play the new video
+    }
+  };
+
+  const [currentPlayingIndex, setCurrentPlayingIndex] = useState(null);
+
+  const viewabilityConfig = useRef({
+    itemVisiblePercentThreshold: 10,
+    minimumViewTime: 500,
+  }).current;
+
+  const onViewableItemsChanged = useRef(({viewableItems}) => {
+    if (viewableItems.length > 0) {
+      const visibleIndex = viewableItems[0]?.index;
+      console.log('Visible index:', visibleIndex);
+      console.log('Currently visible items:', JSON.stringify(viewableItems));
+
+      // Check if the currently visible video is different from the current playing index
+      if (visibleIndex !== currentPlayingIndex) {
+        // Set the new playing index and pause the old one
+        setCurrentPlayingIndex(visibleIndex);
+      }
+    }
+  }).current;
+
+  const postItem = ({item, index}) => {
+    const itemKey = item?.id; // Assuming `id` is unique for each item
+   
+    const isItemLiked = likes[itemKey];
+    const isPlaying1 = currentPlayingIndex === index;
+    console.log('POST DATA', item)
     setThumbnailUri(item?.src);
+    console.log("wwerrrrrrrrrrrr", item);
     return (
       <ImageBackground
         borderRadius={wp(3)}
@@ -474,10 +541,11 @@ const HomeScreen = props => {
                   alignSelf: 'center',
                 }}
                 onPress={() => togglePlay(itemKey)}>
-                {/* <Iconss  name={isPlaying ? "play" : "pause"} size={50} color="#FFF" style={{alignSelf: "center", justifyContent: "center", }}/> */}
+               
+               {isPlaying1 ? (
                 <VideoPlayer
-                  video={{
-                    uri: item?.src,
+                  source={{
+                    uri: item.src,
                   }}
                   style={{
                     height: hp(40),
@@ -487,46 +555,27 @@ const HomeScreen = props => {
                     justifyContent: 'center',
                     alignSelf: 'center',
                   }}
-                  // disableSeek
-                  pauseOnPress
-                  customStyles={{
-                    wrapper: {
-                      // Use any wrapper styles if needed
-                      // backgroundColor: "black"
-                    },
-                    video: {
-                      // Use any video container styles if needed
-                      backgroundColor: 'black',
-                    },
-                    controls: {
-                      // Hide all controls
-                      opacity: 1, // Make controls transparent
-                    },
-                    seekBar: {
-                      // Hide seek bar
-                      opacity: 1,
-                    },
-                    // playButton: {
-                    //   // Hide play button
-                    //   opacity: isPlaying ? 0 : 1,
-                    // },
-                  }}
-                  thumbnail={{uri: item?.thumbnail}}
-                  // paused={item?.paused}
-                  // style={{
-                  //   position: 'absolute',
-                  //   top: 0,
-                  //   left: 0,
-                  //   right: 0,
-                  //   bottom: 0,
-                  //   zIndex: -9,
-                  // }}
-                  automaticallyWaitsToMinimizeStalling={true}
-                  borderRadius={wp(3)}
+                  autoplay={isPlaying1}
+                  paused={!isPlaying1}
+                  
+                  // thumbnail={{uri: item?.thumbnail}}
                   resizeMode="contain"
-                  // autoRun={true}
-                  paused={isItemPlaying}
+                  borderRadius={wp(3)}
+                  mute={false}
                 />
+              ) : (
+                <Image
+                source={{ uri: item?.thumbnail }}
+                style={{
+                  height: hp(40),
+                  width: wp(71.7),
+                  borderRadius: wp(3),
+                  backgroundColor: 'black',
+                  justifyContent: 'center',
+                  alignSelf: 'center',
+                }}
+              />
+              )}
               </TouchableOpacity>
             )}
 
@@ -627,107 +676,70 @@ const HomeScreen = props => {
     setIsDropdownVisible(!isDropdownVisible);
   };
 
+  const toggleDropdown1 = () => {
+    setIsDropdownVisible1(!isDropdownVisible1);
+  };
+
   const handleDirectory = () => {
     props.navigation.navigate('Directory');
   };
 
+  const ListHeader = () => (
+    <View
+      style={{
+        marginHorizontal: wp(4),
+      }}>
+      <Text
+        style={{
+          color: 'rgba(214, 11, 82, 1)',
+          fontSize: wp(5),
+          letterSpacing: 2,
+          alignSelf: 'center',
+        }}>
+        We Unite
+      </Text>
+      <Text
+        style={{
+          marginTop: hp(2),
+          color: '#828282',
+          textAlign: 'center',
+          alignSelf: 'center',
+          fontSize: wp(3.5),
+          fontFamily: 'Poppins-Regular',
+        }}>
+        WeUnite is devoted to creating a welcoming space, uniting women across
+        diverse backgrounds and industries to uplift and empower each other...
+      </Text>
+      <Image
+        source={Design_2}
+        resizeMode="contain"
+        style={{width: '60%', marginVertical: hp(2), alignSelf: 'center'}}
+      />
+
+      {/* Horizontal Category FlatList */}
+      <FlatList
+        showsHorizontalScrollIndicator={false}
+        data={category}
+        renderItem={categoryItem}
+        horizontal={true}
+        keyExtractor={item => item.key}
+        style={{marginBottom: hp(2)}}
+      />
+    </View>
+  );
+
   return loading ? (
-    // <View style={{marginHorizontal: wp(4), marginVertical: hp(2)}}>
-    //   <ShimmerPlaceHolder
-    //     LinearGradient={LinearGradient}
-    //     style={{
-    //       width: '100%',
-    //       height: hp(5),
-    //       marginVertical: hp(5),
-    //       alignSelf: 'center',
-    //     }}
-    //     autoRun={true}
-    //     visible={false}
-    //   />
-    //   {/* Shimmer effect for WE ARE WeUNITE */}
-    //   <ShimmerPlaceHolder
-    //     LinearGradient={LinearGradient}
-    //     style={{
-    //       width: '40%',
-    //       height: hp(5),
-    //       marginBottom: hp(2),
-    //       alignSelf: 'center',
-    //     }}
-    //     autoRun={true}
-    //     visible={false}
-    //   />
-    //   {/* Shimmer effect for other text */}
-    //   <ShimmerPlaceHolder
-    //     LinearGradient={LinearGradient}
-    //     style={{
-    //       width: '90%',
-    //       height: hp(10),
-    //       marginBottom: hp(2),
-    //       alignSelf: 'center',
-    //     }}
-    //     autoRun={true}
-    //     visible={false}
-    //   />
-    //   {/* Shimmer effect for category */}
-    //   <FlatList
-    //     data={[1, 2, 3, 4]} // Placeholder data
-    //     renderItem={() => (
-    //       <ShimmerPlaceHolder
-    //         LinearGradient={LinearGradient}
-    //         style={{
-    //           height: hp(10),
-    //           width: hp(10),
-    //           marginBottom: hp(2),
-    //           marginHorizontal: wp(2),
-    //         }}
-    //         autoRun={true}
-    //         visible={false}
-    //       />
-    //     )}
-    //     keyExtractor={(_, index) => index.toString()}
-    //     horizontal={true}
-    //     showsHorizontalScrollIndicator={false}
-    //   />
-    //   {/* Shimmer effect for post */}
-    //   <FlatList
-    //     data={[1, 2, 3]} // Placeholder data
-    //     showsVerticalScrollIndicator={false}
-    //     renderItem={() => (
-    //       <View style={{marginVertical: hp(2)}}>
-    //         <ShimmerPlaceHolder
-    //           LinearGradient={LinearGradient}
-    //           style={{
-    //             height: hp(60),
-    //             width: wp(90),
-    //             marginBottom: hp(2),
-    //             borderRadius: wp(4),
-    //           }}
-    //           autoRun={true}
-    //           visible={false}
-    //         />
-    //       </View>
-    //     )}
-    //     keyExtractor={(_, index) => index.toString()}
-    //   />
-    // </View>
     ''
   ) : (
     <SafeAreaView style={styles.container}>
       <StatusBar backgroundColor="#fff" barStyle="dark-content" />
       <Image
         source={backgroundDesign_1}
-        style={{height: hp(25), aspectRatio: 1 / 1, alignSelf: 'flex-end'}}
+        style={{height: hp(12), aspectRatio: 1 / 1, alignSelf: 'flex-end'}}
       />
 
       {/* Header.... */}
       <View
-        // style={{
-        //   position: 'absolute',
-        //   flex: 1,
-        //   width: '100%',
-        //   paddingVertical: hp(2),
-        //   top: 40,
-        // }}
         style={Platform.select({
           ios: {
             position: 'absolute',
@@ -778,7 +790,7 @@ const HomeScreen = props => {
                 />
               )}
             </TouchableOpacity>
-            <TouchableOpacity onPress={toggleDropdown}>
+            <TouchableOpacity onPress={handlePressAuthVerify}>
               <Image
                 borderRadius={wp(100)}
                 source={
@@ -882,6 +894,78 @@ const HomeScreen = props => {
                 ))}
               </View>
             </ReactNativeModal>
+
+ {/* Options for logout */}
+
+            <ReactNativeModal
+              onBackButtonPress={() => setIsDropdownVisible1(false)}
+              onBackdropPress={() => setIsDropdownVisible1(false)}
+              isVisible={isDropdownVisible1}>
+              <View
+                style={Platform.select({
+                  ios: {
+                    position: 'absolute',
+                    left: 0,
+                    right: 0,
+                    // top: 0,
+                    // bottom: 0,
+                    // padding: hp(2),
+                    borderRadius: wp(2),
+                    borderWidth: 1,
+                    borderColor: '#ccc',
+                    elevation: 5,
+                    zIndex: 999,
+                    backgroundColor: "#fff",
+                    height: hp(23),
+                    width: wp(90)
+                  },
+                  android: {
+                    position: 'absolute',
+                    left: 0,
+                    right: 0,
+                    borderRadius: wp(2),
+                    borderWidth: 1,
+                    borderColor: '#ccc',
+                    elevation: 5,
+                    zIndex: 999,
+                    backgroundColor: "#fff",
+                    height: hp(23),
+                    width: wp(90)
+                    
+                    
+                  },
+
+                
+                })}
+                
+              >
+                <Text
+                  style={{
+                    marginBottom: hp(1),
+                    color: '#555',
+                    fontFamily: "Poppins-Medium",
+                    textAlign: "center",
+                    fontSize: hp(1.9),
+                    padding: hp(2)
+                  }}>
+                 To access this feature, please log in or create an account. Logging in helps us personalize your experience and save your progress.
+                </Text>
+
+              
+<View style={{flexDirection: "row",   borderTopWidth: wp(.2), borderColor: "#555",}}>
+
+ <TouchableOpacity onPress={()=> setIsDropdownVisible1(false)} style={{  borderColor: "#000", paddingHorizontal: wp(16.1),paddingVertical: hp(2), borderBottomLeftRadius: wp(2), alignItems: "center"}}><Text style={{ color: '#555',
+                    fontFamily: "Poppins-Medium",
+                    textAlign: "center",
+                    fontSize: hp(1.9),}}>Cancel</Text></TouchableOpacity>
+  
+  <TouchableOpacity onPress={() => props.navigation.navigate('SignIn' )}  style={{borderLeftWidth: wp(.2), borderColor: "#000", paddingHorizontal: wp(16.1),paddingVertical: hp(2), borderBottomRightRadius: wp(2), alignItems: "center"}}><Text style={{ color: '#555',
+                    fontFamily: "Poppins-Medium",
+                    textAlign: "center",
+                    fontSize: hp(1.9),}}>SignIn</Text></TouchableOpacity>
+</View>
+              </View>
+            </ReactNativeModal>
           </View>
         </View>
 
@@ -890,115 +974,77 @@ const HomeScreen = props => {
           resizeMode="contain"
           style={{width: '30%', alignSelf: 'center', marginTop: hp(-1)}}
         />
+    
+
+     
       </View>
-
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        style={{marginTop: hp(-12)}}>
-        <View
-          style={{
-            marginHorizontal: wp(4),
-          }}>
-          <Text
-            style={{
-              color: 'rgba(214, 11, 82, 1)',
-              fontSize: wp(5),
-              letterSpacing: 2,
-              alignSelf: 'center',
-            }}>
-            We Unite
-          </Text>
-          <Text
-            style={{
-              marginTop: hp(2),
-              color: '#828282',
-              textAlign: 'center',
-              alignSelf: 'center',
-              fontSize: wp(3.5),
-              fontFamily: 'Poppins-Regular',
-            }}>
-            WeUnite is devoted to creating a welcoming space, uniting women
-            across diverse backgrounds and industries to uplift and empower each
-            other...
-          </Text>
-          <Image
-            source={Design_2}
-            resizeMode="contain"
-            style={{width: '60%', marginVertical: hp(2), alignSelf: 'center'}}
-          />
-
-          {/* category */}
-          <FlatList
-            showsHorizontalScrollIndicator={false}
-            data={category}
-            renderItem={categoryItem}
-            horizontal={true}
-            keyExtractor={item => item.key}
-            style={{marginBottom: hp(2)}}
-          />
-
-          {/* post */}
-          <FlatList
-            data={post}
-            renderItem={postItem}
-            ListEmptyComponent={() => (
-              <ImageBackground
-                borderRadius={wp(3)}
-                source={homePostCard}
+      <FlatList
+          data={post}
+          renderItem={postItem}
+          ListHeaderComponent={ListHeader} // Header instead of ScrollView
+          ListEmptyComponent={() => (
+            <ImageBackground
+              borderRadius={wp(3)}
+              source={homePostCard}
+              style={{
+                marginHorizontal: hp(2),
+                marginVertical: hp(1),
+                paddingBottom: hp(2),
+              }}>
+              <View
                 style={{
-                  marginHorizontal: hp(2),
-                  marginVertical: hp(1),
-                  paddingBottom: hp(2),
+                  marginTop: hp(4),
+                  alignSelf: 'center',
                 }}>
+                <Text
+                  style={{
+                    color: '#fff',
+                    fontSize: wp(4.5),
+                    fontWeight: '500',
+                  }}></Text>
+
                 <View
                   style={{
-                    marginTop: hp(4),
+                    height: hp(28),
+                    aspectRatio: 1 / 1,
                     alignSelf: 'center',
+                    marginVertical: hp(2),
+                    borderRadius: wp(3),
                   }}>
                   <Text
+                    numberOfLines={3}
                     style={{
                       color: '#fff',
-                      fontSize: wp(4.5),
-                      fontWeight: '500',
-                    }}></Text>
-
-                  <View
-                    style={{
-                      height: hp(28),
-                      aspectRatio: 1 / 1,
                       alignSelf: 'center',
-                      marginVertical: hp(2),
-                      borderRadius: wp(3),
+                      textAlign: 'justify',
                     }}>
-                    <Text
-                      numberOfLines={3}
-                      style={{
-                        color: '#fff',
-                        alignSelf: 'center',
-                        textAlign: 'justify',
-                      }}>
-                      No posts to display
-                    </Text>
-                  </View>
-
-                  <View style={{alignSelf: 'center'}}>
-                    <Text
-                      numberOfLines={3}
-                      style={{
-                        color: '#fff',
-                        alignSelf: 'center',
-                        textAlign: 'justify',
-                      }}></Text>
-                  </View>
+                    No posts to display
+                  </Text>
                 </View>
-              </ImageBackground>
-            )}
-            keyExtractor={item => item?.key}
-            style={{marginVertical: hp(2)}}
-          />
-        </View>
-      </ScrollView>
+
+                <View style={{alignSelf: 'center'}}>
+                  <Text
+                    numberOfLines={3}
+                    style={{
+                      color: '#fff',
+                      alignSelf: 'center',
+                      textAlign: 'justify',
+                    }}></Text>
+                </View>
+              </View>
+            </ImageBackground>
+          )}
+          keyExtractor={(item, index) =>
+            item?.id?.toString() || index.toString()
+          }
+          onViewableItemsChanged={onViewableItemsChanged}
+          viewabilityConfig={viewabilityConfig}
+          onScroll={() => console.log('Scrolling...')} // Add this for debugging scroll
+          // style={{marginVertical: hp(2)}}
+        />
+      {/* <View style={{position: "absolute", alignSelf: "center", width: wp(100), bottom: 0}}> */}
       <FooterComponent title="Home" />
+      {/* </View> */}
     </SafeAreaView>
   );
 };

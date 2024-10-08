@@ -167,6 +167,7 @@ const SignInScreen = props => {
 
   const handleBack = () => {
     props.navigation.navigate('SignUP');
+    console.log('rMMMMMMMrrrrrrrr')
     setEmail('');
     setPassword('');
   };

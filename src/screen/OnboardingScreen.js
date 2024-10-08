@@ -44,7 +44,7 @@ const Onboarding = props => {
         source={OnBoarding_Image}
         resizeMode="cover"
         style={styles.container}>
-        {Platform.OS === 'ios' ? (
+        {/* {Platform.OS === 'ios' ? ( */}
           <View
             style={{
               position: 'absolute',
@@ -61,9 +61,9 @@ const Onboarding = props => {
               }
             />
           </View>
-        ) : (
+        {/* ) : (
           ''
-        )}
+        )} */}
 
         <LinearGradient
           colors={[

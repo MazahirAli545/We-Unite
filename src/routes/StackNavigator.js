@@ -1,5 +1,5 @@
 import {StyleSheet, Text, View} from 'react-native';
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import OnboardingScreen from '../screen/OnboardingScreen';
 import SignInScreen from '../screen/SignInScreen';
@@ -29,6 +29,7 @@ import PrivacyPolicy from '../screen/PrivacyPolicy';
 import Terms from '../screen/Terms&Condition';
 import BusinessProfile from '../screen/BusinessProfile';
 import Help from '../screen/Help';
+import {async_keys, getData} from '../api/UserPreference';
 
 const LogoutNavigator = () => {
   const Stack = createNativeStackNavigator();
@@ -57,12 +58,59 @@ const LogoutNavigator = () => {
   );
 };
 
+
+
+
+
 const LoginNavigator = () => {
   const Stack = createNativeStackNavigator();
+  // const [authToken, setAuthToken] = useState(null);
+
+  // const renderAuthScreens = () => {
+  //   // Check if the authToken is null
+  //   if (authToken === null) {
+  //     // Return the stack screens when authToken is null
+  //     return (
+  //       <>
+  //         <Stack.Screen name="SignIn" component={SignInScreen} />
+  //         <Stack.Screen name="SignUP" component={SignUPScreen} />
+  //         <Stack.Screen name="UserRegistration" component={UserRegistration} />
+  //         <Stack.Screen
+  //           name="BusinessRegistration"
+  //           component={BusinessRegistration}
+  //         />
+  //         <Stack.Screen name="ForgetPassword" component={ForgetPassword} />
+  //         <Stack.Screen name="OtpScreen" component={OtpScreen} />
+  //         <Stack.Screen name="CreatePassword" component={CreatePassword} />
+  //         <Stack.Screen name="PasswordSet" component={PasswordSet} />
+  //       </>
+  //     );
+  //   }
+  //   // Return nothing if authToken is not null
+  //   return null;
+  // };
+
+  // useEffect(() => {
+  //   const fetchAuthToken = async () => {
+  //     const token = await getData(async_keys.auth_token);
+  //     setAuthToken(token); // Set the token to state
+  //   };
+
+  //   fetchAuthToken(); // Call the function to fetch the token
+  // }, []);
+
+  // console.log("TOKEN", authToken)
+
+
   return (
     <Stack.Navigator
       initialRouteName="Home"
       screenOptions={{headerShown: false}}>
+
+
+
+
+
       <Stack.Screen name="Home" component={HomeScreen} />
       <Stack.Screen name="Directory" component={DirectoryScreen} />
       <Stack.Screen name="Events" component={EventsScreen} />
@@ -84,6 +132,21 @@ const LoginNavigator = () => {
       <Stack.Screen name="About" component={About} />
       <Stack.Screen name="RegisteredSuccess" component={RegisteredSuccess} />
       <Stack.Screen name="Help" component={Help} />
+
+
+
+      <Stack.Screen name="SignIn" component={SignInScreen} />
+      <Stack.Screen name="SignUP" component={SignUPScreen} />
+      <Stack.Screen name="UserRegistration" component={UserRegistration} />
+      <Stack.Screen
+        name="BusinessRegistration"
+        component={BusinessRegistration}
+      />
+        <Stack.Screen name="ForgetPassword" component={ForgetPassword} />
+        <Stack.Screen name="OtpScreen" component={OtpScreen} />
+        <Stack.Screen name="CreatePassword" component={CreatePassword} />
+        <Stack.Screen name="PasswordSet" component={PasswordSet} />
+      {/* <renderAuthScreens/> */}
     </Stack.Navigator>
   );
 };

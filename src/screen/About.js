@@ -71,7 +71,7 @@ const Privacy = () => {
 
   const injectedCSS = `
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+    @import url('https://fonts.googleapis.com/css2?&display=swap');
     body {
      font-size: 42px; /* Font size */
       font-family: 'Poppins-Regular', sans-serif; /* Font family */
@@ -154,8 +154,6 @@ const Privacy = () => {
             marginTop: hp(2),
             justifyContent: 'center',
           }}>
-         
-
           <Text
             style={{
               fontSize: hp(3.5),
@@ -178,229 +176,410 @@ const Privacy = () => {
           />
         </View>
 
-        <View style={{flex: 1}}>
-          <ScrollView showsVerticalScrollIndicator={false}>
-            <WebView
-              source={{html: htmlContent1}}
-              showsVerticalScrollIndicator={false}
-              style={{
-                height: hp('42%'),
-              }}
-            />
-          </ScrollView>
+        <View style={{marginHorizontal: wp(0.5)}}>
+          <Text
+            style={{
+              color: '#706F6F',
+              fontSize: hp(1.8),
+              letterSpacing: 1,
+              marginTop: hp(4),
+              fontWeight: '300',
+              textAlign: 'left',
+              fontFamily: 'Poppins-Light',
+            }}>
+            About WE UNITE: WE UNITE, based in the United Arab Emirates, was
+            founded in March 2009 by the esteemed Mrs. Sahar Ghazi Madani, a
+            Saudi national. Mrs. Madani, the former president of the Diplomatic
+            Ladies Group in Dubai and the wife of the former general consul of
+            Saudi Arabia, has been instrumental in our journey.
+          </Text>
+
+          <Text
+            style={{
+              fontFamily: 'Poppins-Regular',
+              letterSpacing: 4,
+              textTransform: 'uppercase',
+              color: '#6C3082',
+              fontSize: hp(2.4),
+              marginTop: hp(2.3),
+            }}>
+            Our BIGINNINGS
+          </Text>
+
+          <Text
+            style={{
+              color: '#706F6F',
+              fontSize: hp(1.8),
+              letterSpacing: 1,
+              marginTop: hp(2),
+              fontWeight: '300',
+              textAlign: 'left',
+              fontFamily: 'Poppins-Light',
+            }}>
+            The group started with just a handful of women but proliferated as
+            more like-minded ladies joined. Sahar recognised the need for a safe
+            and expansive platform where women with common interests could
+            connect and thrive.
+          </Text>
         </View>
 
         <View
-              style={{
-                alignSelf: 'center',
-                // marginTop: hp(2),
-                justifyContent: 'center',
-                marginHorizontal: wp(10.31),
-                // flex: 1,
-              }}>
+          style={{
+            alignSelf: 'center',
+            // marginTop: hp(2),
+            justifyContent: 'center',
+            marginHorizontal: wp(10.31),
+            // flex: 1,
+          }}>
+          <Text
+            style={{
+              fontSize: hp(3.5),
+              fontFamily: 'Lobster-Regular',
+              color: '#6C3082',
+              alignSelf: 'center',
+              marginTop: hp(2.5),
+            }}>
+            Members of the board
+          </Text>
+          <Image
+            source={Design}
+            resizeMode="contain"
+            style={{
+              marginTop: hp(1),
+              height: hp(1.95),
+              aspectRatio: 7.5 / 1,
+              alignSelf: 'center',
+            }}
+          />
+
+          <View
+            style={{
+              flexDirection: 'row',
+              alignSelf: 'center',
+              justifyContent: 'space-between',
+              marginTop: hp(3),
+            }}>
+            <Image
+              source={LubnaAllana}
+              style={{width: hp(10), aspectRatio: 1 / 1}}
+            />
+
+            <View style={{marginLeft: wp(2)}}>
               <Text
                 style={{
-                  fontSize: hp(3.5),
+                  fontSize: hp(2.4),
                   fontFamily: 'Lobster-Regular',
                   color: '#6C3082',
-                  alignSelf: 'center',
-                  marginTop: hp(2.5),
                 }}>
-                Members of the board
-              </Text>
-              <Image
-                source={Design}
-                resizeMode="contain"
-                style={{
-                  marginTop: hp(1),
-                  height: hp(1.95),
-                  aspectRatio: 7.5 / 1,
-                  alignSelf: 'center',
-                }}
-              />
-
-              <View
-                style={{
-                  flexDirection: 'row',
-                  alignSelf: 'center',
-                  justifyContent: "space-between",
-                  marginTop: hp(3)
-                }}>
-                <Image
-                  source={LubnaAllana}
-                  style={{width: hp(10), aspectRatio: 1/1}}
-                />
-
-                <View style={{marginLeft: wp(2)}}>
-                  <Text style={{fontSize: hp(2.4), fontFamily: "Lobster-Regular", color: "#6C3082"}}>Lubna Allana</Text>
-
-                  <Text style={{marginTop: hp(.3), fontSize: hp(1.7), color: "#D60B52", fontFamily: "Poppins-Light", fontWeight: "300", letterSpacing: 2 }}>
-                  Founder & Creative Director, LA MAISON Board Member, Allana Foundation (est. 1990)
-                  </Text>
-                </View>
-              </View>
-
-              <Text style={{color: "rgba(0, 0, 0, 0.6)", fontSize: hp(2), letterSpacing: 1, marginTop: hp(.5), fontWeight: "300", textAlign: "left"}}>
-                "Lubna brings her extensive experience in creative direction and
-                philanthropy to We Unite Women, leveraging her leadership in the
-                luxury fashion world."
+                Lubna Allana
               </Text>
 
-
-              {/* Maryam othman */}
-
-              <View
+              <Text
                 style={{
-                  flexDirection: 'row',
-                  alignSelf: 'center',
-                  justifyContent: "space-between",
-                  marginTop: hp(3)
+                  marginTop: hp(0.3),
+                  fontSize: hp(1.7),
+                  color: '#D60B52',
+                  fontFamily: 'Poppins-Light',
+                  fontWeight: '300',
+                  letterSpacing: 2,
                 }}>
-                
-
-                <View style={{marginRight: wp(2)}}>
-                  <Text style={{fontSize: hp(2.4), fontFamily: "Lobster-Regular", color: "#6C3082", alignSelf: "flex-end", marginTop: hp(1)}}>Mariyam Othman</Text>
-
-                  <Text style={{marginTop: hp(.7), fontSize: hp(1.7), color: "#D60B52", fontFamily: "Poppins-Light", fontWeight: "300", letterSpacing: 2 }}>
-                  CEO, Rashid Center (since 1994)
-                  </Text>
-                </View>
-                <Image
-                  source={Maryam}
-                  style={{width: hp(10), aspectRatio: 1/1}}
-                />
-              </View>
-
-              <Text style={{color: "rgba(0, 0, 0, 0.6)", fontSize: hp(2), letterSpacing: 1, marginTop: hp(.2), fontWeight: "300", textAlign: "right" }}>
-              "With decades of leadership in the non-profit sector, Mariam has dedicated her life to improving education and health services for people of determination."
+                Founder & Creative Director, LA MAISON Board Member, Allana
+                Foundation (est. 1990)
               </Text>
-
-            {/* Ingie Chalhoub */}
-
-              <View
-                style={{
-                  flexDirection: 'row',
-                  alignSelf: 'center',
-                  justifyContent: "space-between",
-                  marginTop: hp(3)
-                }}>
-                <Image
-                  source={Ingie}
-                  style={{width: hp(10), aspectRatio: 1/1}}
-                />
-
-                <View style={{marginLeft: wp(2)}}>
-                  <Text style={{fontSize: hp(2.4), fontFamily: "Lobster-Regular", color: "#6C3082", marginTop: hp(1)}}>Ingie Chalhoub</Text>
-
-                  <Text style={{marginTop: hp(.3), fontSize: hp(1.7), color: "#D60B52", fontFamily: "Poppins-Light", fontWeight: "300", letterSpacing: 2 }}>
-                 Founder, Etoile Group (est. 1983)
-                  </Text>
-                </View>
-              </View>
-
-              <Text style={{color: "rgba(0, 0, 0, 0.6)", fontSize: hp(2), letterSpacing: 1, marginTop: hp(.5), fontWeight: "300", textAlign: "left"}}>
-                "A pioneer in the fashion industry, Ingie’s entrepreneurial journey has paved the way for countless women in business across the region."
-              </Text>
-
-
-            {/* Dr. Jeehan Abdul Qadir */}
-
-            <View
-                style={{
-                  flexDirection: 'row',
-                  alignSelf: 'center',
-                  justifyContent: "space-between",
-                  marginTop: hp(3)
-                }}>
-                
-
-                <View style={{marginRight: wp(2)}}>
-                  <Text style={{fontSize: hp(2.4), fontFamily: "Lobster-Regular", color: "#6C3082", alignSelf: "flex-end", marginTop: hp(1)}}>Dr. Jeehan Abdul Qadir</Text>
-
-                  <Text style={{marginTop: hp(.7), fontSize: hp(1.7), color: "#D60B52", fontFamily: "Poppins-Light", fontWeight: "300", letterSpacing: 2 }}>
-                  Founder, Etoile Group (est. 1983)
-                  </Text>
-                </View>
-                <Image
-                  source={Jeehan}
-                  style={{width: hp(10), aspectRatio: 1/1}}
-                />
-              </View>
-
-              <Text style={{color: "rgba(0, 0, 0, 0.6)", fontSize: hp(2), letterSpacing: 1, marginTop: hp(.2), fontWeight: "300", textAlign: "right" }}>
-              "Dr.Jeehan’s expertise in healthcare leadership has made her a trailblazer in cosmetic surgery and women's health empowerment."
-              </Text>
-
-              
-            {/* Mona Lutah */}
-
-              <View
-                style={{
-                  flexDirection: 'row',
-                  alignSelf: 'center',
-                  justifyContent: "space-between",
-                  marginTop: hp(3),
-                 
-                }}>
-                <Image
-                  source={Mona}
-                  style={{width: hp(10), aspectRatio: 1/1}}
-                />
-
-                <View style={{marginLeft: wp(2)}}>
-                  <Text style={{fontSize: hp(2.4), fontFamily: "Lobster-Regular", color: "#6C3082", marginTop: hp(1)}}>Mona Lutah</Text>
-
-                  <Text style={{marginTop: hp(.3), fontSize: hp(1.7), color: "#D60B52", fontFamily: "Poppins-Light", fontWeight: "300", letterSpacing: 2 }}>
-                Head of Private Education Sector, HRH Private Office for Healthcare (since 2006)
-                  </Text>
-                </View>
-              </View>
-
-              <Text style={{color: "rgba(0, 0, 0, 0.6)", fontSize: hp(2), letterSpacing: 1, marginTop: hp(.5), fontWeight: "300", textAlign: "left"}}>
-"Mona has championed private education and healthcare reforms, helping shape policies that support women's advancement in these sectors."
-              </Text>
-
-               {/*Sahar Madani */}
-
-            <View
-                style={{
-                  flexDirection: 'row',
-                  alignSelf: 'center',
-                  justifyContent: "space-between",
-                  marginTop: hp(3)
-                }}>
-                
-
-                <View style={{marginRight: wp(2)}}>
-                  <Text style={{fontSize: hp(2.4), fontFamily: "Lobster-Regular", color: "#6C3082", alignSelf: "flex-end", marginTop: hp(1)}}>Sahar Madani</Text>
-
-                  <Text style={{marginTop: hp(.7), fontSize: hp(1.7), color: "#D60B52", fontFamily: "Poppins-Light", fontWeight: "300", letterSpacing: 2 }}>
-                  Founder, We Unite Women | Advocate for Women Empowerment
-                  </Text>
-                </View>
-                <Image
-                  source={saharImage}
-                  style={{width: hp(10), aspectRatio: 1/1}}
-                />
-              </View>
-
-              <Text style={{color: "rgba(0, 0, 0, 0.6)", fontSize: hp(2), letterSpacing: 1, marginTop: hp(.2), fontWeight: "300", textAlign: "right" }}>
-              As the driving force behind We Unite Women, Sahar’s passion for advocacy is centered on creating impactful platforms for women to thrive."
-              </Text>
-
             </View>
+          </View>
 
+          <Text
+            style={{
+              color: 'rgba(0, 0, 0, 0.6)',
+              fontSize: hp(2),
+              letterSpacing: 1,
+              marginTop: hp(0.5),
+              fontWeight: '300',
+              textAlign: 'left',
+              fontFamily: 'Poppins-Light',
+            }}>
+            "Lubna brings her extensive experience in creative direction and
+            philanthropy to We Unite Women, leveraging her leadership in the
+            luxury fashion world."
+          </Text>
+
+          {/* Maryam othman */}
+
+          <View
+            style={{
+              flexDirection: 'row',
+              alignSelf: 'center',
+              justifyContent: 'space-between',
+              marginTop: hp(3),
+            }}>
+            <View style={{marginRight: wp(2)}}>
+              <Text
+                style={{
+                  fontSize: hp(2.4),
+                  fontFamily: 'Lobster-Regular',
+                  color: '#6C3082',
+                  alignSelf: 'flex-end',
+                  marginTop: hp(1),
+                }}>
+                Mariyam Othman
+              </Text>
+
+              <Text
+                style={{
+                  marginTop: hp(0.7),
+                  fontSize: hp(1.7),
+                  color: '#D60B52',
+                  fontFamily: 'Poppins-Light',
+                  fontWeight: '300',
+                  letterSpacing: 2,
+                }}>
+                CEO, Rashid Center (since 1994)
+              </Text>
+            </View>
             <Image
-              source={Design}
-              resizeMode="contain"
-              style={{
-                marginTop: hp(2),
-                height: hp(3.2),
-                aspectRatio: 7.5 / 1,
-                alignSelf: 'center',
-                //   tintColor: title === 'Profile' ? '#fff' : null,
-              }}
+              source={Maryam}
+              style={{width: hp(10), aspectRatio: 1 / 1}}
             />
+          </View>
+
+          <Text
+            style={{
+              color: 'rgba(0, 0, 0, 0.6)',
+              fontSize: hp(2),
+              letterSpacing: 1,
+              marginTop: hp(0.2),
+              fontWeight: '300',
+              textAlign: 'right',
+              fontFamily: 'Poppins-Light',
+            }}>
+            "With decades of leadership in the non-profit sector, Mariam has
+            dedicated her life to improving education and health services for
+            people of determination."
+          </Text>
+
+          {/* Ingie Chalhoub */}
+
+          <View
+            style={{
+              flexDirection: 'row',
+              alignSelf: 'center',
+              justifyContent: 'space-between',
+              marginTop: hp(3),
+            }}>
+            <Image source={Ingie} style={{width: hp(10), aspectRatio: 1 / 1}} />
+
+            <View style={{marginLeft: wp(2)}}>
+              <Text
+                style={{
+                  fontSize: hp(2.4),
+                  fontFamily: 'Lobster-Regular',
+                  color: '#6C3082',
+                  marginTop: hp(1),
+                }}>
+                Ingie Chalhoub
+              </Text>
+
+              <Text
+                style={{
+                  marginTop: hp(0.3),
+                  fontSize: hp(1.7),
+                  color: '#D60B52',
+                  fontFamily: 'Poppins-Light',
+                  fontWeight: '300',
+                  letterSpacing: 2,
+                }}>
+                Founder, Etoile Group (est. 1983)
+              </Text>
+            </View>
+          </View>
+
+          <Text
+            style={{
+              color: 'rgba(0, 0, 0, 0.6)',
+              fontSize: hp(2),
+              letterSpacing: 1,
+              marginTop: hp(0.5),
+              fontWeight: '300',
+              textAlign: 'left',
+              fontFamily: 'Poppins-Light',
+            }}>
+            "A pioneer in the fashion industry, Ingie’s entrepreneurial journey
+            has paved the way for countless women in business across the
+            region."
+          </Text>
+
+          {/* Dr. Jeehan Abdul Qadir */}
+
+          <View
+            style={{
+              flexDirection: 'row',
+              alignSelf: 'center',
+              justifyContent: 'space-between',
+              marginTop: hp(3),
+            }}>
+            <View style={{marginRight: wp(2)}}>
+              <Text
+                style={{
+                  fontSize: hp(2.4),
+                  fontFamily: 'Lobster-Regular',
+                  color: '#6C3082',
+                  alignSelf: 'flex-end',
+                  marginTop: hp(1),
+                }}>
+                Dr. Jeehan Abdul Qadir
+              </Text>
+
+              <Text
+                style={{
+                  marginTop: hp(0.7),
+                  fontSize: hp(1.7),
+                  color: '#D60B52',
+                  fontFamily: 'Poppins-Light',
+                  fontWeight: '300',
+                  letterSpacing: 2,
+                }}>
+                Founder, Etoile Group (est. 1983)
+              </Text>
+            </View>
+            <Image
+              source={Jeehan}
+              style={{width: hp(10), aspectRatio: 1 / 1}}
+            />
+          </View>
+
+          <Text
+            style={{
+              color: 'rgba(0, 0, 0, 0.6)',
+              fontSize: hp(2),
+              letterSpacing: 1,
+              marginTop: hp(0.2),
+              fontWeight: '300',
+              textAlign: 'right',
+              fontFamily: 'Poppins-Light',
+            }}>
+            "Dr.Jeehan’s expertise in healthcare leadership has made her a
+            trailblazer in cosmetic surgery and women's health empowerment."
+          </Text>
+
+          {/* Mona Lutah */}
+
+          <View
+            style={{
+              flexDirection: 'row',
+              alignSelf: 'center',
+              justifyContent: 'space-between',
+              marginTop: hp(3),
+            }}>
+            <Image source={Mona} style={{width: hp(10), aspectRatio: 1 / 1}} />
+
+            <View style={{marginLeft: wp(2)}}>
+              <Text
+                style={{
+                  fontSize: hp(2.4),
+                  fontFamily: 'Lobster-Regular',
+                  color: '#6C3082',
+                  marginTop: hp(1),
+                }}>
+                Mona Lutah
+              </Text>
+
+              <Text
+                style={{
+                  marginTop: hp(0.3),
+                  fontSize: hp(1.7),
+                  color: '#D60B52',
+                  fontFamily: 'Poppins-Light',
+                  fontWeight: '300',
+                  letterSpacing: 2,
+                }}>
+                Head of Private Education Sector, HRH Private Office for
+                Healthcare (since 2006)
+              </Text>
+            </View>
+          </View>
+
+          <Text
+            style={{
+              color: 'rgba(0, 0, 0, 0.6)',
+              fontSize: hp(2),
+              letterSpacing: 1,
+              marginTop: hp(0.5),
+              fontWeight: '300',
+              textAlign: 'left',
+              fontFamily: 'Poppins-Light',
+            }}>
+            "Mona has championed private education and healthcare reforms,
+            helping shape policies that support women's advancement in these
+            sectors."
+          </Text>
+
+          {/*Sahar Madani */}
+
+          <View
+            style={{
+              flexDirection: 'row',
+              alignSelf: 'center',
+              justifyContent: 'space-between',
+              marginTop: hp(3),
+            }}>
+            <View style={{marginRight: wp(2)}}>
+              <Text
+                style={{
+                  fontSize: hp(2.4),
+                  fontFamily: 'Lobster-Regular',
+                  color: '#6C3082',
+                  alignSelf: 'flex-end',
+                  marginTop: hp(1),
+                }}>
+                Sahar Madani
+              </Text>
+
+              <Text
+                style={{
+                  marginTop: hp(0.7),
+                  fontSize: hp(1.7),
+                  color: '#D60B52',
+                  fontFamily: 'Poppins-Light',
+                  fontWeight: '300',
+                  letterSpacing: 2,
+                }}>
+                Founder, We Unite Women | Advocate for Women Empowerment
+              </Text>
+            </View>
+            <Image
+              source={saharImage}
+              style={{width: hp(10), aspectRatio: 1 / 1}}
+            />
+          </View>
+
+          <Text
+            style={{
+              color: 'rgba(0, 0, 0, 0.6)',
+              fontSize: hp(2),
+              letterSpacing: 1,
+              marginTop: hp(0.2),
+              fontWeight: '300',
+              textAlign: 'right',
+              fontFamily: 'Poppins-Light',
+            }}>
+            As the driving force behind We Unite Women, Sahar’s passion for
+            advocacy is centered on creating impactful platforms for women to
+            thrive."
+          </Text>
+        </View>
+
+        <Image
+          source={Design}
+          resizeMode="contain"
+          style={{
+            marginTop: hp(2),
+            height: hp(3.2),
+            aspectRatio: 7.5 / 1,
+            alignSelf: 'center',
+            //   tintColor: title === 'Profile' ? '#fff' : null,
+          }}
+        />
 
         <Image
           source={GroupImage}
@@ -434,39 +613,65 @@ const Privacy = () => {
           }}
         />
 
-        <View style={{flex: 1}}>
-          <ScrollView showsVerticalScrollIndicator={false} style={{flex: 1}}>
-            {/* <RenderHtml
-              contentWidth={width}
-              source={{html: content3}}
-              tagsStyles={tagsStyles}
-            /> */}
+        <View style={{marginHorizontal: wp(0.5)}}>
+          <Text
+            style={{
+              fontFamily: 'Poppins-Regular',
+              letterSpacing: 4,
+              textTransform: 'uppercase',
+              color: '#6C3082',
+              fontSize: hp(2.4),
+              marginTop: hp(2.3),
+            }}>
+            Our MISSION
+          </Text>
 
-            <WebView
-              source={{html: htmlContent3}}
-              showsVerticalScrollIndicator={false}
-              style={{
-                height: hp('55%'),
-              }}
-            />
+          <Text
+            style={{
+              color: '#706F6F',
+              fontSize: hp(1.8),
+              letterSpacing: 1,
+              marginTop: hp(2),
+              fontWeight: '300',
+              textAlign: 'left',
+              fontFamily: 'Poppins-Light',
+            }}>
+            Our mission is to create a supportive and nurturing environment
+            where women can grow personally and professionally. We aim to
+            enhance their economic independence and leadership capabilities. Our
+            primary focus will be workshops, seminars, and mentorship programs
+            to boost self-confidence, promote career development, and build
+            financial literacy.
+          </Text>
 
-            <Image
-              source={Design}
-              resizeMode="contain"
-              style={{
-                // marginTop: hp(2),
-                height: hp(3.2),
-                aspectRatio: 7.5 / 1,
-                alignSelf: 'center',
+          <Text
+            style={{
+              fontFamily: 'Poppins-Regular',
+              letterSpacing: 4,
+              textTransform: 'uppercase',
+              color: '#6C3082',
+              fontSize: hp(2.4),
+              marginTop: hp(4),
+            }}>
+            Our VISION
+          </Text>
 
-                //   tintColor: title === 'Profile' ? '#fff' : null,
-              }}
-            />
-          </ScrollView>
+          <Text
+            style={{
+              color: '#706F6F',
+              fontSize: hp(1.8),
+              letterSpacing: 1,
+              marginTop: hp(2),
+              fontWeight: '300',
+              textAlign: 'left',
+              fontFamily: 'Poppins-Light',
+            }}>
+            To target women from diverse backgrounds, including established
+            businesswomen, working women, homemakers, students, and aspiring
+            entrepreneurs, with the aim of creating a more inclusive and
+            equitable society.
+          </Text>
         </View>
-        {/* 
-       </View>
-      </ScrollView> */}
 
         <Image
           source={GirlPower}
@@ -490,6 +695,20 @@ const Privacy = () => {
           What Makes We Unite Empowerment Stand Out?
         </Text>
 
+        <Text
+          style={{
+            fontFamily: 'Poppins-Regular',
+            letterSpacing: 4,
+            textTransform: 'uppercase',
+            color: '#6C3082',
+            fontSize: hp(2.4),
+            marginTop: hp(2.3),
+            alignSelf: 'center',
+            textAlign: 'center',
+          }}>
+          OUR STRONG MOTIVATION SETS US APART...
+        </Text>
+
         <Image
           source={Design}
           resizeMode="contain"
@@ -501,19 +720,111 @@ const Privacy = () => {
             //   tintColor: title === 'Profile' ? '#fff' : null,
           }}
         />
-        {/* <RenderHtml
-          contentWidth={width}
-          source={{html: content4}}
-          tagsStyles={tagsStyles}
-        /> */}
+        <View style={{marginHorizontal: wp(0.5)}}>
+          <Text
+            style={{
+              fontFamily: 'Poppins-Regular',
+              letterSpacing: 4,
+              textTransform: 'uppercase',
+              color: '#6C3082',
+              fontSize: hp(2.4),
+              marginTop: hp(2.3),
+            }}>
+            EMPOWERMENT:
+          </Text>
 
-        <WebView
-          source={{html: htmlContent4}}
-          showsVerticalScrollIndicator={false}
-          style={{
-            height: hp('65%'),
-          }}
-        />
+          <Text
+            style={{
+              color: '#706F6F',
+              fontSize: hp(1.8),
+              letterSpacing: 1,
+              marginTop: hp(1.5),
+              fontWeight: '300',
+              textAlign: 'left',
+              fontFamily: 'Poppins-Light',
+            }}>
+            We empower women to overcome barriers, face challenges, and achieve
+            their goals, regardless of background or age.
+          </Text>
+
+          <Text
+            style={{
+              fontFamily: 'Poppins-Regular',
+              letterSpacing: 4,
+              textTransform: 'uppercase',
+              color: '#6C3082',
+              fontSize: hp(2.4),
+              marginTop: hp(4),
+            }}>
+            COMMUNITY:{' '}
+          </Text>
+
+          <Text
+            style={{
+              color: '#706F6F',
+              fontSize: hp(1.8),
+              letterSpacing: 1,
+              marginTop: hp(1.5),
+              fontWeight: '300',
+              textAlign: 'left',
+              fontFamily: 'Poppins-Light',
+            }}>
+            We cultivate a supportive and inclusive community of women who
+            inspire, mentor and uplift each other.
+          </Text>
+
+          <Text
+            style={{
+              fontFamily: 'Poppins-Regular',
+              letterSpacing: 4,
+              textTransform: 'uppercase',
+              color: '#6C3082',
+              fontSize: hp(2.4),
+              marginTop: hp(2.3),
+            }}>
+            EXPERTISE:
+          </Text>
+
+          <Text
+            style={{
+              color: '#706F6F',
+              fontSize: hp(1.8),
+              letterSpacing: 1,
+              marginTop: hp(1.5),
+              fontWeight: '300',
+              textAlign: 'left',
+              fontFamily: 'Poppins-Light',
+            }}>
+            Our team brings a wealth of experience and knowledge to guide women
+            in their personal and professional journeys.
+          </Text>
+
+          <Text
+            style={{
+              fontFamily: 'Poppins-Regular',
+              letterSpacing: 4,
+              textTransform: 'uppercase',
+              color: '#6C3082',
+              fontSize: hp(2.4),
+              marginTop: hp(4),
+            }}>
+            IMPACT:{' '}
+          </Text>
+
+          <Text
+            style={{
+              color: '#706F6F',
+              fontSize: hp(1.8),
+              letterSpacing: 1,
+              marginTop: hp(1.5),
+              fontWeight: '300',
+              textAlign: 'left',
+              fontFamily: 'Poppins-Light',
+            }}>
+            We gauge our success by our positive impact on the lives of women,
+            families, and societies.
+          </Text>
+        </View>
 
         <Image
           source={Design}
@@ -561,19 +872,30 @@ const Privacy = () => {
           }}
         />
 
-        {/* <RenderHtml
-          contentWidth={width}
-          source={{html: content2}}
-          tagsStyles={tagsStyles}
-        /> */}
-        <WebView
-          source={{html: htmlContent2}}
-          showsVerticalScrollIndicator={false}
+        <Text
           style={{
-            height: hp('55%'),
-          }}
-        />
-
+            color: '#706F6F',
+            fontSize: hp(1.8),
+            letterSpacing: 1,
+            marginTop: hp(1.5),
+            fontWeight: '300',
+            textAlign: 'left',
+            fontFamily: 'Poppins-Light',
+          }}>
+          WE UNITE is thrilled to introduce our new app, designed to bring
+          empowerment into the digital era. This innovative platform will
+          feature a comprehensive directory of women-run businesses, showcasing
+          our network's incredible diversity and talent. Additionally, it will
+          serve as a hub for past and upcoming events, including networking
+          opportunities, workshops, and training programs. By embracing
+          technology, we enhance our ability to connect, support, and inspire
+          women globally. This digital evolution ensures that our members can
+          access resources, connect, and continue their empowerment journeys
+          anytime, anywhere. Join us as we step into the future, leveraging
+          technology to amplify our impact and support women in achieving their
+          personal and professional goals. With WE UNITE, empowerment is just a
+          click away.
+        </Text>
         <Image
           source={Design}
           resizeMode="contain"

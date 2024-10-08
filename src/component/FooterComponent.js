@@ -1,7 +1,7 @@
 /* eslint-disable prettier/prettier */
 /* eslint-disable react-native/no-inline-styles */
 /* eslint-disable prettier/prettier */
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {Text, View, Image, StyleSheet, TouchableOpacity} from 'react-native';
 import {Svg, Path} from 'react-native-svg';
 import {
@@ -11,18 +11,86 @@ import {
 // import {useNavigation} from '@react-navigation/native';
 // import {withNavigation} from 'react-navigation';
 import {CommonActions, useNavigation} from '@react-navigation/native';
-
+import {async_keys, getData} from '../api/UserPreference';
 // Icon
 import Home from '../provider/local_Image_Provider/png/Home.png';
 import Directory from '../provider/local_Image_Provider/png/Directory.png';
 import Events from '../provider/local_Image_Provider/png/Events.png';
 import Profile from '../provider/local_Image_Provider/png/Profile.png';
 import LinearGradient from 'react-native-linear-gradient';
+import ReactNativeModal from 'react-native-modal';
 import abouticon from '../provider/local_Image_Provider/png/Aboutusimage.png';
 
 const TabView = props => {
   const navigation = useNavigation();
   const {title} = props;
+  const [isDropdownVisible1, setIsDropdownVisible1] = useState(false);
+  const [authToken, setAuthToken] = useState(null);
+
+  useEffect(() => {
+    const fetchAuthToken = async () => {
+      const token = await getData(async_keys.auth_token);
+      setAuthToken(token); // Set the token to state
+    };
+
+    fetchAuthToken(); // Call the function to fetch the token
+  }, []);
+
+  console.log("TOKEN", authToken)
+
+
+  const toggleDropdown1 = () => {
+    setIsDropdownVisible1(!isDropdownVisible1);
+  };
+
+  const handleHomeNavigation = () => {
+    // Check if the authToken is null
+    if (authToken === null) {
+      toggleDropdown1(); // Call the function if authToken is null
+    } else {
+      
+    navigation.navigate('Home'); // Navigate to 'Home' if authToken is not null
+    }
+  };
+
+  const handleDirectoryNavigation = () => {
+    // Check if the authToken is null
+    if (authToken === null) {
+      toggleDropdown1(); // Call the function if authToken is null
+    } else {
+     navigation.navigate('Directory'); // Navigate to 'Home' if authToken is not null
+    }
+  };
+
+  const handleEventNavigation = () => {
+    
+    if (authToken === null) {
+      toggleDropdown1(); 
+    } else {
+      navigation.navigate('Events'); 
+    }
+  };
+
+  const handleSettingNavigation = () => {
+  
+    if (authToken === null) {
+      toggleDropdown1(); 
+    } else {
+      navigation.navigate('Setting'); 
+    }
+  };
+
+  const handleAboutNavigation = () => {
+   
+    if (authToken === null) {
+      toggleDropdown1(); 
+      
+    } else {
+      
+      navigation.navigate('About'); 
+    }
+  };
+
 
   return (
     <View>
@@ -33,7 +101,7 @@ const TabView = props => {
         style={styles.container}>
         <TouchableOpacity
           style={{alignItems: 'center'}}
-          onPress={() => navigation.navigate('Home')}>
+          onPress={handleHomeNavigation}>
           <Image
             source={Home}
             resizeMode="cover"
@@ -58,7 +126,7 @@ const TabView = props => {
 
         <TouchableOpacity
           style={{alignItems: 'center'}}
-          onPress={() => navigation.navigate('Directory')}>
+          onPress={handleDirectoryNavigation}>
           <Image
             source={Directory}
             resizeMode="cover"
@@ -84,7 +152,7 @@ const TabView = props => {
 
         <TouchableOpacity
           style={{alignItems: 'center'}}
-          onPress={() => navigation.navigate('Events')}>
+          onPress={handleEventNavigation}>
           <Image
             source={Events}
             resizeMode="cover"
@@ -112,7 +180,7 @@ const TabView = props => {
 
         <TouchableOpacity
           style={{alignItems: 'center'}}
-          onPress={() => navigation.navigate('Setting')}>
+          onPress={handleSettingNavigation}>
           <Image
             source={Profile}
             resizeMode="cover"
@@ -140,7 +208,7 @@ const TabView = props => {
 
          <TouchableOpacity
           style={{alignItems: 'center'}}
-          onPress={() => navigation.navigate('About')}>
+          onPress={handleAboutNavigation}>
           <Image
             source={abouticon}
             resizeMode="contain"
@@ -164,6 +232,77 @@ const TabView = props => {
             About
           </Text>
         </TouchableOpacity>
+
+         {/* Options for logout */}
+
+         <ReactNativeModal
+              onBackButtonPress={() => setIsDropdownVisible1(false)}
+              onBackdropPress={() => setIsDropdownVisible1(false)}
+              isVisible={isDropdownVisible1}>
+              <View
+                style={Platform.select({
+                  ios: {
+                    position: 'absolute',
+                    top: hp(10), // Adjust this value to position the dropdown as needed
+                    right: wp(6), // Adjust this value to position the dropdown as needed
+                    backgroundColor: '#fff',
+                    // padding: hp(2),
+                    borderRadius: wp(2),
+                    borderWidth: 1,
+                    borderColor: '#ccc',
+                    elevation: 5,
+                    zIndex: 999,
+                  },
+                  android: {
+                    position: 'absolute',
+                    left: 0,
+                    right: 0,
+                    // top: 0,
+                    // bottom: 0,
+                    // padding: hp(2),
+                    borderRadius: wp(2),
+                    borderWidth: 1,
+                    borderColor: '#ccc',
+                    elevation: 5,
+                    zIndex: 999,
+                    backgroundColor: "#fff",
+                    height: hp(23),
+                    width: wp(90)
+                    
+                    
+                  },
+
+                
+                })}
+                
+              >
+                <Text
+                  style={{
+                    marginBottom: hp(1),
+                    color: '#555',
+                    fontFamily: "Poppins-Medium",
+                    textAlign: "center",
+                    fontSize: hp(1.9),
+                    padding: hp(2)
+                  }}>
+                 To access this feature, please log in or create an account. Logging in helps us personalize your experience and save your progress.
+                </Text>
+
+              
+<View style={{flexDirection: "row",   borderTopWidth: wp(.2), borderColor: "#555",}}>
+
+ <TouchableOpacity onPress={()=> setIsDropdownVisible1(false)} style={{  borderColor: "#000", paddingHorizontal: wp(16.1),paddingVertical: hp(2), borderBottomLeftRadius: wp(2), alignItems: "center"}}><Text style={{ color: '#555',
+                    fontFamily: "Poppins-Medium",
+                    textAlign: "center",
+                    fontSize: hp(1.9),}}>Cancel</Text></TouchableOpacity>
+  
+  <TouchableOpacity onPress={() => navigation.navigate('SignIn' )}  style={{borderLeftWidth: wp(.2), borderColor: "#000", paddingHorizontal: wp(16.1),paddingVertical: hp(2), borderBottomRightRadius: wp(2), alignItems: "center"}}><Text style={{ color: '#555',
+                    fontFamily: "Poppins-Medium",
+                    textAlign: "center",
+                    fontSize: hp(1.9),}}>SignIn</Text></TouchableOpacity>
+</View>
+              </View>
+            </ReactNativeModal>
 
 
       </LinearGradient>

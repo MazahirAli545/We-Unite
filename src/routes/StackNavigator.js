@@ -135,7 +135,7 @@ const LoginNavigator = () => {
 
 
 
-      <Stack.Screen name="SignIn" component={SignInScreen} />
+      <Stack.Screen name="SignIn" component={SignInScreen} /> 
       <Stack.Screen name="SignUP" component={SignUPScreen} />
       <Stack.Screen name="UserRegistration" component={UserRegistration} />
       <Stack.Screen

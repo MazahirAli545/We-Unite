@@ -430,7 +430,7 @@ const HomeScreen = props => {
   const [isPlaying, setIsPlaying] = useState({});
   const [likes, setLikes] = useState({}); 
 
-  // const togglePlay = itemKey => {
+  // const togglePlay = itemKey => {-----
   //   setIsPlaying(prev => ({...prev, [itemKey]: !prev[itemKey]}));
   // };
 
@@ -931,8 +931,6 @@ const HomeScreen = props => {
                     backgroundColor: "#fff",
                     height: hp(23),
                     width: wp(90)
-                    
-                    
                   },
 
                 

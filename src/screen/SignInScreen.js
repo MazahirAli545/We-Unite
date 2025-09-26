@@ -164,6 +164,7 @@ const SignInScreen = props => {
       console.log(error.message);
     }
   };
+  
 
   const handleBack = () => {
     props.navigation.navigate('SignUP');
@@ -368,6 +369,7 @@ const SignInScreen = props => {
                 title="SIGN IN"
                 style={{marginTop: hp(4)}}
                 onPress={handleHome}
+                
               />
 
               <View
